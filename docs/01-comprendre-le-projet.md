@@ -135,7 +135,7 @@ décalées nettes, boutons qui s'enfoncent à l'appui, fond papier tramé. Tout 
   remplace (`parametresCoin()`) ; la musique, elle, n'a pas de remplaçant.
   Le bouton haut-parleur coupe tout, et le choix est gardé sur l'appareil. Sur iPhone, le
   son est débloqué au premier contact avec la ville ; le bouton silencieux du téléphone
-  le coupe aussi. Pour changer un son, remplacer le fichier (voir [05](05-publier-et-depanner.md)).
+  le coupe aussi (vérifié le 03/12/2026 : sans son en silencieux, revenu en sonnerie). Pour changer un son, remplacer le fichier (voir [05](05-publier-et-depanner.md)).
 - Aide en bas de l'écran : « Zoome sur un point jaune… » en vue d'ensemble, « Touche le
   canard… » une fois zoomé. Chaque message reste 5 s (`DUREE_AIDE_MS` dans `hud.js`) et
   ne revient que lorsqu'on franchit le zoom de révélation.
