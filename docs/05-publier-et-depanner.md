@@ -50,6 +50,9 @@ git push
 À chaque envoi sur `main`, le workflow `.github/workflows/pages.yml` installe l'app, lance
 `npm run lint` puis ses tests, la construit (en y copiant tout `assets/`) et publie le résultat. Compter deux à
 cinq minutes. Si le lint ou les tests échouent, le site reste sur la version précédente.
+Un envoi qui ne touche que `docs/` ou des fichiers `.md` (dont `CLAUDE.md`) ne republie pas
+le site, qui resterait identique (`paths-ignore`) ; pour publier quand même : **Run
+workflow** dans l'onglet **Actions**.
 `npm run lint` (ESLint `no-undef`) bloque la publication quand un nom n'est pas déclaré :
 il a été ajouté après qu'un import retiré par erreur a cassé l'accueil en ligne. Le lancer
 avant de pousser.
@@ -58,7 +61,8 @@ avant de pousser.
 - Le site : **https://theomaraval.github.io/jeu-canard-3d/**
 - **`deploy-pages` en échec passager** : l'étape échoue parfois (« No artifacts named
   github-pages », « Deployment failed, try again later ») alors que build et tests passent.
-  Remède : pousser de nouveau (`git commit --allow-empty -m "ci: republier"`, puis
+  Depuis le 16/12/2026, le workflow refait une tentative 30 s plus tard (étape `deployment2`).
+  Si les deux échouent : **Re-run jobs** dans **Actions**, ou pousser de nouveau (`git commit --allow-empty -m "ci: republier"`, puis
   `git push`), en espaçant les pushs d'au moins 2 minutes (des pushs rapprochés font échouer
   le déploiement). `gh` n'est pas installé : suivre les exécutions par l'API publique
   `https://api.github.com/repos/TheoMaraval/jeu-canard-3d/actions/runs?per_page=5`.

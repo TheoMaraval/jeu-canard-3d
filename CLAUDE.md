@@ -130,9 +130,10 @@ ouvrir directement `http://localhost:5173`. Recettes pour tester dans le navigat
 - Augmenter la `version` d'une ville, ou régénérer son placement, change son `empreinte` :
   les défis déjà envoyés pour cette ville deviennent invalides (le jeu le dit au joueur).
 - Publication : l'étape `deploy-pages` échoue parfois pour une raison passagère de GitHub
-  (build et tests verts). Republier (`git commit --allow-empty -m "ci: republier"`, push,
-  pushs espacés de 2 min) ; vérifier le site avec `?v=<sha>` (cache Pages ~10 min). Détails :
-  `docs/05`.
+  (build et tests verts) ; le workflow refait une tentative 30 s plus tard. Si les deux
+  échouent, republier (`git commit --allow-empty -m "ci: republier"`, push, pushs espacés de
+  2 min) ; vérifier le site avec `?v=<sha>` (cache Pages ~10 min). Un commit qui ne touche
+  que `docs/` ou des `.md` ne republie pas le site (`paths-ignore`). Détails : `docs/05`.
 - Ajouter un tirage aléatoire dans du code commun du générateur déplace les canards de
   **toutes** les villes : régénérer tout et augmenter `version`.
 - Cachettes denses du mode Cacher (`Plan.dense`, `layout.py`) : **jamais** de tirage
