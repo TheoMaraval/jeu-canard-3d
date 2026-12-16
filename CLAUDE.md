@@ -106,6 +106,8 @@ ouvrir directement `http://localhost:5173`. Recettes pour tester dans le navigat
 - **Vérifié par l'utilisateur sur téléphone (22/11/2026)** : une partie complète jouée,
   difficulté « bien réglée mais parfois assez facile » ; fluide sur un téléphone modeste
   (chiffres de `&debug` non relevés) ; « coin coin » et musique de fin écoutés.
+  Le 03/12/2026, « pas de son sur iPhone » = téléphone en mode silencieux (revenu en
+  sonnerie, tout marche) : pas un bug.
 - **Mode « Cacher mes canards » : fait (22/11/2026)**. On cache de 1 à 30 canards sur des
   cachettes garanties visibles (`cachettes.json`, 2 659 à 4 783 par ville : toutes les
   fenêtres sont candidates, grilles au sol, sur les toits et les balcons ; au zoom de pose, un
@@ -163,6 +165,10 @@ ouvrir directement `http://localhost:5173`. Recettes pour tester dans le navigat
 - Ne pas déclencher le son dans le vrai navigateur pendant les tests (rallumer le son joue
   un cri) : analyser les sons avec un `OfflineAudioContext`, ou neutraliser `start` **et**
   `stop` de `AudioScheduledSourceNode` avant de jouer (recettes dans `docs/05`).
+- Pas de son sur iPhone : vérifier d'abord le mode silencieux (interrupteur latéral ou bouton
+  Action), le bouton haut-parleur du jeu et le volume ; l'écran « Cacher » n'a pas de son (voulu).
+  Piste non faite : `navigator.audioSession.type = 'playback'` (Safari 16.4+) jouerait malgré
+  le silencieux, mais peut couper la musique du téléphone (`docs/05`).
 - Un son ne doit jamais bloquer la partie : `coin()` et `fanfare()` avalent toute erreur
   audio. Garder ce `try/catch` (sans lui, une erreur empêchait l'écran de fin).
 - `assets/sons/` est le seul dossier de `assets/` écrit à la main (pas par le générateur) :
