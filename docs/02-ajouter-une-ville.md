@@ -111,6 +111,14 @@ lignes `RESULTAT` ; à surveiller :
 
 S'il échoue avec `PlacementImpossible: case C3…`, voir « Dépannage » plus bas.
 
+Pour une nouvelle ville, `"mesure": "rapide"` est le réglage par défaut : la mesure prend une
+dizaine de secondes au lieu de plusieurs minutes. Les quatre premières gardent
+`"mesure": "exacte"` (4 à 10 min), sinon leur `empreinte` change et
+les défis déjà envoyés deviennent invalides.
+
+Reste la photo de la carte postale (`vignette.webp`) : recette dans
+[05](05-publier-et-depanner.md). Sans elle, l'accueil montre un simple bandeau de couleur.
+
 ### 5. Regarder le résultat
 
 - Images rapides : `docs/previews/marseille_ensemble.png`, `_moyen.png`, `_pres.png`.
@@ -149,6 +157,11 @@ au mauvais endroit.
 | `rue` | 12 | Largeur des rues, en mètres |
 | `trottoir` | 2,5 | Largeur des trottoirs |
 | `square` | `[1, 1]` | Quel îlot devient la place (colonne, rangée, à partir de 0) |
+| `places` | absent | Plusieurs îlots-places, chacun avec son contenu (Rio, Luna Park) |
+| `mer` | absent | Bande de plage et de mer au sud de la carte (Rio) |
+| `mesure` | `"rapide"` | `"exacte"` pour les quatre premières villes seulement |
+| `leurres_plus` | absent | Leurres propres à la ville, par lieu, ajoutés à `leurres_par_lieu` |
+| `ambiance` | jour neutre | Ciel, lumière, météo : voir plus bas |
 
 La taille d'un îlot vaut `(taille − ilots × rue) / ilots`. Il doit rester au moins
 `2 × (trottoir + profondeur) + 4` mètres, sinon les immeubles ne tiennent pas ; la
@@ -161,8 +174,8 @@ Les réglages de jeu (`canards`, `leurres`, `grille`, visibilités…) sont déc
 
 | Clé | Défaut | Valeurs possibles |
 |---|---|---|
-| `square` | `"paris"` | Contenu de la place : `paris` (fontaine, kiosque, terrasse), `new_york` (parc, arche, chariots), `lille` (colonne, beffroi, braderie), `delhi` (porte en grès, banyan, bazar) |
-| `toit` | `"plat"` | `mansarde` (zinc, Paris), `plat` (terrasse et muret), `pignon` (deux pentes) |
+| `square` | `"paris"` | Contenu de la place : `paris` (fontaine, kiosque, terrasse), `new_york` (parc, arche, chariots), `lille` (colonne, beffroi, braderie), `delhi` (porte en grès, banyan, bazar), `tokyo` (pagode, bassin), `venise` (campanile), `strasbourg` (grand sapin, marché), `marrakech` (souk), `rio`, `londres` (parc, horloge), `luna` (grande roue, montagnes russes, chapiteau) |
+| `toit` | `"plat"` | `mansarde` (zinc, Paris), `plat` (terrasse et muret), `pignon` (deux pentes), `merlons` (terrasse crénelée, Marrakech) |
 | `part_toit_plat` | 0 | Avec `pignon` : part de toits plats mélangés |
 | `toits` | `["tuile"]` | Couleurs des toits à pignon |
 | `gradins` | false | Pignons à gradins flamands (Lille) |
@@ -182,13 +195,45 @@ Les réglages de jeu (`canards`, `leurres`, `grille`, visibilités…) sont déc
 | `toile_jaune` | 0,12 | Part des stores et parasols **jaunes** (gros leurres) |
 | `accents` | 3 couleurs | Couleurs des balcons `jharokha` et des dômes |
 
+### Briques des nouvelles villes (`style`)
+
+Toutes éteintes par défaut. Le plus simple est de copier un thème proche et de l'ajuster.
+
+| Clé | Effet | Exemple |
+|---|---|---|
+| `chaussee: "canal"` | Rues d'eau, ponts, bateaux, cachettes sur l'eau (lieu `eau`) | `venise.json` |
+| `neige` | Toits, voitures et sapins enneigés | `strasbourg.json` |
+| `colombages` | Pans de bois sur les façades | `strasbourg.json` |
+| `ornements` | Modèles posés sur les façades : `modele`, `ou` (`trumeau`, `fenetre`, `porte`, `boutique`), `p` (probabilité), `c` (couleurs) | `tokyo.json` |
+| `cordes` | Guirlandes, lanternes, fanions ou linge tendus entre deux façades : `type`, `pas`, `p`, `z` | `luna_park.json` |
+| `coiffes_ville`, `accessoires` | Chapeaux et objets des passants (masques, parapluies) | `londres.json` |
+| `aveugles` | Part de fenêtres peintes sur les murs de cour, sinon nus | `tokyo.json` |
+
+### Ambiance (bloc `ambiance`, à la racine)
+
+Après un changement : `python blender/ambiance.py <ville>` (instantané, sans Blender). Rien à
+régénérer, aucun canard ne bouge, pas de `version` à augmenter.
+
+| Clé | Effet |
+|---|---|
+| `ciel` | Trois couleurs, du haut vers le bas |
+| `motif_ciel` | `nuages`, `nuages_gris` ou `etoiles` |
+| `soleil`, `ambiante` | Couleur et force de la lumière directe et de la lumière diffuse |
+| `nuit` | 0 (jour) à 1 : allume fenêtres, lampadaires et enseignes |
+| `fenetres`, `part_fenetres` | Couleurs des pièces allumées, et leur proportion |
+| `meteo` | `neige`, `pluie`, `petales`, `confettis`, `confettis_rares`, `poussiere`, ou `null` |
+| `socle` | Deux couleurs pour la tranche de terre sous la ville |
+| `matieres` | Motif à l'encre d'une couleur (`{"mur1": "brique"}`) ; sans elle, le nom décide (`brique_…`, `tuile_…`) |
+
+La validation refuse une lumière trop jaune : elle trahirait ou camouflerait les canards.
+
 ### Vie de la rue (`style`)
 
 | Clé | Défaut | Effet |
 |---|---|---|
 | `foule` | 7 | Passants par côté de trottoir |
 | `trafic` | 3 | Véhicules en circulation par rue intérieure |
-| `vehicules` | `["voiture"]` | `voiture`, `taxi`, `camionnette`, `bus`, `bus_scolaire`, `rickshaw`. Taxis, camionnettes, bus scolaires et capotes de rickshaw sont **jaunes** |
+| `vehicules` | `["voiture"]` | `voiture`, `taxi`, `camionnette`, `bus`, `bus_scolaire`, `rickshaw`, `kei`, `scooter`, `gondole`, `barque`, `vaporetto`, `bus_etage`, `taxi_noir`, `charrette`, `tram`, `kombi`. Taxis, camionnettes, bus scolaires et capotes de rickshaw sont **jaunes** |
 | `arbres` | 0,3 | Probabilité d'un arbre tous les 3,5 m de trottoir |
 | `arbres_modeles` | A, B, C, D | `Arbre_A`, `Arbre_B`, `Arbre_C` (conique), `Arbre_D` (branchu), `Palmier` |
 | `etals` | 0 | Probabilité d'un étal de marché devant les façades visibles |
@@ -231,6 +276,11 @@ Les saynètes existantes :
 | `geyser` | Borne à incendie éventrée, enfants sous le jet | **rue seulement** |
 | `chantier` | Trou, barrières, tas de sable, brouette, ouvrier | **rue seulement** |
 
+Et celles des nouvelles villes, utilisables partout où la ville a son propre kit : `sumo`,
+`yatai`, `distributeurs`, `masques`, `glacier`, `pere_noel`, `boules_neige`, `luge`, `chorale`,
+`charmeur`, `dromadaires`, `epices`, `tapis`, `samba`, `foot`, `garde`, `the_fou`, `telephone`,
+`clowns`, `barbe_a_papa`, `canon`, `peche_canards`.
+
 Les saynètes « rue seulement » ont besoin d'un mur et d'une chaussée ; la validation refuse
 de les mettre dans `saynetes_place`.
 
@@ -253,11 +303,10 @@ de les mettre dans `saynetes_place`.
 
 Il faut alors modifier le générateur (voir [04](04-etendre-le-generateur.md)) :
 
-- une **place** différente des quatre existantes (par exemple un port, un canal) ;
-- un **type de toit** ou de **balcon** nouveau (pagode, coupole, moucharabieh) ;
-- une forme de ville autre qu'une grille d'îlots carrés (canaux de Venise, ruelles
-  tortueuses, front de mer) ;
-- de **nouveaux modèles** (gondole, tuk-tuk, cerisier en fleurs, lanternes).
+- une **place** différente des onze existantes ;
+- un **type de toit** ou de **balcon** nouveau (coupole, moucharabieh) ;
+- une forme de ville autre qu'une grille d'îlots carrés (ruelles tortueuses, colline) ;
+- de **nouveaux modèles**.
 
 ## Dépannage
 

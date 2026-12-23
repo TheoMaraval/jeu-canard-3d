@@ -11,7 +11,12 @@ partage ouvre le menu natif (SMS, messageries) ; sur ordinateur, le message et l
 sont copiés.
 
 Le joueur cherche **30 canards en plastique jaunes** cachés dans un quartier dessiné, dense,
-plein de passants et de situations loufoques. Quatre villes : Paris, New York, Lille, Delhi.
+plein de passants et de situations loufoques. Onze villes : Paris, New York, Lille, Delhi,
+Tokyo (la nuit), Venise (canaux), Strasbourg (Noël), Marrakech, Rio (plage), Londres (pluie) et
+Luna Park (fête foraine, le soir).
+
+**Mode « Jouer à deux »** : deux téléphones, la même ville, les mêmes 30 canards, en même temps.
+Le premier qui touche un canard le prend ; le premier à 16 gagne. Voir « Le duel » plus bas.
 
 **Mode « Cacher mes canards »** : un joueur cache lui-même de 1 à 30 canards, puis envoie
 un lien de défi ; son ami les retrouve. Voir « Le mode défi » plus bas.
@@ -51,13 +56,16 @@ Ces règles sont garanties par le code. Si l'une casse, le jeu devient trop faci
  │  citygen/placement.py  choix des 30 canards et des 270 leurres                 │
  │  citygen/cachettes.py  cachettes du mode défi : filtre, empreinte (CRC32)      │
  │  citygen/maillage.py   primitives → triangles                                  │
+ │  citygen/voyage.py     briques des villes ajoutées en 12/2026 (canaux, plage…) │
+ │  ambiance.py           ciel, lumière, météo, nuit → ambiance.json              │
  └─────────────────────────────────────────────────────────────────────────────────┘
             │
             ▼
  ┌──────── Blender 5.3, en ligne de commande ─────────────────────────────────────┐
- │  build_assets.py    canard + 22 leurres jaunes          → assets/props.glb     │
+ │  build_assets.py    canard + 36 leurres jaunes          → assets/props.glb     │
  │  build_kit.py       81 modèles de décor (passants,      → assets/kit.glb       │
  │  (+ kit_loufoque)   véhicules, animaux, tags, arbres…)                         │
+ │  (+ kit_voyage)     modèles des nouvelles villes        → <ville>/kit.glb      │
  │  build_quartier.py  bâti de la ville + liste du décor   → quartier.glb,        │
  │                                                           decor.json           │
  │  place_objets.py    mesure ce qui est visible (rayons)  → placements.json,     │
@@ -69,6 +77,9 @@ Ces règles sont garanties par le code. Si l'une casse, le jeu devient trop faci
             ▼
  ┌──────── application web (app/, Vite + Three.js) ───────────────────────────────┐
  │  scene.js     charge les fichiers, dessine (style « dessin » : traits d'encre)  │
+ │  matieres.js  motifs à l'encre calculés, vitres allumées   (en partie testé)   │
+ │  ciel.js, meteo.js, lumieres.js  fond, socle, particules, halos                │
+ │  mouvements.js  décor animé (roue, montagnes russes, bateaux) (pur, testé)     │
  │  vue.js       position, zoom, seuil de révélation          (pur, testé)        │
  │  entrees.js   doigts, souris, molette                                          │
  │  picking.js   quel canard est sous le doigt                (pur, testé)        │
@@ -80,6 +91,11 @@ Ces règles sont garanties par le code. Si l'une casse, le jeu devient trop faci
  │  cachettes.js chargement de cachettes.json, aimant         (pur, testé)        │
  │  mesdefis.js  « Mes défis », dernier prénom                (pur, testé)        │
  │  cacher.js    écran « Cacher mes canards »                                     │
+ │  duel.js      règles du duel : numéro, tirage, prises      (pur, testé)        │
+ │  seance.js    déroulé d'un duel, sans réseau ni écran      (pur, testé)        │
+ │  mqtt.js, canal.js  liaison entre deux téléphones          (testé)             │
+ │  ecranduel.js, hudduel.js  écran du duel                                       │
+ │  alea.js      tirages reproductibles                       (pur, testé)        │
  │  son.js       « coin coin » et musique de fin, bouton son  (testé)             │
  │  mesure.js    mesure de fluidité (&debug dans l'adresse)   (testé)             │
  └─────────────────────────────────────────────────────────────────────────────────┘
@@ -97,11 +113,11 @@ changer l'un sans toucher à l'autre, tant que les formats ci-dessous sont respe
 |---|---|
 | `blender/themes/` | Une ville par fichier, plus `_commun.json` (valeurs par défaut) |
 | `blender/citygen/` | Le générateur, en Python pur (sauf `geo.py`, seul à utiliser Blender) |
-| `blender/tests/` | 57 tests du générateur, lancés sans Blender |
+| `blender/tests/` | 68 tests du générateur, lancés sans Blender |
 | `blender/*.py` | Les étapes Blender ; `tout_generer.sh` les enchaîne |
 | `blender/*.blend`, `blender/scenes/` | Fichiers Blender générés (utiles pour inspecter, régénérables) |
 | `assets/` | **Ce que l'app charge** : `props.glb`, `kit.glb`, `scenes.json`, `scenes/<ville>/`, et `sons/` (seul dossier écrit à la main, pas par le générateur) |
-| `app/` | L'application ; `app/tests/` : 98 tests |
+| `app/` | L'application ; `app/tests/` : 180 tests |
 | `.github/workflows/pages.yml` | La publication automatique |
 | `.claude/skills/` | Fiches de conseils Blender (dépôt `arjun988/blender-skills`, licence MIT) |
 | `docs/previews/` | Rendus Blender de contrôle (sans traits d'encre : le vrai rendu est dans l'app) |
@@ -118,7 +134,10 @@ décalées nettes, boutons qui s'enfoncent à l'appui, fond papier tramé. Tout 
 - Icônes : tracés SVG dans `index.html` (`<symbol id="i-…">`), réutilisés avec `<use>`.
   Les émojis ne servent qu'aux emblèmes des villes.
 - Mascotte : un canard dessiné en SVG (`<symbol id="canard">`), sur l'accueil, le
-  chargement, l'écran de fin et le compteur.
+  chargement, l'écran de fin et le compteur. La variable CSS `--plume` change sa couleur
+  (violet pour l'adversaire d'un duel).
+- Accueil : une « carte postale » par ville (`scenes/<ville>/vignette.webp`, photo prise dans
+  le jeu ; recette dans [05](05-publier-et-depanner.md)).
 - Retours de jeu : le compteur saute, un « +1 » jaillit, le téléphone vibre et un canard
   fait « coin coin » quand on en trouve un ; une petite musique, confettis, étoiles et titre selon la précision à la fin
   (`titreFin` : 70 % et plus « Œil de lynx », 40 % « Fin limier », sinon « Chasseur tenace »).
@@ -245,6 +264,22 @@ Le nom est découpé au tiret long « — » : « Paris » en titre, « Grands B
 `type` est un modèle de `kit.glb` ; `c` donne la couleur de chaque partie teintable du
 modèle (son « rôle » : `haut`, `bas`, `peau`, `caisse`, `toile`…).
 
+Deux clés facultatives : `"kit": true` à la racine (la ville a son propre `kit.glb`, en plus du kit
+commun) et `anim` sur une instance (décor animé, format en tête de `citygen/voyage.py` :
+`tourne`, `orbite`, `chemin`). La visibilité des cachettes est mesurée avec
+l'objet à sa position de départ : en passant, il peut masquer un canard un instant.
+
+### `assets/scenes/<ville>/kit.glb` — modèles propres à la ville
+
+Seulement les modèles que cette ville utilise (gondoles, enseignes, stands…). Les quatre
+premières villes n'en ont pas.
+
+### `assets/scenes/<ville>/ambiance.json` — ciel, lumière, météo
+
+Écrit par `blender/ambiance.py` à partir du bloc `ambiance` du thème (clés dans
+[02](02-ajouter-une-ville.md)). Absent : ambiance de jour neutre. Elle s'applique de la même
+façon aux canards et aux leurres, et ne change ni les cachettes ni la `version`.
+
 ### `assets/scenes/<ville>/quartier.glb` — le bâti
 
 Deux objets : `Quartier` (sol, rues, immeubles, toits, façades) et `Vitres` (translucides).
@@ -314,6 +349,61 @@ d'un message et d'un retour à l'accueil :
   disparue) est grisé et ne peut plus qu'être supprimé. `pageshow` redessine l'accueil
   après un retour arrière.
 
+## Le duel (« Jouer à deux »)
+
+### Déroulé
+
+1. Accueil → **Créer une partie** → choix de la ville. Le jeu tire un **numéro à 5 chiffres**.
+2. L'ami tape ce numéro sur l'accueil (**Rejoindre**) ou ouvre le lien d'invitation.
+3. Les deux villes chargées, chacun appuie sur « On y va ! » : compte à rebours commun, 3-2-1.
+4. 30 canards tirés au sort, les mêmes des deux côtés, que personne ne connaît d'avance. Les
+   miens passent au vert, ceux de l'adversaire au violet, en direct.
+5. À 16, écran de fin, puis « Revanche » (nouveaux canards, sans recharger la page).
+
+Le bouton canard fait surgir un « coin coin » moqueur chez l'adversaire. Le duel ne touche ni à
+la progression ni au record de la ville.
+
+### Adresses
+
+| Adresse | Pour qui |
+|---|---|
+| `?ville=tokyo&duel=nouveau` | L'hôte ; le numéro tiré remplace aussitôt `nouveau` |
+| `?ville=tokyo&duel=48213` | L'hôte, après un rechargement. Un ami qui reçoit cette adresse par erreur devient l'invité |
+| `?duel=48213` | L'invité : la ville vient de l'hôte |
+
+### La liaison (`canal.js`)
+
+Pas de serveur à nous : les messages passent par deux **relais MQTT publics et gratuits** (EMQX et
+HiveMQ, liste `RELAIS`), les deux à la fois. Si l'un tombe, l'autre suffit ; les doublons sont
+retirés. Le nom du sujet et la clé de chiffrement (AES-GCM) sont tirés du numéro.
+
+> Ce chiffrement écarte les curieux, il ne protège pas un secret : il n'y a que 90 000 numéros.
+> Ne passent que le prénom choisi, la ville et les canards trouvés. Ne rien y ajouter de personnel.
+
+Ces relais sont prêtés sans garantie. S'ils ferment, changer `RELAIS` suffit (tout serveur MQTT
+sur `wss://`). Pour s'en passer, il faudrait un serveur à nous : seul `canal.js` changerait.
+
+### Qui a touché le premier ? (`duel.js`, `seance.js`)
+
+Une prise est (canard, joueur, instant). L'invité cale son horloge sur celle de l'hôte (la mesure
+au plus court aller-retour). Pour chaque canard, chaque téléphone garde la prise **la plus
+ancienne**, et envoie son état complet chaque seconde. L'ordre d'arrivée, les doublons, les pertes
+et les coupures n'ont donc aucun effet : les deux écrans finissent d'accord. Les tests le
+vérifient avec un faux réseau qui perd 40 % des messages.
+
+| Cas | Ce qui se passe |
+|---|---|
+| Page rechargée en pleine manche | La partie reprend (`sessionStorage`) |
+| Coupure | Bandeau, reconnexion automatique, puis tout se remet d'accord |
+| L'adversaire quitte | Victoire par abandon |
+| L'adversaire disparaît sans prévenir | On peut continuer ; après 20 s, sa place peut être reprise avec le numéro |
+| Troisième joueur | « Cette partie est déjà complète » |
+| Versions de ville différentes | « Rechargez la page tous les deux » |
+| Numéro inconnu | « Personne ne répond au numéro… », et la recherche continue |
+
+Changer le format des messages ou `tirerCanards` : augmenter le chiffre à la fin de `SEL`
+(`canal.js`), pour que deux versions du jeu ne se rencontrent pas.
+
 ## La sauvegarde
 
 La progression est gardée dans le navigateur du joueur (`localStorage`), sous la clé
@@ -343,16 +433,22 @@ devenues fausses, seront ignorées au lieu d'afficher des canards « trouvés »
 | `jeu-canard-3d:mes-defis` | Liste des défis créés ici : `{id, ville, version, empreinte, prenom, numeros, cree}` |
 | `jeu-canard-3d:prenom` | Dernier prénom saisi, proposé d'office au défi suivant |
 | `jeu-canard-3d:defi:<code>` | Progression d'un défi **reçu** (même forme qu'une partie : `{trouves, taps, ecouleMs}`) ; la partie normale et le record de la ville ne sont pas touchés |
+| `jeu-canard-3d:duel` (**sessionStorage**) | Duel en cours sur cet onglet ; effacé quand on le quitte |
 
 ## Ce qui est vérifié, ce qui ne l'est pas
 
-- Les 57 tests du générateur et les 98 de l'app passent. GitHub relance à chaque publication
+- Les 68 tests du générateur et les 180 de l'app passent. GitHub relance à chaque publication
   ceux de l'app, précédés de `npm run lint` (ESLint `no-undef` : un nom non déclaré, par
   exemple un import retiré par erreur, bloque la publication).
 - Le mode défi a été vérifié dans le navigateur à 390 px (cacher, partager, ouvrir le lien,
   trouver, « Mes défis ») ; l'écran « Cacher » n'a pas de test automatique. Pas encore essayé
   sur un vrai téléphone.
-- Les quatre villes ont été contrôlées à l'image dans un navigateur d'ordinateur.
+- Les onze villes ont été contrôlées à l'image dans un navigateur d'ordinateur.
+- **Duel** : une manche entière, une revanche, un rechargement en pleine partie et un abandon
+  joués entre deux onglets du même ordinateur, avec les vrais relais (23/12/2026). Pas encore
+  essayé entre deux téléphones, ni en 4G.
+- **Nouvelles villes et décor animé sur téléphone : pas mesurés.** Tokyo dessine environ 960 000
+  triangles à zoom moyen, plus que Delhi. Le décor ralentit tout seul si l'appareil peine.
 - **Fluidité** : mesurée sur un iPhone récent (Delhi, la ville la plus lourde) : 59 images/s
   sans saccade, 4 à 7 ms par image, malgré 590 000 à 810 000 triangles. Vérifiée aussi par
   l'utilisateur sur un téléphone modeste : fluide (chiffres non relevés). Outil : `&debug`

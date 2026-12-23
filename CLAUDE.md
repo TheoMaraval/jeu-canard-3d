@@ -1,7 +1,8 @@
 # jeu-canard-3D — « Où sont les canards ? »
 
 Jeu d'observation 3D : trouver 30 canards en plastique jaunes cachés dans un quartier
-dessiné, dense et loufoque. Quatre villes : Paris, New York, Lille, Delhi.
+dessiné, dense et loufoque. Onze villes : Paris, New York, Lille, Delhi, Tokyo, Venise,
+Strasbourg, Marrakech, Rio, Londres, Luna Park. Seul, ou à deux en direct (duel).
 Successeur de `../jeuFind` (prototype 2D, référence historique seulement).
 
 - **En ligne** : https://theomaraval.github.io/jeu-canard-3d/ (dépôt `TheoMaraval/jeu-canard-3d`,
@@ -11,7 +12,7 @@ Successeur de `../jeuFind` (prototype 2D, référence historique seulement).
 
 | Tâche | Fichier |
 |---|---|
-| Architecture, formats de fichiers (dont `cachettes.json`, lien de défi), sauvegarde, charte de l'interface, son | `docs/01-comprendre-le-projet.md` |
+| Architecture, formats de fichiers (dont `cachettes.json`, `ambiance.json`, lien de défi), duel, sauvegarde, charte de l'interface, son | `docs/01-comprendre-le-projet.md` |
 | Créer ou modifier une ville (+ référence de toutes les clés de thème) | `docs/02-ajouter-une-ville.md` |
 | Difficulté | `docs/03-regler-la-difficulte.md` |
 | Nouveau modèle, saynète, place, toit, véhicule, leurre | `docs/04-etendre-le-generateur.md` |
@@ -32,6 +33,8 @@ Le générateur et l'app ne communiquent que par `assets/` (formats dans `docs/0
 | `src/style.css` | Charte « autocollant de BD » ; variables en tête (`--encre`, `--jaune`…) | — |
 | `src/main.js` | Assemble tout : accueil sans `?ville=` (avec « Mes défis »), sinon la partie, un défi reçu (`&defi=`) ou l'écran « Cacher » (`&cacher`) | — |
 | `src/scene.js` | Charge les fichiers de `assets/`, rendu toon + traits d'encre, instanciation ; canards fournis (défi), emplacements vides, `placerCanards`, `rebondir` ; repères des cachettes libres du mode Cacher (`creerReperes`, `majReperes`, `afficherReperes` : un seul maillage instancié, seules les libres dessinées) | — |
+| `src/matieres.js`, `ciel.js`, `meteo.js`, `lumieres.js` | Motifs à l'encre calculés dans le shader, vitres allumées, ciel et socle, particules, halos. `approche(ppm)` : ces lumières s'effacent de près, pour voir le bec | en partie |
+| `src/mouvements.js` | Décor animé (`anim` de `decor.json`) et rythme automatique (30, 15, figé) | oui |
 | `src/entrees.js` | Glisser, pincer, molette, tap | — |
 | `src/vue.js` | Position, zoom, seuil de révélation, projection écran | oui |
 | `src/picking.js` | Quel canard est sous le doigt | oui |
@@ -43,14 +46,18 @@ Le générateur et l'app ne communiquent que par `assets/` (formats dans `docs/0
 | `src/cachettes.js` | Charge `cachettes.json` ; aimant qui pose un canard sur la cachette la plus proche ; `cachettesLibres` (celles où poser, pour les repères : mêmes règles que l'aimant) ; `canardsDuDefi` | oui |
 | `src/mesdefis.js` | « Mes défis », dernier prénom, clé de progression d'un défi reçu | oui |
 | `src/cacher.js` | Écran « Cacher mes canards » : poser, retirer, brouillon automatique, partager | — |
+| `src/duel.js`, `alea.js` | Duel : numéro, tirage des 30 canards par graine, prises (la plus ancienne gagne), score, horloge, liens, textes | oui |
+| `src/seance.js` | Déroulé d'un duel sans réseau ni écran (états complets chaque seconde, reprise, remplacement, revanche) ; testé avec un faux réseau qui perd des messages | oui |
+| `src/mqtt.js`, `canal.js` | Liaison : deux relais MQTT publics à la fois, chiffrement AES-GCM tiré du numéro | oui |
+| `src/ecranduel.js`, `hudduel.js` | Écran du duel (`&duel=`) : salon, compte à rebours, scores, fin | — |
 | `src/mesure.js` | Mesure de fluidité, avec `&debug` dans l'adresse (chargé à la demande) | oui |
 | `src/son.js` | « coin coin » et musique de fin enregistrés (`assets/sons/`), cri synthétisé en secours, bouton son | oui |
 
-Tests : `app/tests/` (98). Polices Fredoka et Nunito embarquées via `@fontsource`.
+Tests : `app/tests/` (180). Polices Fredoka et Nunito embarquées via `@fontsource`.
 
 ## Règles qui définissent le jeu (ne pas casser)
 
-- Canards et 22 leurres partagent le même jaune (`#FFD21E`) et le même gabarit (0,50 m
+- Canards et 36 leurres partagent le même jaune (`#FFD21E`) et le même gabarit (0,50 m
   modélisé, 0,35 m en jeu). Le seul jaune du décor est la couleur `jaune` (gros leurres :
   taxis, stores, rickshaws). Si un canard se distingue à zoom moyen, le jeu est cassé.
 - Bec et œil visibles seulement à partir de 28 px à l'écran ; un tap ne trouve un canard
@@ -60,6 +67,11 @@ Tests : `app/tests/` (98). Polices Fredoka et Nunito embarquées via `@fontsourc
 - Mode défi : un canard de défi n'est posé que sur une cachette de `cachettes.json`
   (mêmes garanties de visibilité minimale et d'orientation, 1 m des leurres) ; son numéro
   est sa position dans la liste, ne jamais réordonner ce fichier.
+- Une ambiance (nuit, météo, lumière) s'applique pareil aux canards et aux leurres ; aucune
+  lumière jaune (la validation la refuse).
+- Duel : les deux écrans doivent toujours finir d'accord. Une prise = (canard, joueur, instant),
+  la plus ancienne gagne. Si le format des messages ou `tirerCanards` change, augmenter le
+  chiffre de `SEL` (`canal.js`).
 - Pas de pénalité pour un tap raté. Temps, taps et précision affichés en direct.
 - Sans `?ville=` dans l'adresse (ou avec une ville inconnue) : écran d'accueil. Changer de
   ville recharge la page : une seule scène 3D par page.
@@ -72,11 +84,12 @@ Blender n'est pas dans le PATH : `C:\Program Files\Blender Foundation\Blender 5.
 (trouvé tout seul par `tout_generer.sh`).
 
 ```bash
-python -m unittest discover -s blender/tests -t blender   # 57 tests, sans Blender, une vingtaine de secondes
+python -m unittest discover -s blender/tests -t blender   # 68 tests, sans Blender, une vingtaine de secondes
 bash blender/tout_generer.sh                              # tout régénérer (environ 30 min : le placement mesure 6 000 à 9 000 cachettes denses, 4 à 10 min par ville)
 bash blender/tout_generer.sh lille                        # une ville
+python blender/ambiance.py tokyo                          # ciel, lumière, météo : instantané, sans Blender, aucun canard ne bouge
 cd app && npm run dev                                     # http://localhost:5173 (accueil) ou /?ville=lille
-cd app && npm test                                        # 98 tests
+cd app && npm test                                        # 180 tests
 cd app && npm run lint                                    # no-undef : bloque la publication si un nom n'est pas déclaré
 ```
 
@@ -86,11 +99,11 @@ ouvrir directement `http://localhost:5173`. Recettes pour tester dans le navigat
 (taille d'écran, sauvegarde et record injectés, zoom sur un canard, sons neutralisés) :
 `docs/05`, section « Tester dans le navigateur ».
 
-## État (22/11/2026)
+## État (23/12/2026)
 
-- **Générateur** : quatre villes publiées ; style dessiné (toon + traits d'encre) ; vitres ;
-  kit de 81 modèles (passants, véhicules, animaux, tags, végétation) ; 18 saynètes ;
-  22 leurres ; validation des thèmes avec messages clairs ; une ville minimale (id, nom,
+- **Générateur** : onze villes publiées ; style dessiné (toon + traits d'encre) ; vitres ;
+  kit commun de 81 modèles, plus 122 modèles pour les sept nouvelles villes (`kit_voyage.py`,
+  chaque ville embarque les siens dans son `kit.glb`) ; 40 saynètes ; 36 leurres ; validation des thèmes avec messages clairs ; une ville minimale (id, nom,
   graine) se génère, garanti par un test.
 - **App** :
   - écran d'accueil (tickets de ville avec progression et pastille ★ du record) ;
@@ -101,6 +114,11 @@ ouvrir directement `http://localhost:5173`. Recettes pour tester dans le navigat
   - record (meilleur temps, puis moins de taps) par ville, gardé quand on rejoue ; écran de
     fin « Nouveau record ! » ou « Ton record » ;
   - panneau de mesure de fluidité avec `&debug` dans l'adresse.
+- **Duel « Jouer à deux » : fait (23/12/2026)**, spec
+  `docs/superpowers/specs/2026-12-23-voyage-et-duel-design.md`. Vérifié entre deux onglets avec les
+  vrais relais (manche entière, revanche, rechargement, abandon). **Pas encore entre deux téléphones.**
+- **Pas mesuré** : fluidité des nouvelles villes sur téléphone (Tokyo : environ 960 000 triangles à
+  zoom moyen, plus que Delhi).
 - **Mesuré** : fluidité sur un iPhone récent, Delhi (la plus lourde) : 59 images/s sans
   saccade, 4 à 7 ms par image, 590 000 à 810 000 triangles. Le jeu y tourne bien.
 - **Vérifié par l'utilisateur sur téléphone (22/11/2026)** : une partie complète jouée,
@@ -117,7 +135,7 @@ ouvrir directement `http://localhost:5173`. Recettes pour tester dans le navigat
   `docs/superpowers/specs/2026-11-22-cacher-mes-canards-design.md`, plan
   `docs/superpowers/plans/2026-11-22-cacher-mes-canards.md`. Vérifié dans le navigateur à
   390 px ; pas encore sur un vrai téléphone.
-- **Ensuite** : un niveau « expert » répondrait au « parfois assez facile » ; puis les
+- **Ensuite** : essayer le duel sur deux téléphones et mesurer Tokyo ; un niveau « expert » répondrait au « parfois assez facile » ; puis les
   restes du mode défi (liste dans `docs/06`, « Restes du mode défi »).
 
 ## Pièges pour Claude
@@ -144,6 +162,14 @@ ouvrir directement `http://localhost:5173`. Recettes pour tester dans le navigat
   partagée avec le jeu : un réglage propre aux denses passe par un paramètre explicite, sans
   toucher aux défauts. Après un placement relancé,
   `git diff --stat assets/scenes/*/placements.json` doit rester vide.
+- Les quatre premières villes gardent `"mesure": "exacte"` : la mesure rapide change leur `empreinte`,
+  donc annule les défis déjà envoyés. Une brique nouvelle doit être éteinte par défaut et ne rien
+  tirer au sort quand elle l'est (ou avoir son propre `random.Random`).
+- `build_kit.py` réordonne les sommets de `assets/kit.glb` même sans changement : le remettre avec
+  `git checkout assets/kit.glb` si le kit commun n'a pas changé.
+- Duel : `Date.now` et non `performance.now` (qui peut s'arrêter en veille) ; deux onglets partagent le
+  prénom (`localStorage`) mais pas la partie (`sessionStorage`). Le chiffrement exige https ou
+  localhost : pas d'essai par l'adresse IP locale.
 - Décor : ne pas utiliser `bmesh` (plus de 7 min par ville) ; passer par `citygen/maillage.py`.
 - Blender 5 : matériaux et monde créés par script ont un arbre de nœuds vide ; créer les
   nœuds explicitement (`material()` dans `blender/citygen/geo.py`).
@@ -179,7 +205,7 @@ ouvrir directement `http://localhost:5173`. Recettes pour tester dans le navigat
 - Les fiches de `.claude/skills/` (dépôt `arjun988/blender-skills`) sont des conseils, pas
   des modèles. Ne pas citer de noms de skills sans avoir listé le dépôt.
 - Le serveur MCP `blender` n'est pas utilisé : tout tourne en `blender --background`.
-- Les générations Blender des quatre villes sont longues : demander avant de les relancer
+- Les générations Blender des villes sont longues : demander avant de les relancer
   toutes si ce n'est pas nécessaire.
 
 ## Préférences de travail

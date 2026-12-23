@@ -1,7 +1,7 @@
 // Interface du duel : salon, compte à rebours, score en direct, moquerie, fin de manche.
 // Aucune règle ici (voir duel.js et seance.js) : seulement l'affichage.
 import { $, chrono, confettis, pourcent, relancer } from './hud.js';
-import { OBJECTIF } from './duel.js';
+import { OBJECTIF, enPhrase } from './duel.js';
 
 /** N'écrit que ce qui change : ces fonctions sont appelées dix fois par seconde. */
 const ecrire = (id, texte) => {
@@ -173,7 +173,7 @@ export function majRevanche({ parti, jeVeux, ilVeut, nomRival }) {
   b.classList.toggle('appel', ilVeut && !jeVeux && !parti);
   let texte = 'Revanche !';
   if (parti) texte = `${nomRival} a quitté`;
-  else if (jeVeux) texte = `On attend ${nomRival}…`;
+  else if (jeVeux) texte = `On attend ${enPhrase(nomRival)}…`;
   else if (ilVeut) texte = `${nomRival} veut sa revanche !`;
   ecrire('fd-revanche-texte', texte);
 }

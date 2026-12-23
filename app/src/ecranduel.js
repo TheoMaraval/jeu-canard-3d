@@ -11,7 +11,7 @@ import { creerCanal } from './canal.js';
 import { creerSeance } from './seance.js';
 import { canardsDuDefi, chargerCachettes } from './cachettes.js';
 import {
-  CANARDS_DUEL, OBJECTIF, lienDuel, lienHote, lireNumero, nouveauNumero, texteInvitationDuel, texteScoreDuel,
+  ANONYME, CANARDS_DUEL, OBJECTIF, enPhrase, lienDuel, lienHote, lireNumero, nouveauNumero, texteInvitationDuel, texteScoreDuel,
   tirerCanards, verdict,
 } from './duel.js';
 import { nettoyerPrenom } from './defi.js';
@@ -86,7 +86,8 @@ export async function duel(canvas, scenes, params) {
   const nomVille = () => decouperNom(info.nom).ville;
   const rang = hote ? 0 : 1;
   const envoyer = (o) => canal?.envoyer(o);
-  const nomRival = () => seance.lire().autre?.nom ?? 'Ton adversaire';
+  const nomRival = () => seance.lire().autre?.nom ?? ANONYME;
+  const nomCourt = () => (nomRival() === ANONYME ? 'Rival' : nomRival()); // là où la place manque
   const versMoi = ([a, b]) => (hote ? [a, b] : [b, a]);
 
   const sauver = () => { if (!arrete) garder({ numero, role, id: moi.id, nom: moi.nom, taps, gagnees, seance: seance.sauver() }); };
@@ -142,7 +143,7 @@ export async function duel(canvas, scenes, params) {
       scene.placerCanards([]);
       vue = creerVue(ecran(), scene.limites);
       rafraichir();
-      ouvrirCompte({ moi: moi.nom || 'Toi', rival: nomRival(), ville: nomVille() });
+      ouvrirCompte({ moi: moi.nom || 'Toi', rival: nomCourt(), ville: nomVille() });
       sauver();
     },
     depart: () => {
@@ -228,7 +229,7 @@ export async function duel(canvas, scenes, params) {
     // page rechargée en pleine manche : on reprend sans repasser par le salon
     if (seance.lire().manche > 0) {
       seance.pret();
-      if (seance.lire().phase === 'compte') ouvrirCompte({ moi: moi.nom || 'Toi', rival: nomRival(), ville: nomVille() });
+      if (seance.lire().phase === 'compte') ouvrirCompte({ moi: moi.nom || 'Toi', rival: nomCourt(), ville: nomVille() });
       else surEvenement.depart();
       fermerSalon();
     }
@@ -268,7 +269,7 @@ export async function duel(canvas, scenes, params) {
     ouvrirFinDuel({
       ...v,
       scores: [mien, sien],
-      nomRival: nomRival(),
+      nomRival: nomCourt(),
       ecouleMs: fin ? fin - depart : ecoule,
       taps,
       precision: taps ? mien / taps : 0,
@@ -298,10 +299,11 @@ export async function duel(canvas, scenes, params) {
     const l = seance.lire();
     const relais = canal?.branches() ?? 0;
     const attente = Date.now() - debut;
-    const base = { rival: l.autre && l.present ? l.autre.nom : null, rivalPret: l.autrePret };
+    const base = { rival: l.autre && l.present ? nomCourt() : null, rivalPret: l.autrePret };
     let pret = 'non';
     if (l.jePret) pret = 'fait';
     else if (scene && base.rival) pret = 'possible';
+    const nom = nomRival();
     let etat;
     let enAttente = true;
     if (!relais) {
@@ -309,11 +311,11 @@ export async function duel(canvas, scenes, params) {
     } else if (!base.rival) {
       if (hote) etat = 'En attente de ton adversaire…';
       else etat = attente > SANS_REPONSE_MS ? `Personne ne répond au numéro ${numero}. Vérifie-le avec ton ami ; on continue à chercher…` : 'Recherche de la partie…';
-    } else if (!scene) etat = `${base.rival} est là ! Chargement de ${info ? nomVille() : 'la ville'}…`;
+    } else if (!scene) etat = `${nom} est là ! Chargement de ${info ? nomVille() : 'la ville'}…`;
     else if (!l.jePret) {
-      etat = l.autrePret ? `${base.rival} n’attend plus que toi !` : `${base.rival} est là. Prêts pour le duel ?`;
+      etat = l.autrePret ? `${nom} n’attend plus que toi !` : `${nom} est là. Prêts pour le duel ?`;
       enAttente = false;
-    } else etat = `On attend ${base.rival}…`;
+    } else etat = `On attend ${enPhrase(nom)}…`;
     majSalon({ ...base, etat, attente: enAttente, pret });
   }
 
@@ -327,7 +329,7 @@ export async function duel(canvas, scenes, params) {
       return;
     }
     const nom = nomRival();
-    if (l.phase === 'jeu') majScores({ scores: versMoi(l.scores), nomRival: nom, ecouleMs: l.ecoule });
+    if (l.phase === 'jeu') majScores({ scores: versMoi(l.scores), nomRival: nomCourt(), ecouleMs: l.ecoule });
     if (l.phase === 'fin') majRevanche({ parti: l.parti || !l.present, jeVeux: l.jeVeuxRevanche, ilVeut: l.ilVeutRevanche, nomRival: nom });
     if (!canal?.branches()) afficherLiaison('Connexion perdue, on réessaie…');
     else afficherLiaison(l.phase === 'jeu' && !l.present ? `${nom} ne répond plus… continue, tout se remettra d’accord.` : '');

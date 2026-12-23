@@ -31,8 +31,11 @@ Après chaque modification : `python -m unittest discover -s blender/tests -t bl
 | Je veux ajouter… | Fichiers à toucher |
 |---|---|
 | Un modèle de décor (personnage, véhicule, objet, animal, plante) | `blender/build_kit.py` ou `kit_loufoque.py`, puis `KIT` et un appel dans `blender/citygen/layout.py` |
-| Une saynète | `layout.py` (une méthode `s_<nom>`) |
-| Une place centrale | `layout.py` (une méthode `square_<nom>`) |
+| Un modèle propre à une nouvelle ville | `blender/kit_voyage.py`, puis `KIT_VOYAGE` et un appel dans `citygen/voyage.py`. Régénérer la ville suffit : elle embarque ses modèles dans son `kit.glb` |
+| Une saynète | `layout.py` ou `voyage.py` (une méthode `s_<nom>`) |
+| Une place centrale | `layout.py` ou `voyage.py` (une méthode `square_<nom>`) |
+| Un décor animé | `voyage.py` : clé `anim` sur l'instance (format en tête du fichier) |
+| Un motif à l'encre, une météo | `app/src/matieres.js`, `app/src/meteo.js` ; la météo aussi dans `METEOS` (`layout.py`) |
 | Un élément de toit | `layout.py` (`extra_toit` et `EXTRAS_TOIT`) |
 | Un type de toit ou de balcon | `layout.py` (`immeuble`, `balcons`, `TOITS`, `BALCONS`) |
 | Un véhicule | `build_kit.py`, puis `VEHICULES` et `vehicule()` dans `layout.py` |
@@ -43,6 +46,21 @@ La validation des thèmes (`valider_theme` dans `layout.py`) découvre automatiq
 saynètes et les places ; pour les toits, balcons, éléments de toit et véhicules, il faut
 ajouter le nouveau nom à l'ensemble correspondant (`TOITS`, `BALCONS`, `EXTRAS_TOIT`,
 `VEHICULES`).
+
+### Ne pas déplacer les canards des villes publiées
+
+- Une brique éteinte dans un thème **ne tire rien au sort**. C'est ce qui permet d'en ajouter sans
+  toucher aux villes existantes ; `test_cachettes_denses.py` le vérifie.
+- Un ajout purement décoratif peut avoir son propre `random.Random(graine)`, comme
+  `_mur_aveugle` dans `voyage.py` : le tirage principal n'est pas décalé.
+- Relancer `build_kit.py` réordonne les sommets de `assets/kit.glb` même sans changement :
+  `git checkout assets/kit.glb` si le kit commun n'a pas changé.
+
+### Matériaux des modèles
+
+`T_<rôle>` : couleur choisie par la ville (4 rôles au plus). `K_<nom>` : couleur fixe.
+`N_<nom>` : couleur fixe **lumineuse** la nuit. `T_lum`, `T_lum2` : lumineux et choisi par la
+ville (néons). `K_Lampe` et `K_Phare` s'allument quand `nuit` dépasse 0,25.
 
 ## Modéliser un objet
 

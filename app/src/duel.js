@@ -151,6 +151,10 @@ export const lienHote = (href, ville, numero = 'nouveau') => {
   return u.href;
 };
 
+/** Nom d'un joueur qui n'a pas donné son prénom, en tête de phrase ; `enPhrase` pour le milieu. */
+export const ANONYME = 'Ton adversaire';
+export const enPhrase = (nom) => (nom === ANONYME ? 'ton adversaire' : nom);
+
 const de = (nom) => (/^[aeiouyàâäéèêëîïôöùûüh]/i.test(nom) ? `d’${nom}` : `de ${nom}`);
 export const texteInvitationDuel = ({ numero, ville }) => `🦆⚔️ Duel de canards : ${ville} ! Le premier à ${OBJECTIF} canards gagne. Numéro de jeu : ${numero}`;
 
@@ -161,15 +165,16 @@ export function verdict({ gagnant, moi, scores, nomAutre, abandon = false }) {
   if (abandon) return { titre: 'Victoire par abandon', phrase: `${nomAutre} a quitté la partie (${score}).`, issue: 'gagne' };
   if (gagnant === null) return { titre: 'Égalité !', phrase: `${score} : il faut une revanche.`, issue: 'egal' };
   if (gagnant === moi) {
-    return { titre: a - b >= 8 ? 'Victoire écrasante !' : 'Gagné !', phrase: `Tu bats ${nomAutre} ${score}.`, issue: 'gagne' };
+    return { titre: a - b >= 8 ? 'Victoire écrasante !' : 'Gagné !', phrase: `Tu bats ${enPhrase(nomAutre)} ${score}.`, issue: 'gagne' };
   }
-  return { titre: b - a <= 3 ? 'Perdu de justesse' : 'Perdu…', phrase: `C’est la victoire ${de(nomAutre)}, ${b} à ${a}.`, issue: 'perdu' };
+  return { titre: b - a <= 3 ? 'Perdu de justesse' : 'Perdu…', phrase: `C’est la victoire ${de(enPhrase(nomAutre))}, ${b} à ${a}.`, issue: 'perdu' };
 }
 
 export function texteScoreDuel({ gagnant, moi, scores, nomAutre, ville }) {
   const [a, b] = moi === 0 ? scores : [scores[1], scores[0]];
-  if (gagnant === null) return `🦆⚔️ ${ville} : égalité ${a} partout contre ${nomAutre} au duel de canards. À qui le tour ?`;
+  const lui = nomAutre === ANONYME ? 'mon adversaire' : nomAutre;
+  if (gagnant === null) return `🦆⚔️ ${ville} : égalité ${a} partout contre ${lui} au duel de canards. À qui le tour ?`;
   return gagnant === moi
-    ? `🦆🏆 ${ville} : j’ai battu ${nomAutre} ${a} à ${b} au duel de canards. À qui le tour ?`
-    : `🦆⚔️ ${ville} : ${nomAutre} m’a battu ${b} à ${a} au duel de canards. Qui me venge ?`;
+    ? `🦆🏆 ${ville} : j’ai battu ${lui} ${a} à ${b} au duel de canards. À qui le tour ?`
+    : `🦆⚔️ ${ville} : ${lui} m’a battu ${b} à ${a} au duel de canards. Qui me venge ?`;
 }

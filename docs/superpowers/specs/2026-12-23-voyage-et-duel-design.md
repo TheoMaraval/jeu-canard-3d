@@ -107,3 +107,15 @@ celui-ci sans toucher au reste.
 ## Journal des révisions
 
 - 2026-12-23 : première version.
+- 2026-12-23, après réalisation :
+  - le compte à rebours part quand **chacun a appuyé sur « On y va ! »**, pas dès que les villes
+    sont chargées : on a le temps d'écrire son prénom, et ce geste débloque le son sur iPhone ;
+  - deux relais seulement (EMQX, HiveMQ) : `test.mosquitto.org` et deux autres ne répondaient pas ;
+  - l'horloge est `Date.now` et non `performance.now`, qui peut s'arrêter pendant la veille ;
+  - ajouts : « coin coin » moqueur, reprise après un rechargement, place reprise après 20 s
+    d'absence, ami qui ouvre l'adresse de l'hôte redirigé comme invité, manches gagnées ;
+  - animation : 30 images/s, puis 15, puis figée selon l'appareil ;
+  - de près, halos et vitres allumées s'effacent (`approche` dans `matieres.js`) : ils délavaient les
+    canards derrière les vitres de Tokyo, contre la règle « bec et œil visibles » ;
+  - réglage `mesure` : la mesure rapide change l'empreinte de Lille, d'où `exacte` pour les quatre
+    premières villes ; `places`, `aveugles`, `matieres` et `leurres_plus` ajoutés aux thèmes.

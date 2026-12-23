@@ -6,7 +6,7 @@
 // le suivant, et un joueur qui recharge sa page retrouve la partie. L'hôte décide de la ville, de
 // la graine et du départ ; l'invité cale son horloge sur la sienne.
 import {
-  CANARDS_DUEL, COMPTE_MS, DELAI_FIN_MS, compter, creerHorloge, deballer, emballer, noterPrise, nouvelleGraine,
+  ANONYME, CANARDS_DUEL, COMPTE_MS, DELAI_FIN_MS, compter, creerHorloge, deballer, emballer, noterPrise, nouvelleGraine,
 } from './duel.js';
 
 export const ABSENT_MS = 7000; // sans nouvelles : « liaison perdue »
@@ -16,7 +16,7 @@ const RYTHME_REGLAGE_MS = 300; // tant que l'horloge de l'invité n'est pas rég
 const MESURES_MINI = 4;
 const COIN_MS = 1500;
 
-const nomPropre = (n) => (typeof n === 'string' && n.trim() ? n.trim().slice(0, 20) : 'Ton adversaire');
+const nomPropre = (n) => (typeof n === 'string' && n.trim() ? n.trim().slice(0, 20) : ANONYME);
 
 /**
  * @param o.role 'hote' | 'invite'
@@ -49,6 +49,8 @@ export function creerSeance({ role, moi, salon = null, envoyer, maintenant, surE
   let prises = new Map(deballer(memoire?.prises));
   let revancheDe = [0, 0]; // manche que chacun voudrait commencer
   let refuse = false;
+  let jePars = false; // j'ai dit au revoir : plus un mot
+  const adieux = new Map(); // joueur -> heure (chez lui) de son au revoir : ce qui est plus vieux est en retard
   let phase = 'attente'; // attente | compte | jeu | fin
   let annonce = 0; // manche dont le départ a été annoncé
   let fini = null;
@@ -107,7 +109,7 @@ export function creerSeance({ role, moi, salon = null, envoyer, maintenant, surE
   }
 
   function recevoir(m) {
-    if (!m || typeof m !== 'object' || m.de === moi.id || typeof m.de !== 'string') return;
+    if (jePars || !m || typeof m !== 'object' || m.de === moi.id || typeof m.de !== 'string') return;
     if (refuse) return;
     if (m.k === 'complet') {
       if (m.a === moi.id && !hote) { refuse = true; dire('complet'); }
@@ -136,6 +138,7 @@ export function creerSeance({ role, moi, salon = null, envoyer, maintenant, surE
     }
     if (m.k === 'adieu') {
       if (!autre) return;
+      if (Number.isFinite(m.h)) adieux.set(m.de, m.h);
       present = false;
       parti = true;
       if (enManche()) {
@@ -149,6 +152,7 @@ export function creerSeance({ role, moi, salon = null, envoyer, maintenant, surE
       }
       return;
     }
+    if (m.h <= adieux.get(m.de)) return; // message parti avant l'au revoir, arrivé après
     vu = maintenant();
     const nouveau = !autre;
     if (nouveau || autre.nom !== nomPropre(m.nom)) autre = { id: m.de, nom: nomPropre(m.nom) };
@@ -186,6 +190,7 @@ export function creerSeance({ role, moi, salon = null, envoyer, maintenant, surE
   }
 
   function tic() {
+    if (jePars) return;
     const t = maintenant();
     if (autre && present && t - vu > ABSENT_MS) {
       present = false;
@@ -243,10 +248,13 @@ export function creerSeance({ role, moi, salon = null, envoyer, maintenant, surE
     coin() {
       if (maintenant() - dernierCoin < COIN_MS || !present) return false;
       dernierCoin = maintenant();
-      envoyer({ k: 'coin', de: moi.id, nom: moi.nom, r: monRang });
+      envoyer({ k: 'coin', de: moi.id, nom: moi.nom, r: monRang, h: maintenant() });
       return true;
     },
-    adieu() { envoyer({ k: 'adieu', de: moi.id, r: monRang }); },
+    adieu() {
+      jePars = true;
+      envoyer({ k: 'adieu', de: moi.id, r: monRang, h: maintenant() });
+    },
     /** L'horloge locale a pu sauter (téléphone en veille) : on la recale. */
     reveiller() {
       horloge.oublier();

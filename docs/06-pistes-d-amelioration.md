@@ -9,6 +9,10 @@ Les idées sont classées par thème, avec une estimation de l'effort :
 
 Ces estimations supposent le code actuel ; elles n'ont pas été vérifiées en le faisant.
 
+**Fait le 23/12/2026** : sept nouvelles villes, nuit, météo, décor animé, duel à deux.
+**À faire en premier** : essayer le duel entre deux vrais téléphones et mesurer Tokyo et Strasbourg
+avec `&debug` (voir [05](05-publier-et-depanner.md)).
+
 **Ordre conseillé** : la fluidité est vérifiée sur un iPhone récent et sur un téléphone
 modeste, et une partie complète a été jouée (voir [01](01-comprendre-le-projet.md)). Le mode
 « Cacher mes canards » est fait (22/11/2026). Prochaine étape : les niveaux de difficulté,
@@ -179,11 +183,12 @@ niveaux 2 et 3 qu'une fois le jeu validé par des joueurs.
 | **Indices** | Après un certain temps, montrer la case de la grille où reste un canard (`zone` est déjà dans `placements.json`) | S |
 | **Canard doré** | Un canard rare et très bien caché, qui donne un bonus | S à M |
 | **Faux canards** | Leurre en forme de canard sans bec (ou un canard d'une autre couleur) : il faut vraiment regarder le bec | S |
-| **Canards qui bougent** | Un canard sur la tête d'un passant qui marche, sur un bus qui roule | L : il faut animer des objets, aujourd'hui tout est immobile |
-| **Nuit** | Ville sombre, lampadaires et fenêtres allumés, canards cachés dans les zones d'ombre | M |
-| **Météo et saisons** | Neige sur les toits, parapluies jaunes partout, feuilles d'automne | M |
+| **Canards qui bougent** | Un canard sur la tête d'un passant qui marche, sur un bus qui roule | M : le décor sait bouger, mais la visibilité d'un canard mobile n'est pas mesurée |
+| **Nuit, météo** | Fait pour les nouvelles villes. Reste : une version de nuit ou d'hiver des quatre premières (l'ambiance seule ne déplace aucun canard) | S |
 | **Caméra orientable** (4 angles) | Les canards cachés d'un côté ne se voient que d'un autre angle | XL : il faut détailler les quatre façades et mesurer la visibilité pour chaque angle |
-| **Plus de villes** | Tokyo, Rio, Marrakech : un thème suffit si le bâti est proche des styles existants. Venise (canaux) ou un front de mer demandent une nouvelle forme de carte | S par ville simple ; L pour une nouvelle forme |
+| **Plus de villes** | Onze aujourd'hui. Canaux, plage, neige et places multiples se règlent dans le thème | S par ville proche des existantes ; L pour une nouvelle forme |
+| **Duel : aller plus loin** | Plus de deux joueurs, manches en 3 points, « bonus » qui brouille l'écran de l'autre, coopération contre la montre | S à M chacun |
+| **Duel : liaison à nous** | Les relais publics sont gratuits mais sans garantie ; un petit service (Supabase Realtime, Cloudflare) les remplacerait dans `canal.js` | M |
 | **Classement en ligne** | Partager son temps avec d'autres joueurs | L : il faut un serveur |
 
 ---
@@ -193,13 +198,13 @@ niveaux 2 et 3 qu'une fois le jeu validé par des joueurs.
 | Idée | Pourquoi | Effort |
 |---|---|---|
 | **Relever les chiffres sur un téléphone modeste** | Jugé fluide par l'utilisateur, mais sans les chiffres de `&debug` ; les noter dans le tableau de docs/05 | S |
-| **Compresser les modèles** (Meshopt ou Draco) | Le site pèse environ 16 Mo : long en 4G | S à M |
+| **Compresser les modèles** (Meshopt ou Draco) | Une ville pèse 3,4 à 5,2 Mo : long en 4G | S à M |
 | **Niveaux de détail** | Passants et arbres simplifiés en vue d'ensemble | M |
 | **Application installable, hors ligne** (PWA) | Icône sur l'écran d'accueil, jeu sans réseau | S |
 | **Plus de sons** | Le « coin coin », la musique de fin (enregistrés) et la vibration existent ; manquent une ambiance de ville, un son de tap raté | S |
 | **Daltonisme** | Un canard trouvé passe au vert : ajouter aussi un signe (coche) | S |
 | **Test de bout en bout** | Aujourd'hui, l'affichage et les gestes ne sont testés qu'à la main ; un test automatique (Playwright) pourrait jouer une partie à chaque publication | M |
-| **Bundle plus léger** | Le code de l'app fait 630 Ko (Three.js surtout) ; découpage possible | S |
+| **Bundle plus léger** | Le code de l'app fait 885 Ko, 236 Ko compressé (Three.js surtout) ; découpage possible | S |
 
 ---
 
@@ -211,6 +216,8 @@ niveaux 2 et 3 qu'une fois le jeu validé par des joueurs.
 - Les images de `docs/previews/` n'ont ni traits d'encre ni toutes les couleurs.
 - Les tags ne vont que sur les bandeaux entre étages et sur les rideaux de fer.
 - Les saynètes de rue sont à l'étroit (trottoirs de 2 à 2,5 m).
-- Rien ne bouge : passants, animaux et véhicules sont immobiles.
+- Passants et animaux sont immobiles ; seuls bougent les manèges, bateaux, nuages et tapis volants.
+- Duel jamais essayé entre deux vrais téléphones ; nouvelles villes pas mesurées sur téléphone.
+- `docs/previews/` n'a pas d'aperçu des sept nouvelles villes (voir leurs cartes postales).
 - Une ou deux cases par ville ont parfois un canard plus visible que la règle
   (`assoupli` dans `placements.json`).

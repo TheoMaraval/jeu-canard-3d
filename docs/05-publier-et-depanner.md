@@ -32,9 +32,9 @@ npm run dev        # http://localhost:5173
 ## Les tests
 
 ```bash
-python -m unittest discover -s blender/tests -t blender   # 57 tests du générateur, sans Blender
+python -m unittest discover -s blender/tests -t blender   # 68 tests du générateur, sans Blender
 cd app && npm run lint                                    # ESLint no-undef (nom non déclaré)
-cd app && npm test                                        # 98 tests de l'app
+cd app && npm test                                        # 180 tests de l'app
 ```
 
 ## Publier
@@ -229,6 +229,30 @@ Internet doit avoir une licence claire : pas de son tiré de YouTube.
 le presse-papiers. Pour simuler le partage d'un téléphone :
 `Object.defineProperty(navigator, 'share', { configurable: true, value: async (d) => console.log(d) })`.
 
+**Duel** : deux onglets du même navigateur suffisent. Dans le premier, accueil → « Créer une
+partie » ; dans le second, `?duel=<numéro>`. À savoir :
+
+- Les deux onglets partagent le même prénom enregistré : le changer dans chaque salon.
+- `jeu.seance()` (console) donne la phase, les scores, la graine et l'adversaire ;
+  `jeu.relais()` le nombre de relais branchés (2 en temps normal).
+- `jeu.regler({ u, v, ppm })` déplace la vue ; calculer `u` et `v` du canard `i` avec `projeter`
+  (`await import('/src/vue.js')`, serveur de dev seulement), puis cliquer au centre de l'écran.
+- Couper le son dans **les deux** onglets avant de jouer.
+
+## Refaire la photo d'une ville (carte postale de l'accueil)
+
+Après un changement visible du décor ou de l'ambiance. Ouvrir `http://localhost:5173/?ville=X`,
+puis dans la console :
+
+```js
+const l = 600 / Math.min(devicePixelRatio, 2);
+const image = jeu.photo({ u: 0, v: 3, ppm: l / 115 }, l, l / 1.5, 'image/webp', 0.75);
+Object.assign(document.createElement('a'), { href: image, download: 'vignette.webp' }).click();
+```
+
+Ranger le fichier dans `assets/scenes/X/`. `115` est la largeur cadrée en mètres ; Luna Park et
+New York ont été pris à 124, avec `v` à 4 et 6 pour montrer la grande roue et les tours.
+
 ## Mesurer la fluidité (sur téléphone)
 
 Ajouter `&debug` à l'adresse d'une ville, par exemple
@@ -284,8 +308,12 @@ Leviers, du plus simple au plus profond :
 2. Dans `app/src/scene.js` : relever `SEUIL_CONTOURS_PPM` (les traits noirs autour des
    objets doublent leur coût ; ils ne sont dessinés qu'à partir de ce zoom).
 3. Dans `blender/build_kit.py` : alléger les personnages (360 triangles chacun).
-4. Compresser les fichiers `.glb` (Meshopt ou Draco) : le site pèse environ 16 Mo, long à
+4. Compresser les fichiers `.glb` (Meshopt ou Draco) : une ville pèse 3,4 à 5,2 Mo, long à
    charger en 4G. Voir [06](06-pistes-d-amelioration.md).
+
+Le décor animé (nuages, roue, neige) tourne à 30 images/s. S'il traîne, l'app passe d'elle-même à
+15 images/s, puis le fige (`ajusterRythme` dans `mouvements.js`) ; `jeu.stats().rythme` donne
+l'intervalle en cours. Il est aussi figé si le téléphone demande moins de mouvement.
 
 ## Problèmes connus et leurs causes
 
@@ -299,6 +327,9 @@ Leviers, du plus simple au plus profond :
 | Presque aucune cachette « à moitié visible » | Pas assez d'obstacles bas (murets, haies, étals, garde-corps) | Ajouter du décor qui masque partiellement, plutôt que d'élargir les plages de visibilité |
 | Publication en échec (croix rouge dans **Actions**) à l'étape `deploy-pages` : « No artifacts named "github-pages" were found » | Panne passagère de GitHub (le paquet a bien été envoyé, GitHub n'arrive pas à le relire) ; rien à voir avec le code | Le site reste sur la version précédente. Relancer la publication (**Re-run jobs** dans **Actions**) ou attendre le prochain `git push`. Si seuls `docs/` ou `CLAUDE.md` ont changé, le jeu en ligne est déjà à jour |
 | Aucun son sur iPhone (ni « coin coin » ni musique de fin), alors que le jeu marche | Téléphone en mode silencieux (interrupteur latéral ou bouton Action) : Safari coupe alors le son des pages web, mais pas celui des vidéos | Remettre le téléphone en sonnerie. Vérifier aussi le bouton haut-parleur du jeu et le volume. L'écran « Cacher » n'a pas de son, c'est voulu. Piste non faite : `navigator.audioSession.type = 'playback'` (Safari 16.4+) jouerait malgré le silencieux, mais peut mettre en pause la musique du téléphone |
+| Duel : « Impossible de joindre les relais du jeu » | Pas de réseau, réseau d'entreprise qui bloque les ports 8084 et 8884, ou relais publics fermés | Essayer en 4G. Si ça touche tout le monde : remplacer les adresses de `RELAIS` dans `app/src/canal.js` par d'autres serveurs MQTT en `wss://` |
+| Duel : « Le jeu à deux a besoin d'une adresse sécurisée » | Page ouverte en `http://` depuis un téléphone (serveur de dev) : le navigateur y interdit le chiffrement | Essayer sur le site publié, ou dans deux onglets de l'ordinateur (`localhost` est accepté) |
+| Duel : « pas la même version du jeu » | Un des deux téléphones a gardé l'ancienne page en cache après une publication | Recharger les deux pages |
 | Le cube et la caméra par défaut apparaissent dans un `.blend` | Script Blender lancé sans repartir d'une scène vide | Les scripts commencent par `read_factory_settings(use_empty=True)` |
 
 Pièges propres au travail avec Claude (navigateur intégré, scripts dans Git Bash) : voir

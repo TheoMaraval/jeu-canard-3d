@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { hasardDe } from '../src/alea.js';
 import { chargerCachettes } from '../src/cachettes.js';
 import {
-  CANARDS_DUEL, OBJECTIF, compter, creerHorloge, deballer, emballer, lienDuel, lienHote, lireNumero, nouveauNumero,
+  ANONYME, CANARDS_DUEL, OBJECTIF, compter, creerHorloge, deballer, emballer, lienDuel, lienHote, lireNumero, nouveauNumero,
   noterPrise, texteInvitationDuel, texteScoreDuel, tirerCanards, verdict,
 } from '../src/duel.js';
 import { ABSENT_MS, REMPLACE_MS, creerSeance } from '../src/seance.js';
@@ -111,6 +111,12 @@ describe('textes', () => {
     expect(verdict({ ...base, gagnant: 0, moi: 1 })).toMatchObject({ issue: 'perdu', phrase: 'C’est la victoire d’Anna, 16 à 9.' });
     expect(verdict({ gagnant: null, scores: [15, 15], moi: 1, nomAutre: 'Léo' }).issue).toBe('egal');
     expect(verdict({ gagnant: 1, scores: [3, 2], moi: 1, nomAutre: 'Léo', abandon: true }).phrase).toContain('Léo a quitté');
+  });
+  it('sans prénom, les phrases restent correctes', () => {
+    const o = { scores: [16, 9], nomAutre: ANONYME };
+    expect(verdict({ ...o, gagnant: 0, moi: 0 }).phrase).toBe('Tu bats ton adversaire 16 à 9.');
+    expect(verdict({ ...o, gagnant: 0, moi: 1 }).phrase).toBe('C’est la victoire de ton adversaire, 16 à 9.');
+    expect(texteScoreDuel({ ...o, gagnant: 0, moi: 0, ville: 'Rio' })).toContain('j’ai battu mon adversaire');
   });
   it('invitation et score', () => {
     expect(texteInvitationDuel({ numero: '48213', ville: 'Tokyo' })).toContain('48213');
@@ -286,6 +292,25 @@ describe('séance de duel', () => {
     const [nom, issue] = a.evenements.at(-1);
     expect(nom).toBe('fin');
     expect(issue).toMatchObject({ gagnant: 0, abandon: true });
+  });
+  it.each([1, 2, 3, 4, 5])('un état en retard sur l’au revoir ne fait pas croire à un retour (graine %i)', (graine) => {
+    const m = monde({ retard: [20, 1500], graine });
+    const [a, b] = demarrer(m);
+    m.avancer(4000);
+    b.s.adieu();
+    m.avancer(6000); // la page de B vit encore un instant et continue de battre
+    expect(a.s.lire()).toMatchObject({ phase: 'fin', parti: true, present: false });
+    expect(noms(a)).not.toContain('retour');
+  });
+  it('au revoir dans le salon : pas de fantôme non plus', () => {
+    const m = monde({ retard: [20, 1200], graine: 3 });
+    const a = m.hote();
+    const b = m.invite();
+    m.avancer(4000);
+    b.s.adieu();
+    m.avancer(3000);
+    expect(a.s.lire()).toMatchObject({ phase: 'attente', autre: null });
+    expect(noms(a).filter((e) => e === 'arrivee')).toHaveLength(1);
   });
   it('un troisième joueur est refusé sans gêner les deux autres', () => {
     const m = monde();
