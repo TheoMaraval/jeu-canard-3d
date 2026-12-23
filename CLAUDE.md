@@ -40,6 +40,8 @@ Le générateur et l'app ne communiquent que par `assets/` (formats dans `docs/0
 | `src/picking.js` | Quel canard est sous le doigt | oui |
 | `src/partie.js` | Trouvés, taps, temps | oui |
 | `src/sauvegarde.js` | Progression et record (meilleur temps) par ville (`localStorage`) | oui |
+| `src/classement.js`, `hudclassement.js` | Classement par ville (10 meilleurs temps et précisions, avec un nom), sur l'appareil seulement ; panneau et encart de l'écran de fin | logique |
+| `icones/generer.py` | Dessine l'icône de l'écran d'accueil dans `assets/icones/` (Chrome + Pillow) ; le manifeste y est écrit à la main | — |
 | `src/hud.js` | Affichage : accueil (mode Cacher, cartes « Mes défis »), compteur, chrono, aide, toasts, fin, confettis, HUD « Cacher », panneau du prénom | formats |
 | `src/partage.js` | Textes de score et d'invitation, partage natif ou copie (`partagerAvecRetour`), titres de fin (`sousTitreFin`) | oui |
 | `src/defi.js` | Code du lien de défi (encode, décode, vérifie), messages de rejet, textes, liens `&defi=` et `&cacher=` | oui |
@@ -53,7 +55,7 @@ Le générateur et l'app ne communiquent que par `assets/` (formats dans `docs/0
 | `src/mesure.js` | Mesure de fluidité, avec `&debug` dans l'adresse (chargé à la demande) | oui |
 | `src/son.js` | « coin coin » et musique de fin enregistrés (`assets/sons/`), cri synthétisé en secours, bouton son | oui |
 
-Tests : `app/tests/` (180). Polices Fredoka et Nunito embarquées via `@fontsource`.
+Tests : `app/tests/` (191). Polices Fredoka et Nunito embarquées via `@fontsource`.
 
 ## Règles qui définissent le jeu (ne pas casser)
 
@@ -89,7 +91,7 @@ bash blender/tout_generer.sh                              # tout régénérer (e
 bash blender/tout_generer.sh lille                        # une ville
 python blender/ambiance.py tokyo                          # ciel, lumière, météo : instantané, sans Blender, aucun canard ne bouge
 cd app && npm run dev                                     # http://localhost:5173 (accueil) ou /?ville=lille
-cd app && npm test                                        # 180 tests
+cd app && npm test                                        # 191 tests
 cd app && npm run lint                                    # no-undef : bloque la publication si un nom n'est pas déclaré
 ```
 
@@ -117,6 +119,8 @@ ouvrir directement `http://localhost:5173`. Recettes pour tester dans le navigat
 - **Duel « Jouer à deux » : fait (23/12/2026)**, spec
   `docs/superpowers/specs/2026-12-23-voyage-et-duel-design.md`. Vérifié entre deux onglets avec les
   vrais relais (manche entière, revanche, rechargement, abandon). **Pas encore entre deux téléphones.**
+- **Classement et icône (23/12/2026)** : classement local à l'appareil, choix de l'utilisateur après le refus
+  de Supabase (2 projets gratuits déjà actifs) ; détails `docs/01`, version en ligne `docs/06`.
 - **Pas mesuré** : fluidité des nouvelles villes sur téléphone (Tokyo : environ 960 000 triangles à
   zoom moyen, plus que Delhi).
 - **Mesuré** : fluidité sur un iPhone récent, Delhi (la plus lourde) : 59 images/s sans
@@ -192,14 +196,18 @@ ouvrir directement `http://localhost:5173`. Recettes pour tester dans le navigat
 - Ne pas déclencher le son dans le vrai navigateur pendant les tests (rallumer le son joue
   un cri) : analyser les sons avec un `OfflineAudioContext`, ou neutraliser `start` **et**
   `stop` de `AudioScheduledSourceNode` avant de jouer (recettes dans `docs/05`).
+- « Couleurs différentes sur Android » : thème sombre forcé par le navigateur, qui recolore le HTML et pas la
+  ville. `color-scheme: only light` l'empêche (reproduit et vérifié dans Chrome, `docs/05`) ; ne pas l'enlever.
+- `index.html` désigne les fichiers de `assets/` par `/icones/…` (Vite les rend relatifs) ; avec `./` ils seraient
+  cherchés dans `app/`.
 - Pas de son sur iPhone : vérifier d'abord le mode silencieux (interrupteur latéral ou bouton
   Action), le bouton haut-parleur du jeu et le volume ; l'écran « Cacher » n'a pas de son (voulu).
   Piste non faite : `navigator.audioSession.type = 'playback'` (Safari 16.4+) jouerait malgré
   le silencieux, mais peut couper la musique du téléphone (`docs/05`).
 - Un son ne doit jamais bloquer la partie : `coin()` et `fanfare()` avalent toute erreur
   audio. Garder ce `try/catch` (sans lui, une erreur empêchait l'écran de fin).
-- `assets/sons/` est le seul dossier de `assets/` écrit à la main (pas par le générateur) :
-  sons découpés et convertis en MP3 avec ffmpeg (recette dans `docs/05`). Ne jamais
+- `assets/sons/` et `assets/icones/` sont les seuls dossiers de `assets/` qui ne viennent pas du générateur de
+  villes. Sons découpés et convertis en MP3 avec ffmpeg (recette dans `docs/05`). Ne jamais
   récupérer un son sur YouTube ; un son d'Internet doit avoir une licence claire.
 - Vite renvoie `index.html` pour un fichier absent : un JSON « illisible » = fichier manquant.
 - Les fiches de `.claude/skills/` (dépôt `arjun988/blender-skills`) sont des conseils, pas

@@ -29,7 +29,7 @@ function icone(nom, classe = 'ico') {
   return svg;
 }
 
-function element(balise, classe, texte) {
+export function element(balise, classe, texte) {
   const e = document.createElement(balise);
   if (classe) e.className = classe;
   if (texte !== undefined) e.textContent = texte;
@@ -156,7 +156,7 @@ export function demanderPrenom(initial) {
  * Écran d'accueil : un ticket par ville.
  * @param villes [{id, embleme, couleur, ville, quartier, etat, avance (0–1), fini, record (« 8:12 » ou null)}]
  */
-export function afficherAccueil(villes, { choisir, inviter, cacher, creerDuel, rejoindre }) {
+export function afficherAccueil(villes, { choisir, inviter, cacher, creerDuel, rejoindre, classement }) {
   // les cartes servent à jouer, à choisir où cacher ses canards, ou à choisir la ville d'un duel
   const MODES = {
     jouer: { titre: 'Choisis ta ville', aller: choisir, libelle: null },
@@ -224,6 +224,7 @@ export function afficherAccueil(villes, { choisir, inviter, cacher, creerDuel, r
   }));
   passer('jouer'); // après les cartes (leurs libellés en dépendent) ; repart du mode normal
   $('inviter').onclick = inviter;
+  $('voir-classement').onclick = classement;
   $('accueil').hidden = false;
   $('hud').hidden = true;
   $('aide').hidden = true;
@@ -323,6 +324,7 @@ export function afficherFin(
   $('fin-temps').textContent = chrono(ecouleMs);
   $('fin-taps').textContent = String(taps);
   $('fin-precision').textContent = pourcent(precision, taps);
+  $('fin-classement').hidden = true; // montré par hudclassement.js, sauf pour un défi
   $('aide').hidden = true;
   $('fin').hidden = false;
   $('rejouer').onclick = rejouer;

@@ -34,7 +34,7 @@ npm run dev        # http://localhost:5173
 ```bash
 python -m unittest discover -s blender/tests -t blender   # 68 tests du générateur, sans Blender
 cd app && npm run lint                                    # ESLint no-undef (nom non déclaré)
-cd app && npm test                                        # 180 tests de l'app
+cd app && npm test                                        # 191 tests de l'app
 ```
 
 ## Publier
@@ -118,6 +118,17 @@ Puis ouvrir `/` (accueil avec les progressions) ou `/?ville=lille` (écran de fi
 Pour un record : `localStorage.setItem('jeu-canard-3d:paris:v3:record', JSON.stringify({ ecouleMs: 492000, taps: 44 }))`.
 Une sauvegarde à 29/30 plus rapide que le record, puis le dernier canard trouvé, montre
 « Nouveau record ! ». Effacer ensuite ces sauvegardes et records, toujours depuis `/scenes.json`.
+
+Pour un classement : `localStorage.setItem('jeu-canard-3d:paris:v3:classement',
+JSON.stringify([{ nom: 'Lou', ecouleMs: 492000, taps: 46, quand: Date.now() }]))`.
+
+**Voir le jeu avec le thème sombre forcé d'Android** (menus recolorés, ville intacte) :
+
+```powershell
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --user-data-dir="$env:TEMP\canard-sombre" --blink-settings=forceDarkModeEnabled=true --window-size=800,1280 --virtual-time-budget=5000 --screenshot="$env:TEMP\sombre.png" http://localhost:5173/
+```
+
+L'image doit être la même qu'avec les couleurs normales.
 
 **Zoomer sur un canard pour le trouver** (dans une partie, console) :
 

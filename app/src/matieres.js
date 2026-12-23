@@ -222,13 +222,13 @@ const FONCTIONS = {
     return mix(c, lampe * rideau * (0.86 + 0.14 * smoothstep(0.0, 1.6, fract(uv.y / 3.0) * 3.0)), allumee);`,
 };
 
-/** Uniformes partagés par tous les matériaux : une seule mise à jour par image. */
 /**
  * 0 de loin, 1 au zoom où l'on touche les canards (80 px par mètre). Les effets de lumière
  * (vitres allumées, halos) s'effacent avec : de près, un bec derrière une vitre doit se voir.
  */
 export const approche = (ppm) => Math.min(1, Math.max(0, (ppm - 35) / 45));
 
+/** Uniformes partagés par tous les matériaux : une seule mise à jour par image. */
 export function creerUniformes(THREE, ambiance) {
   const f = ambiance.fenetres?.length ? ambiance.fenetres : ['#ffe3c2'];
   return {

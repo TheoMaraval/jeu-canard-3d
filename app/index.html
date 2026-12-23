@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Canards">
+  <!-- icônes : app/icones/generer.py ; « / » = dossier assets/, réécrit en chemin relatif par Vite -->
+  <link rel="icon" href="/icones/icone-48.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="/icones/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icones/icone-180.png">
+  <link rel="manifest" href="/icones/manifest.webmanifest">
   <meta name="theme-color" content="#f6ecd4">
+  <!-- sans cela, le thème sombre d'Android recolore les menus (le canard y perd son trait d'encre) -->
+  <meta name="color-scheme" content="only light">
   <meta name="description" content="30 canards en plastique se cachent dans une ville pleine de monde. Sauras-tu tous les trouver ?">
   <title>Où sont les canards ?</title>
   <link rel="stylesheet" href="./src/style.css">
@@ -39,6 +47,7 @@
         <circle cx="83.4" cy="23.6" r="1.3" fill="#fff"/>
         <path d="M66 18c3-3 8-4 12-2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
       </symbol>
+      <symbol id="i-trophee" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H3.5c0 3.5 1.5 5.2 4 5.5M17 6h3.5c0 3.5-1.5 5.2-4 5.5M12 15v4M8 20h8"/></symbol>
     </defs>
   </svg>
 
@@ -78,7 +87,10 @@
         </div>
       </section>
 
-      <h2 id="titre-villes" aria-live="polite">Choisis ta ville</h2>
+      <div class="tete-villes">
+        <h2 id="titre-villes" aria-live="polite">Choisis ta ville</h2>
+        <button id="voir-classement" class="mini-bouton" type="button"><svg class="ico" aria-hidden="true"><use href="#i-trophee"/></svg> Classement</button>
+      </div>
       <div id="villes" class="villes"></div>
 
       <button id="cacher" class="bouton large" type="button">
@@ -145,6 +157,14 @@
         <div class="tuile"><svg class="ico" aria-hidden="true"><use href="#i-cible"/></svg><b id="fin-precision"></b><span>précision</span></div>
       </div>
       <p id="fin-record" class="record-fin" hidden></p>
+      <div id="fin-classement" class="fin-classement" hidden>
+        <p><span id="fin-rang" class="rang"></span><b id="fin-rang-texte"></b></p>
+        <label class="champ" for="fin-nom">Ton nom au classement</label>
+        <div class="nom-classement">
+          <input id="fin-nom" class="champ-texte" type="text" maxlength="20" autocomplete="off" enterkeyhint="done" placeholder="Joueur mystère">
+          <button id="fin-voir-classement" class="mini-bouton" type="button"><svg class="ico" aria-hidden="true"><use href="#i-trophee"/></svg> Classement</button>
+        </div>
+      </div>
       <div class="actions">
         <button id="partager-score" class="bouton large" type="button">
           <svg class="ico" aria-hidden="true"><use href="#i-partager"/></svg> <span id="partager-score-texte"></span>
@@ -191,6 +211,25 @@
     <span class="bulle"><b>Coin coin !</b><span id="moquerie-nom"></span></span>
     <svg class="rival" aria-hidden="true"><use href="#canard"/></svg>
   </div>
+
+  <!-- CLASSEMENT : les meilleures parties de cet appareil (hudclassement.js) -->
+  <section id="classement" class="voile" role="dialog" aria-modal="true" aria-labelledby="classement-titre" hidden>
+    <div class="carte-fin panneau classement">
+      <div class="classement-tete">
+        <h2 id="classement-titre"><svg class="ico" aria-hidden="true"><use href="#i-trophee"/></svg> Classement</h2>
+        <button id="classement-fermer" class="rond" type="button" aria-label="Fermer le classement"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg></button>
+      </div>
+      <div id="classement-villes" class="puces" role="group" aria-label="Ville"></div>
+      <div class="onglets" role="group" aria-label="Classer par">
+        <button id="tri-temps" type="button"><svg class="ico" aria-hidden="true"><use href="#i-chrono"/></svg> Temps</button>
+        <button id="tri-precision" type="button"><svg class="ico" aria-hidden="true"><use href="#i-cible"/></svg> Précision</button>
+      </div>
+      <ol id="classement-liste" class="classement-liste"></ol>
+      <p id="classement-vide" class="classement-vide" hidden></p>
+      <button id="classement-jouer" class="bouton large" type="button"></button>
+      <p class="pied">Les 10 meilleures parties par ville, jouées sur cet appareil.</p>
+    </div>
+  </section>
 
   <!-- DUEL : compte à rebours -->
   <section id="compte" class="voile compte" hidden>

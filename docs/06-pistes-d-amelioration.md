@@ -189,7 +189,7 @@ niveaux 2 et 3 qu'une fois le jeu validé par des joueurs.
 | **Plus de villes** | Onze aujourd'hui. Canaux, plage, neige et places multiples se règlent dans le thème | S par ville proche des existantes ; L pour une nouvelle forme |
 | **Duel : aller plus loin** | Plus de deux joueurs, manches en 3 points, « bonus » qui brouille l'écran de l'autre, coopération contre la montre | S à M chacun |
 | **Duel : liaison à nous** | Les relais publics sont gratuits mais sans garantie ; un petit service (Supabase Realtime, Cloudflare) les remplacerait dans `canal.js` | M |
-| **Classement en ligne** | Partager son temps avec d'autres joueurs | L : il faut un serveur |
+| **Classement en ligne** | Le classement existe sur chaque appareil (`classement.js`). Pour comparer entre téléphones, il faut une base : essai du 23/12/2026 avec Supabase, refusé parce que le compte avait déjà ses 2 projets gratuits actifs ; un projet gratuit se met aussi en pause après une semaine sans visite. Prévoir un contrôle des temps envoyés (triche) et des noms affichés | L |
 
 ---
 
@@ -200,7 +200,7 @@ niveaux 2 et 3 qu'une fois le jeu validé par des joueurs.
 | **Relever les chiffres sur un téléphone modeste** | Jugé fluide par l'utilisateur, mais sans les chiffres de `&debug` ; les noter dans le tableau de docs/05 | S |
 | **Compresser les modèles** (Meshopt ou Draco) | Une ville pèse 3,4 à 5,2 Mo : long en 4G | S à M |
 | **Niveaux de détail** | Passants et arbres simplifiés en vue d'ensemble | M |
-| **Application installable, hors ligne** (PWA) | Icône sur l'écran d'accueil, jeu sans réseau | S |
+| **Jeu hors ligne** | L'icône et l'installation sont faites (manifeste) ; reste à garder les fichiers sur l'appareil (service worker) | S à M |
 | **Plus de sons** | Le « coin coin », la musique de fin (enregistrés) et la vibration existent ; manquent une ambiance de ville, un son de tap raté | S |
 | **Daltonisme** | Un canard trouvé passe au vert : ajouter aussi un signe (coche) | S |
 | **Test de bout en bout** | Aujourd'hui, l'affichage et les gestes ne sont testés qu'à la main ; un test automatique (Playwright) pourrait jouer une partie à chaque publication | M |

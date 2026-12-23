@@ -2,6 +2,7 @@
    couleurs franches. Il prolonge le rendu de la ville (traits d'encre, aplats). */
 
 :root {
+  color-scheme: only light; /* pas de recoloration par le thème sombre du téléphone (voir aussi index.html) */
   --encre: #1c1b22;
   --papier: #f6ecd4;
   --carton: #fffaf0;
@@ -898,3 +899,94 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .moquerie.actif { visibility: visible; transform: none; }
 }
+
+/* ---------------------------------------------------------------- classement */
+
+.tete-villes { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 26px 0 12px; }
+.tete-villes h2 { margin: 0; }
+.mode-choix #voir-classement { display: none; } /* on choisit une ville pour autre chose : le titre prend la place */
+
+.rang {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  font: 700 17px var(--titre);
+  background: #fff;
+  border: 2px solid var(--encre);
+  border-radius: 50%;
+}
+.rang-1 { background: var(--jaune); }
+.rang-2 { background: #cfd8e6; }
+.rang-3 { background: #f2ae72; }
+
+.fin-classement { margin: 0 0 16px; padding: 10px 12px 12px; text-align: left; background: #fff; border: 2px solid var(--encre); border-radius: 14px; }
+.fin-classement p { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; line-height: 1.25; }
+.fin-classement .champ { margin-bottom: 4px; font-size: 14px; }
+.nom-classement { display: flex; align-items: center; gap: 8px; }
+.nom-classement .champ-texte { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px 12px; }
+.nom-classement .champ-texte:disabled { visibility: hidden; }
+
+.voile > .classement { width: min(100%, 460px); text-align: left; }
+/* minmax(0, …) : sinon la bande de villes, très large, pousse la carte hors de l'écran */
+#classement { grid-template-columns: minmax(0, 1fr); place-items: start center; padding-block: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom)); }
+.classement-tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.classement-tete h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.classement-tete h2 .ico { width: 30px; height: 30px; fill: var(--jaune); }
+
+/* une bande de villes qui défile, jusqu'aux bords de la carte */
+.puces { position: relative; display: flex; gap: 8px; margin: 0 -22px 14px; padding: 2px 22px 4px; overflow-x: auto; scrollbar-width: none; }
+.puces::-webkit-scrollbar { display: none; }
+.puce, .onglets button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  min-height: 44px;
+  padding: 6px 14px;
+  font: 600 15px var(--titre);
+  color: var(--encre);
+  white-space: nowrap;
+  background: #fff;
+  border: 2px solid var(--encre);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.puce .embleme { font-size: 20px; line-height: 1; }
+.puce[aria-pressed="true"], .onglets [aria-pressed="true"] { background: var(--jaune); }
+.puce:focus-visible, .onglets button:focus-visible, .ligne-ville:focus-visible { outline: 3px solid var(--orange); outline-offset: -4px; }
+
+.onglets { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 14px; }
+.onglets button:first-child { border-radius: 14px 0 0 14px; }
+.onglets button:last-child { margin-left: -2px; border-radius: 0 14px 14px 0; }
+
+.classement-liste { display: grid; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+.ligne-partie, .ligne-ville {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 5px 12px 5px 8px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: #fff;
+  border: 2px solid var(--encre);
+  border-radius: 14px;
+}
+.ligne-ville { cursor: pointer; }
+.classement-liste .la-mienne { background: #fff1b0; }
+.classement-liste .libre .ligne-ville { background: transparent; border-style: dashed; }
+.classement-liste .libre .chiffre-classement, .classement-liste .libre .detail { color: var(--doux); }
+.classement-liste .texte { min-width: 0; }
+.classement-liste .nom, .classement-liste .detail { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.classement-liste .nom { font-size: 17px; font-weight: 800; line-height: 1.2; }
+.classement-liste .detail { font-size: 13.5px; font-weight: 700; color: var(--doux); }
+.classement-liste .embleme { font-size: 26px; line-height: 1; text-align: center; }
+.chiffre-classement { font: 700 21px var(--titre); font-variant-numeric: tabular-nums; }
+.classement-vide { margin: 0 0 16px; padding: 22px 16px; font-weight: 700; line-height: 1.4; text-align: center; border: 2px dashed var(--encre); border-radius: 14px; }
+.classement .pied { margin: 12px 0 0; text-align: center; }

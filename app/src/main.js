@@ -16,10 +16,14 @@ import { choisirCanard } from './picking.js';
 import { creerSon } from './son.js';
 import { canardsDuDefi, chargerCachettes } from './cachettes.js';
 import {
-  decoderDefi, encoderDefi, libelleRenvoi, lienCacher, lienDefi, messageRejet, texteInvitationDefi, texteTempsDefi,
-  titreDefi, titreFinDefi, verifierDefi,
+  decoderDefi, encoderDefi, libelleRenvoi, lienCacher, lienDefi, messageRejet, nettoyerPrenom, texteInvitationDefi,
+  texteTempsDefi, titreDefi, titreFinDefi, verifierDefi,
 } from './defi.js';
-import { cleDefiRecu, detailDefi, estValable, listerDefis, supprimerDefi, trouverDefi } from './mesdefis.js';
+import {
+  cleDefiRecu, dernierPrenom, detailDefi, estValable, listerDefis, retenirPrenom, supprimerDefi, trouverDefi,
+} from './mesdefis.js';
+import { ajouterPartie, champions, lireClassement, renommer, trier } from './classement.js';
+import { afficherRangFin, ouvrirClassement } from './hudclassement.js';
 import {
   borner, creerVue, deplacer, estRevele, ppmMini, ppmRevelation, projeter, zoomer,
 } from './vue.js';
@@ -86,8 +90,20 @@ function accueil(scenes) {
       if (numero) location.href = lienDuel(location.href, numero);
       return Boolean(numero);
     },
+    classement: () => montrerClassement(scenes, { jouer: allerA }),
   });
   montrerMesDefis(scenes);
+}
+
+/** Panneau « Classement » : ouvert depuis l'accueil, ou depuis l'écran de fin sur la ville jouée. */
+function montrerClassement(scenes, options = {}) {
+  const parId = new Map(scenes.map((s) => [s.id, s]));
+  ouvrirClassement({
+    villes: scenes.map((s) => ({ id: s.id, nom: decouperNom(s.nom).ville, embleme: s.embleme ?? '🏙️', total: s.canards ?? 30 })),
+    lire: (id, tri) => trier(lireClassement(localStorage, parId.get(id)), tri),
+    premiers: (tri) => champions(localStorage, scenes, tri),
+    ...options,
+  });
 }
 
 /** Section « Mes défis » : renvoyer, modifier ou supprimer un défi créé sur cet appareil. */
@@ -167,9 +183,10 @@ function refuser(scenes, { raison, contexte }) {
 
 /**
  * Une partie : la ville normale, ou un défi reçu.
+ * @param scenes toutes les villes, pour le classement
  * @param recu null, ou {code, defi: {prenom, numeros…}, canards} (voir preparerDefi)
  */
-async function jouer(info, recu = null) {
+async function jouer(info, scenes, recu = null) {
   const { ville } = decouperNom(info.nom);
   afficherChargement(true, recu ? `${titreDefi(recu.defi.prenom)} · ${ville}…` : `Chargement de ${ville}…`);
   const t0 = performance.now();
@@ -232,6 +249,27 @@ async function jouer(info, recu = null) {
     });
   };
 
+  /** Note la partie finie au classement de la ville, sous le dernier nom utilisé (modifiable). */
+  const classer = () => {
+    const { ecouleMs, taps } = partie;
+    const { partie: classee, rangs, nombre } = ajouterPartie(localStorage, info, {
+      nom: dernierPrenom(localStorage), ecouleMs, taps, quand: Date.now(),
+    });
+    afficherRangFin({
+      rangs,
+      nombre,
+      ville,
+      nom: classee.nom,
+      renommer: (nom) => {
+        renommer(localStorage, info, classee, nom);
+        retenirPrenom(localStorage, nettoyerPrenom(nom));
+      },
+      voir: () => montrerClassement(scenes, {
+        ville: info.id, estLaMienne: (p) => p.ecouleMs === classee.ecouleMs && p.taps === classee.taps,
+      }),
+    });
+  };
+
   const finir = () => {
     clearInterval(minuteur);
     majStats(); // dernière valeur exacte, figée
@@ -258,6 +296,7 @@ async function jouer(info, recu = null) {
     // le record survit à « Rejouer », qui n'efface que la partie
     const { ancien } = retenirRecord(localStorage, info.id, info.version, resume());
     afficherFin(resume(), medaille, texteRecord(resume(), ancien), actions, { sousTitre });
+    classer();
   };
 
   const son = creerSon();
@@ -351,13 +390,13 @@ async function demarrer() {
     return;
   }
   if (!params.has('defi')) {
-    await jouer(info);
+    await jouer(info, scenes);
     return;
   }
   afficherChargement(true, 'Préparation du défi…');
   const prepare = await preparerDefi(info, params.get('defi'));
   if (!prepare.ok) refuser(scenes, prepare);
-  else await jouer(info, prepare);
+  else await jouer(info, scenes, prepare);
 }
 
 demarrer().catch((erreur) => {

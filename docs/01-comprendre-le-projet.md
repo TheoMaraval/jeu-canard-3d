@@ -85,6 +85,7 @@ Ces règles sont garanties par le code. Si l'une casse, le jeu devient trop faci
  │  picking.js   quel canard est sous le doigt                (pur, testé)        │
  │  partie.js    trouvés, taps, temps                         (pur, testé)        │
  │  sauvegarde.js progression et record par ville             (pur, testé)        │
+ │  classement.js, hudclassement.js  meilleures parties     (en partie testé)   │
  │  hud.js       accueil, compteur, chrono, précision, écran de fin, mode Cacher  │
  │  partage.js   messages de score et d'invitation, partage   (pur, testé)        │
  │  defi.js      code du lien de défi, rejets, textes         (pur, testé)        │
@@ -116,8 +117,8 @@ changer l'un sans toucher à l'autre, tant que les formats ci-dessous sont respe
 | `blender/tests/` | 68 tests du générateur, lancés sans Blender |
 | `blender/*.py` | Les étapes Blender ; `tout_generer.sh` les enchaîne |
 | `blender/*.blend`, `blender/scenes/` | Fichiers Blender générés (utiles pour inspecter, régénérables) |
-| `assets/` | **Ce que l'app charge** : `props.glb`, `kit.glb`, `scenes.json`, `scenes/<ville>/`, et `sons/` (seul dossier écrit à la main, pas par le générateur) |
-| `app/` | L'application ; `app/tests/` : 180 tests |
+| `assets/` | **Ce que l'app charge** : `props.glb`, `kit.glb`, `scenes.json`, `scenes/<ville>/`, `sons/` (écrit à la main) et `icones/` (icône et manifeste, voir `app/icones/generer.py`) |
+| `app/` | L'application ; `app/tests/` : 191 tests ; `app/icones/generer.py` : dessine l'icône |
 | `.github/workflows/pages.yml` | La publication automatique |
 | `.claude/skills/` | Fiches de conseils Blender (dépôt `arjun988/blender-skills`, licence MIT) |
 | `docs/previews/` | Rendus Blender de contrôle (sans traits d'encre : le vrai rendu est dans l'app) |
@@ -349,6 +350,19 @@ d'un message et d'un retour à l'accueil :
   disparue) est grisé et ne peut plus qu'être supprimé. `pageshow` redessine l'accueil
   après un retour arrière.
 
+## L'icône et l'écran d'accueil du téléphone
+
+« Ajouter à l'écran d'accueil » donne un canard sur l'eau, nommé « Canards », et le jeu s'ouvre sans la
+barre du navigateur. iPhone lit `apple-touch-icon` (`icone-180.png`) ; Android lit
+`assets/icones/manifest.webmanifest`, avec une version « masque » au canard plus petit, qu'il découpe
+en rond. Changer le dessin : modifier `app/icones/generer.py`, puis `python app/icones/generer.py`.
+
+Un raccourci déjà posé garde son ancienne image : il faut le remettre. Sur iPhone, le jeu ouvert
+depuis l'écran d'accueil a sa propre sauvegarde, séparée de celle de Safari.
+
+**Toujours en couleurs claires** : `color-scheme: only light` (balise dans `index.html` et `style.css`).
+Sans cela, le thème sombre d'Android recolore les menus, pas la ville (détails dans `docs/05`).
+
 ## Le duel (« Jouer à deux »)
 
 ### Déroulé
@@ -426,6 +440,20 @@ devenues fausses, seront ignorées au lieu d'afficher des canards « trouvés »
 - augmenter la `version` d'une ville efface aussi ses records : ses canards ont changé,
   les anciens temps ne se comparent plus.
 
+**Le classement** (`classement.js`) garde, par ville et par `version`, les 10 meilleurs temps et les
+10 meilleures précisions, sous `jeu-canard-3d:<ville>:v<version>:classement` : une liste de
+`{ nom, ecouleMs, taps, quand }`.
+
+- Il est **propre à l'appareil** (choix du 23/12/2026) : rien n'est envoyé, deux téléphones ne voient
+  pas leurs temps. Une tablette partagée réunit donc ceux qui y jouent. Version en ligne : `docs/06`.
+- Une partie finie y entre toute seule, sous le dernier nom utilisé ; l'écran de fin montre la place
+  obtenue et permet de changer le nom (retenu à chaque frappe). Sans nom : « Joueur mystère ».
+- Temps : le plus rapide, puis le moins de taps. Précision : le moins de taps, puis le plus rapide.
+- Une partie finie puis rouverte (même temps au millième, mêmes taps) n'est pas comptée deux fois.
+- Le record et la partie finie d'avant le classement y apparaissent, sans date.
+- Un défi reçu et un duel n'y entrent pas : ce ne sont pas les mêmes canards.
+- Panneau : bouton « Classement » de l'accueil (toutes les villes, puis chacune) ou de l'écran de fin.
+
 **Mode défi** : deux clés et une famille de clés de plus (`mesdefis.js`) :
 
 | Clé | Contenu |
@@ -437,7 +465,7 @@ devenues fausses, seront ignorées au lieu d'afficher des canards « trouvés »
 
 ## Ce qui est vérifié, ce qui ne l'est pas
 
-- Les 68 tests du générateur et les 180 de l'app passent. GitHub relance à chaque publication
+- Les 68 tests du générateur et les 191 de l'app passent. GitHub relance à chaque publication
   ceux de l'app, précédés de `npm run lint` (ESLint `no-undef` : un nom non déclaré, par
   exemple un import retiré par erreur, bloque la publication).
 - Le mode défi a été vérifié dans le navigateur à 390 px (cacher, partager, ouvrir le lien,
