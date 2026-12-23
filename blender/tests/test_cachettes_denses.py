@@ -99,7 +99,9 @@ class TestCachettesDenses(unittest.TestCase):
                 jeu = sum(1 for s in plan["slots"] if s["lieu"] == "vitre")
                 denses = [d for d in plan["cachettes_denses"] if d["lieu"] == "vitre"]
                 self.assertGreater(len(denses), 4 * jeu)
-                self.assertGreaterEqual(len({d["pos"][2] for d in denses}), 5)  # vitrines et plusieurs étages
+                # vitrines et chaque étage : les immeubles les plus bas en ont trois
+                niveaux = 1 + charger_theme(ville)["style"]["etages"][1]
+                self.assertGreaterEqual(len({d["pos"][2] for d in denses}), min(5, niveaux))
 
     def test_au_sol_hors_des_immeubles(self):
         for ville, plan in PLANS.items():

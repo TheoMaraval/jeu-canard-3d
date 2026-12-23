@@ -1,0 +1,35 @@
+{
+ "ciel": [
+  "#F2B27A",
+  "#F8D3A6",
+  "#FDECD6"
+ ],
+ "motif_ciel": "nuages",
+ "soleil": {
+  "couleur": "#FFF4E0",
+  "force": 1.0
+ },
+ "ambiante": {
+  "ciel": "#FFFFFF",
+  "sol": "#EFE6D8",
+  "force": 2.1
+ },
+ "nuit": 0,
+ "fenetres": [
+  "#FFE3C2"
+ ],
+ "part_fenetres": 0.5,
+ "meteo": "poussiere",
+ "socle": [
+  "#B87A54",
+  "#855038"
+ ],
+ "matieres": {
+  "chaux": "enduit",
+  "terracotta": "enduit",
+  "sable": "enduit",
+  "turquoise": "enduit",
+  "rose_jaipur": "enduit",
+  "gres": "brique"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "ciel": [
+  "#27355F",
+  "#5D6FA3",
+  "#E3A7A0"
+ ],
+ "motif_ciel": "etoiles",
+ "soleil": {
+  "couleur": "#FFE0D0",
+  "force": 0.75
+ },
+ "ambiante": {
+  "ciel": "#CFDcFF",
+  "sol": "#A890B8",
+  "force": 1.9
+ },
+ "nuit": 0.75,
+ "fenetres": [
+  "#FFE3C2",
+  "#FFD6A8",
+  "#FFE9D6"
+ ],
+ "part_fenetres": 0.6,
+ "meteo": "neige",
+ "socle": [
+  "#7E6A66",
+  "#4C4660"
+ ],
+ "matieres": {
+  "blanc_casse": "enduit",
+  "saumon": "enduit",
+  "vert_alsace": "enduit",
+  "bleu_alsace": "enduit",
+  "ocre_clair": "enduit",
+  "rouge_alsace": "enduit",
+  "rose_alsace": "enduit",
+  "trottoir": "neige"
+ }
+}

@@ -38,5 +38,75 @@
   "couleur": "#C93F8E",
   "canards": 30,
   "empreinte": "iaae"
+ },
+ {
+  "id": "tokyo",
+  "nom": "Tokyo — Kabukichō, la nuit",
+  "version": 1,
+  "ordre": 4,
+  "embleme": "🏮",
+  "couleur": "#E23D6B",
+  "canards": 30,
+  "empreinte": "fks0"
+ },
+ {
+  "id": "venise",
+  "nom": "Venise — Carnaval",
+  "version": 1,
+  "ordre": 5,
+  "embleme": "🎭",
+  "couleur": "#1E8A8A",
+  "canards": 30,
+  "empreinte": "hlvy"
+ },
+ {
+  "id": "strasbourg",
+  "nom": "Strasbourg — Marché de Noël",
+  "version": 1,
+  "ordre": 6,
+  "embleme": "🎄",
+  "couleur": "#C62F3B",
+  "canards": 30,
+  "empreinte": "w2uu"
+ },
+ {
+  "id": "marrakech",
+  "nom": "Marrakech — La médina",
+  "version": 1,
+  "ordre": 7,
+  "embleme": "🐪",
+  "couleur": "#D9622B",
+  "canards": 30,
+  "empreinte": "3nzg"
+ },
+ {
+  "id": "rio",
+  "nom": "Rio — Plage et carnaval",
+  "version": 1,
+  "ordre": 8,
+  "embleme": "🦜",
+  "couleur": "#1FA35B",
+  "canards": 30,
+  "empreinte": "8pua"
+ },
+ {
+  "id": "londres",
+  "nom": "Londres — Averse sur l'horloge",
+  "version": 1,
+  "ordre": 9,
+  "embleme": "☂️",
+  "couleur": "#2B4C8C",
+  "canards": 30,
+  "empreinte": "0w02"
+ },
+ {
+  "id": "luna_park",
+  "nom": "Luna Park — La fête foraine",
+  "version": 1,
+  "ordre": 10,
+  "embleme": "🎡",
+  "couleur": "#7B3FC4",
+  "canards": 30,
+  "empreinte": "a171"
  }
 ]

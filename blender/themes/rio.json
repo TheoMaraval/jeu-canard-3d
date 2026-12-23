@@ -1,0 +1,266 @@
+{
+  "id": "rio",
+  "nom": "Rio — Plage et carnaval",
+  "embleme": "🦜",
+  "couleur": "#1FA35B",
+  "ordre": 8,
+  "version": 1,
+  "graine": 21000,
+  "ilots": 4,
+  "rue": 8,
+  "trottoir": 2.0,
+  "square": [
+    2,
+    2
+  ],
+  "places": {
+    "0,3": "morro"
+  },
+  "mer": {
+    "largeur": 26
+  },
+  "leurres_par_lieu": {
+    "eau": [
+      "Leurre_Bouee",
+      "Leurre_Bouee",
+      "Leurre_PetitBateau",
+      "Leurre_SousMarin",
+      "Leurre_Ballon",
+      "Leurre_Smiley",
+      "Leurre_Banane"
+    ]
+  },
+  "leurres_plus": {
+    "sol": [
+      "Leurre_Ananas",
+      "Leurre_Ananas",
+      "Leurre_Bouee",
+      "Leurre_Ballon",
+      "Leurre_Parasol",
+      "Leurre_Seau"
+    ],
+    "toit": [
+      "Leurre_Ananas",
+      "Leurre_Bouee"
+    ],
+    "vitre": [
+      "Leurre_Ananas",
+      "Leurre_Masque"
+    ]
+  },
+  "style": {
+    "square": "rio",
+    "toit": "plat",
+    "etages": [
+      1,
+      3
+    ],
+    "largeur_lot": [
+      5,
+      8
+    ],
+    "profondeur": 6,
+    "murs": [
+      "mangue",
+      "corail",
+      "turquoise",
+      "lilas",
+      "menthe",
+      "ciel_rio",
+      "blanc_casse",
+      "rose_vif"
+    ],
+    "bandeaux": [
+      "blanc_casse",
+      "turquoise"
+    ],
+    "volets": [
+      "v_turquoise",
+      "v_bleu",
+      "blanc"
+    ],
+    "auvents": [
+      "v_rouge",
+      "v_vert",
+      "v_turquoise",
+      "v_violet",
+      "v_rose"
+    ],
+    "accents": [
+      "v_turquoise",
+      "v_rose",
+      "v_vert"
+    ],
+    "balcons": "jharokha",
+    "toit_extras": [
+      "caisse_eau",
+      "caisse_eau",
+      "caisse_eau",
+      "piscine",
+      "piscine",
+      "parabole",
+      "linge",
+      "transat",
+      "transat",
+      "jardin",
+      "singe",
+      "antenne"
+    ],
+    "gens_sur_toits": 0.6,
+    "auvent": 0.6,
+    "toile_jaune": 0.16,
+    "arbres": 0.3,
+    "etals": 0.2,
+    "foule": 8,
+    "trafic": 4,
+    "tags": 0.55,
+    "lierre": 0.14,
+    "pots": 0.2,
+    "vehicules": [
+      "kombi",
+      "kombi",
+      "taxi",
+      "taxi",
+      "bus",
+      "voiture",
+      "scooter"
+    ],
+    "vehicule_court": "kombi",
+    "bus": [
+      "v_vert",
+      "v_bleu"
+    ],
+    "voitures": [
+      "v_rouge",
+      "v_turquoise",
+      "v_bleu",
+      "blanc",
+      "v_rose"
+    ],
+    "cordes": [
+      {
+        "type": "fanions",
+        "pas": 7.0,
+        "p": 0.4,
+        "z": [
+          4.8,
+          6.0
+        ]
+      }
+    ],
+    "neons": [
+      "lum_creme"
+    ],
+    "volants": [
+      {
+        "modele": "Cerf_Volant",
+        "r": 38,
+        "z": 25,
+        "dz": 3.0,
+        "duree": 38,
+        "k": 1.5
+      },
+      {
+        "modele": "Cerf_Volant",
+        "r": 48,
+        "z": 22,
+        "dz": 3.0,
+        "duree": 52,
+        "k": 1.5
+      },
+      {
+        "modele": "Montgolfiere",
+        "r": 26,
+        "z": 30,
+        "dz": 1.5,
+        "duree": 120,
+        "k": 1.1
+      }
+    ],
+    "coiffes_ville": [
+      "Coiffe_Plumes",
+      "Coiffe_Plumes",
+      "Coiffe_Canotier",
+      "Coiffe_Casquette"
+    ],
+    "part_coiffes_ville": 0.25,
+    "saynetes_rue": [
+      "samba",
+      "samba",
+      "foot",
+      "musicien",
+      "velos",
+      "etal_renverse",
+      "ballons",
+      "glacier"
+    ],
+    "saynetes_place": [
+      "foot",
+      "samba",
+      "ballons",
+      "fanfare",
+      "glacier"
+    ],
+    "nb_saynetes_place": 2,
+    "nb_betes": 3,
+    "betes": [
+      "Chien",
+      "Toucan",
+      "Singe",
+      "Toucan",
+      "Chat"
+    ],
+    "arbres_modeles": [
+      "Palmier",
+      "Palmier",
+      "Arbre_A",
+      "Arbre_D"
+    ],
+    "feuillages": [
+      "feuillage",
+      "feuillage2",
+      "f_tendre",
+      "jungle"
+    ],
+    "part_vitre": 0.55,
+    "aveugles": 0.7
+  },
+  "palette": {
+    "mangue": "#F2A65A",
+    "corail": "#F07F6A",
+    "turquoise": "#6CCFC4",
+    "lilas": "#B79BD9",
+    "menthe": "#A5DBB4",
+    "ciel_rio": "#8CC6EA",
+    "blanc_casse": "#F7F0E2",
+    "rose_vif": "#EE8FB4",
+    "asphalte": "#7B7C8A",
+    "trottoir": "#DCD6C9",
+    "jungle": "#2F9A5A",
+    "eau_mer": "#2FB6D6",
+    "sable": "#F0D9B0"
+  },
+  "ambiance": {
+    "ciel": [
+      "#3FB2E8",
+      "#8FDcF2",
+      "#FFE9D0"
+    ],
+    "motif_ciel": "nuages",
+    "soleil": {
+      "couleur": "#FFF6E6",
+      "force": 1.15
+    },
+    "ambiante": {
+      "ciel": "#F2FBFF",
+      "sol": "#C9B79A",
+      "force": 2.05
+    },
+    "nuit": 0.0,
+    "meteo": "confettis",
+    "socle": [
+      "#B98A5E",
+      "#8A6242"
+    ]
+  }
+}

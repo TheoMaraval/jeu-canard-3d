@@ -1,0 +1,280 @@
+{
+  "id": "venise",
+  "nom": "Venise — Carnaval",
+  "embleme": "🎭",
+  "couleur": "#1E8A8A",
+  "ordre": 5,
+  "version": 1,
+  "graine": 30124,
+  "ilots": 3,
+  "rue": 11,
+  "trottoir": 2.5,
+  "square": [
+    1,
+    1
+  ],
+  "leurres_par_lieu": {
+    "eau": [
+      "Leurre_Bouee",
+      "Leurre_PetitBateau",
+      "Leurre_PetitBateau",
+      "Leurre_Bouee",
+      "Leurre_SousMarin",
+      "Leurre_Ballon",
+      "Leurre_Citron",
+      "Leurre_Banane",
+      "Leurre_Smiley"
+    ]
+  },
+  "leurres_plus": {
+    "sol": [
+      "Leurre_Masque",
+      "Leurre_Masque",
+      "Leurre_Bouee"
+    ],
+    "toit": [
+      "Leurre_Masque"
+    ],
+    "vitre": [
+      "Leurre_Masque",
+      "Leurre_Masque",
+      "Leurre_PetitBateau"
+    ]
+  },
+  "style": {
+    "square": "venise",
+    "chaussee": "canal",
+    "toit": "pignon",
+    "part_toit_plat": 0.6,
+    "toits": [
+      "tuile",
+      "tuile_claire"
+    ],
+    "etages": [
+      2,
+      4
+    ],
+    "largeur_lot": [
+      6,
+      10
+    ],
+    "profondeur": 7,
+    "murs": [
+      "rose_venise",
+      "ocre_rose",
+      "terracotta",
+      "creme",
+      "saumon",
+      "rouge_pompei",
+      "vert_eau"
+    ],
+    "bandeaux": [
+      "creme",
+      "pierre"
+    ],
+    "volets": [
+      "vertfonce",
+      "v_vert",
+      "bleu_volet"
+    ],
+    "auvents": [
+      "v_rouge",
+      "v_marine",
+      "v_vert",
+      "v_turquoise"
+    ],
+    "accents": [
+      "v_turquoise",
+      "v_rouge"
+    ],
+    "toit_extras": [
+      "altana",
+      "altana",
+      "linge",
+      "jardin",
+      "mouettes",
+      "mouettes",
+      "chat",
+      "cheminee"
+    ],
+    "gens_sur_toits": 0.5,
+    "auvent": 0.4,
+    "toile_jaune": 0.14,
+    "arbres": 0.06,
+    "etals": 0.22,
+    "foule": 9,
+    "trafic": 4,
+    "tags": 0.26,
+    "lierre": 0.18,
+    "pots": 0.35,
+    "jardinieres_fenetre": 0.28,
+    "rideaux": 0.05,
+    "vehicules": [
+      "gondole",
+      "gondole",
+      "gondole",
+      "barque",
+      "barque",
+      "vaporetto"
+    ],
+    "vehicule_court": "gondole",
+    "ornements": [
+      {
+        "modele": "Arc_Venise",
+        "ou": "fenetre",
+        "p": 0.55,
+        "c": {
+          "toile": "bandeaux"
+        }
+      },
+      {
+        "modele": "Applique",
+        "ou": "porte",
+        "p": 0.7,
+        "c": {
+          "lum": "neons"
+        }
+      },
+      {
+        "modele": "Enseigne_Cafe",
+        "ou": "boutique",
+        "p": 0.25,
+        "c": {
+          "toile": "auvents"
+        }
+      }
+    ],
+    "neons": [
+      "lum_creme"
+    ],
+    "cordes": [
+      {
+        "type": "linge",
+        "pas": 8.0,
+        "p": 0.42,
+        "z": [
+          5.5,
+          8.5
+        ]
+      },
+      {
+        "type": "fanions",
+        "pas": 12.0,
+        "p": 0.3,
+        "z": [
+          6.0,
+          7.5
+        ]
+      }
+    ],
+    "volants": [
+      {
+        "modele": "Mouette_Vol",
+        "r": 46,
+        "z": 30,
+        "dz": 2.5,
+        "duree": 42,
+        "k": 1.5
+      },
+      {
+        "modele": "Mouette_Vol",
+        "r": 30,
+        "z": 27,
+        "dz": 2.5,
+        "duree": 33,
+        "k": 1.5
+      },
+      {
+        "modele": "Mouette_Vol",
+        "r": 40,
+        "z": 34,
+        "dz": 2.5,
+        "duree": 50,
+        "k": 1.5
+      },
+      {
+        "modele": "Mouette_Vol",
+        "r": 18,
+        "z": 31,
+        "dz": 2.5,
+        "duree": 27,
+        "k": 1.5
+      }
+    ],
+    "coiffes_ville": [
+      "Coiffe_Masque",
+      "Coiffe_Tricorne",
+      "Coiffe_Peste",
+      "Coiffe_Canotier"
+    ],
+    "part_coiffes_ville": 0.38,
+    "saynetes_rue": [
+      "masques",
+      "masques",
+      "glacier",
+      "musicien",
+      "queue",
+      "artiste",
+      "ordures",
+      "velos"
+    ],
+    "saynetes_place": [
+      "masques",
+      "pigeons",
+      "mariage",
+      "artiste",
+      "musicien",
+      "fanfare"
+    ],
+    "nb_saynetes_place": 5,
+    "nb_betes": 3,
+    "betes": [
+      "Pigeon",
+      "Pigeon",
+      "Mouette",
+      "Chat"
+    ],
+    "arbres_modeles": [
+      "Arbre_C",
+      "Arbre_B"
+    ],
+    "aveugles": 0.6
+  },
+  "palette": {
+    "ocre_rose": "#E0A070",
+    "terracotta": "#CF7A55",
+    "creme": "#F3E4CC",
+    "saumon": "#EDB49A",
+    "rouge_pompei": "#B5533F",
+    "vert_eau": "#A9CDB8",
+    "tuile": "#C86A45",
+    "tuile_claire": "#DB8A62",
+    "bleu_volet": "#3F6F9A",
+    "trottoir": "#D8C9B2",
+    "pierre": "#EFE3CF",
+    "pave": "#D2C2A8"
+  },
+  "ambiance": {
+    "ciel": [
+      "#7CC7D9",
+      "#BFE3DF",
+      "#FBE3C8"
+    ],
+    "motif_ciel": "nuages",
+    "soleil": {
+      "couleur": "#FFF1DC",
+      "force": 1.0
+    },
+    "ambiante": {
+      "ciel": "#EAF7FF",
+      "sol": "#9CC4B8",
+      "force": 2.05
+    },
+    "nuit": 0.0,
+    "meteo": "confettis_rares",
+    "socle": [
+      "#A98F74",
+      "#7B6350"
+    ]
+  }
+}

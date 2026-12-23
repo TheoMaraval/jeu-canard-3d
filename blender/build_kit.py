@@ -2,8 +2,10 @@
 
     blender --background --python blender/build_kit.py
 
-Écrit blender/kit.blend (repris par build_quartier.py pour mesurer ce qui cache quoi) et
-assets/kit.glb (instancié par l'app). Tous les modèles regardent vers +x, posés à z = 0.
+Écrit blender/kit.blend (tous les modèles, repris par build_quartier.py pour mesurer ce qui
+cache quoi) et assets/kit.glb (KIT_BASE seulement : le kit commun instancié par l'app). Les
+villes « voyage » embarquent en plus leurs modèles dans assets/scenes/<ville>/kit.glb.
+Tous les modèles regardent vers +x, posés à z = 0.
 
 Matériaux :
   T_<rôle> : teinte choisie par instance (T_haut, T_bas, T_peau, T_cheveux, T_caisse…) ;
@@ -24,7 +26,7 @@ ROOT = (os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "blender"))
 
 from citygen.geo import Builder, register, xf  # noqa: E402
-from citygen.layout import KIT  # noqa: E402
+from citygen.layout import KIT, KIT_BASE  # noqa: E402
 
 register({
     # teintes par défaut (aperçus Blender) ; l'app les remplace instance par instance
@@ -38,6 +40,7 @@ register({
     "K_Tache": "#4A3B33", "K_Museau": "#F0A8A8", "K_Interieur": "#3A3550",
 })
 from kit_loufoque import ASSETS_LOUFOQUES  # noqa: E402  (après register : mêmes matériaux)
+from kit_voyage import ASSETS_VOYAGE  # noqa: E402
 
 H = math.pi / 2
 TETE = {"debout": 1.37, "assis": 1.25, "buste": 0.81}  # hauteur du centre de la tête
@@ -309,6 +312,7 @@ ASSETS = [
     lambda: arbre("Arbre_B", [(0, 0, 3.4, 1.4), (0.25, 0.1, 4.6, 0.9)], tronc=2.6),
     arbre_cone, banc, lampadaire, poubelle, table_cafe, chaise, parasol, etal, vache,
     *ASSETS_LOUFOQUES,
+    *ASSETS_VOYAGE,
 ]
 
 
@@ -333,7 +337,7 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=blend)
     bpy.ops.object.select_all(action="DESELECT")
     for o in col.objects:
-        o.select_set(True)
+        o.select_set(o.name in KIT_BASE)
     bpy.ops.export_scene.gltf(filepath=glb, export_format="GLB", use_selection=True,
                               export_apply=True, export_yup=True)
     return {"modeles": report, "glb_ko": round(os.path.getsize(glb) / 1024)}

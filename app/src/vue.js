@@ -65,13 +65,16 @@ export function axesCamera(versCamera) {
   return { droite, haut };
 }
 
-/** Bornes de la vue pour une carte carrée de côté `taille` et des toits jusqu'à `hauteurMax`. */
-export function limitesCarte(taille, hauteurMax, axes, gabarit) {
+/**
+ * Bornes de la vue pour une carte carrée de côté `taille`, des toits jusqu'à `hauteurMax` et un
+ * socle de `profondeur` mètres sous le sol.
+ */
+export function limitesCarte(taille, hauteurMax, axes, gabarit, profondeur = 0) {
   const ppmMax = PX_MAX / gabarit;
   const d = taille / 2;
   const us = [];
   const vs = [];
-  for (const x of [-d, d]) for (const z of [-d, d]) for (const y of [0, hauteurMax]) {
+  for (const x of [-d, d]) for (const z of [-d, d]) for (const y of [-profondeur, hauteurMax]) {
     us.push(dot([x, y, z], axes.droite));
     vs.push(dot([x, y, z], axes.haut));
   }

@@ -1,0 +1,287 @@
+{
+  "id": "strasbourg",
+  "nom": "Strasbourg — Marché de Noël",
+  "embleme": "🎄",
+  "couleur": "#C62F3B",
+  "ordre": 6,
+  "version": 1,
+  "graine": 67000,
+  "ilots": 3,
+  "rue": 10,
+  "trottoir": 2.5,
+  "square": [
+    1,
+    1
+  ],
+  "leurres_plus": {
+    "sol": [
+      "Leurre_Cadeau",
+      "Leurre_BouleNoel",
+      "Leurre_Etoile",
+      "Leurre_Cadeau",
+      "Leurre_BouleNoel"
+    ],
+    "toit": [
+      "Leurre_Etoile",
+      "Leurre_Cadeau"
+    ],
+    "vitre": [
+      "Leurre_BouleNoel",
+      "Leurre_Cadeau",
+      "Leurre_Etoile"
+    ]
+  },
+  "style": {
+    "square": "strasbourg",
+    "toit": "pignon",
+    "part_toit_plat": 0.45,
+    "toits": [
+      "tuile_neige",
+      "tuile_brune"
+    ],
+    "etages": [
+      2,
+      3
+    ],
+    "largeur_lot": [
+      5,
+      8
+    ],
+    "profondeur": 7,
+    "colombages": true,
+    "neige": true,
+    "pignon_mur": true,
+    "cigognes": 0.4,
+    "murs": [
+      "blanc_casse",
+      "saumon",
+      "vert_alsace",
+      "bleu_alsace",
+      "ocre_clair",
+      "rouge_alsace",
+      "rose_alsace"
+    ],
+    "volets": [
+      "v_vert",
+      "v_rouge",
+      "bois_fonce"
+    ],
+    "auvents": [
+      "v_rouge",
+      "v_vert",
+      "v_marine"
+    ],
+    "accents": [
+      "v_rouge",
+      "v_vert"
+    ],
+    "neons": [
+      "lum_creme",
+      "lum_rouge",
+      "lum_creme",
+      "lum_vert",
+      "lum_creme"
+    ],
+    "toit_extras": [
+      "bonhomme",
+      "sapin",
+      "sapin",
+      "cheminee",
+      "igloo",
+      "chat",
+      "pigeons",
+      "transat"
+    ],
+    "gens_sur_toits": 0.3,
+    "auvent": 0.55,
+    "toile_jaune": 0.14,
+    "arbres": 0.3,
+    "etals": 0.25,
+    "foule": 10,
+    "trafic": 3,
+    "tags": 0.14,
+    "lierre": 0.0,
+    "fissures": 0.03,
+    "pots": 0.1,
+    "jardinieres_fenetre": 0.2,
+    "rideaux": 0.05,
+    "vehicules": [
+      "voiture",
+      "kei",
+      "camionnette",
+      "tram",
+      "taxi"
+    ],
+    "vehicule_court": "kei",
+    "bus": [
+      "v_vert",
+      "v_rouge"
+    ],
+    "ornements": [
+      {
+        "modele": "Couronne_Noel",
+        "ou": "porte",
+        "p": 0.9
+      },
+      {
+        "modele": "Bretzel",
+        "ou": "boutique",
+        "p": 0.35
+      },
+      {
+        "modele": "Applique",
+        "ou": "porte",
+        "p": 0.6,
+        "c": {
+          "lum": "neons"
+        }
+      },
+      {
+        "modele": "Etoile_Lum",
+        "ou": "trumeau",
+        "p": 0.35,
+        "z": [
+          2.6,
+          5.0
+        ],
+        "k": 1.1,
+        "c": {
+          "lum": "neons"
+        }
+      },
+      {
+        "modele": "Enseigne_Pub",
+        "ou": "boutique",
+        "p": 0.25,
+        "c": {
+          "toile": "auvents"
+        }
+      }
+    ],
+    "cordes": [
+      {
+        "type": "guirlande",
+        "pas": 5.0,
+        "p": 0.6,
+        "z": [
+          5.2,
+          6.6
+        ]
+      },
+      {
+        "type": "etoiles",
+        "pas": 9.0,
+        "p": 0.4,
+        "z": [
+          6.2,
+          7.4
+        ]
+      }
+    ],
+    "volants": [
+      {
+        "modele": "Traineau_Volant",
+        "r": 42,
+        "z": 30,
+        "dz": 3.0,
+        "duree": 48,
+        "k": 1.1
+      }
+    ],
+    "coiffes_ville": [
+      "Coiffe_Bonnet",
+      "Coiffe_Bonnet",
+      "Coiffe_Bonnet",
+      "Coiffe_Noel"
+    ],
+    "part_coiffes_ville": 0.6,
+    "saynetes_rue": [
+      "boules_neige",
+      "luge",
+      "chorale",
+      "queue",
+      "boules_neige",
+      "fanfare",
+      "etal_renverse",
+      "panne"
+    ],
+    "saynetes_place": [
+      "pere_noel",
+      "boules_neige",
+      "luge",
+      "chorale",
+      "ballons"
+    ],
+    "nb_saynetes_place": 4,
+    "nb_betes": 3,
+    "betes": [
+      "Chien",
+      "Chat",
+      "Pigeon",
+      "Pigeon"
+    ],
+    "feuillages": [
+      "givre",
+      "sapin",
+      "sapin2"
+    ],
+    "arbres_modeles": [
+      "Sapin",
+      "Sapin",
+      "Arbre_C"
+    ],
+    "part_vitre": 0.45,
+    "aveugles": 0.6
+  },
+  "palette": {
+    "blanc_casse": "#F5EEDF",
+    "saumon": "#EDB196",
+    "vert_alsace": "#A8C49A",
+    "bleu_alsace": "#8FB4D0",
+    "ocre_clair": "#E2B48A",
+    "rouge_alsace": "#C05A4C",
+    "rose_alsace": "#E5A3A0",
+    "tuile_neige": "#A65A48",
+    "tuile_brune": "#8A5446",
+    "bois_fonce": "#6B4630",
+    "asphalte": "#B9C4DA",
+    "trottoir": "#E9EFF9",
+    "marquage": "#D3DCEC",
+    "herbe": "#E6ECF6",
+    "givre": "#CFE3E6",
+    "sapin2": "#3C8C62",
+    "toiture": "#E3EAF5"
+  },
+  "ambiance": {
+    "ciel": [
+      "#27355F",
+      "#5D6FA3",
+      "#E3A7A0"
+    ],
+    "motif_ciel": "etoiles",
+    "soleil": {
+      "couleur": "#FFE0D0",
+      "force": 0.75
+    },
+    "ambiante": {
+      "ciel": "#CFDcFF",
+      "sol": "#A890B8",
+      "force": 1.9
+    },
+    "nuit": 0.75,
+    "fenetres": [
+      "#FFE3C2",
+      "#FFD6A8",
+      "#FFE9D6"
+    ],
+    "part_fenetres": 0.6,
+    "meteo": "neige",
+    "socle": [
+      "#7E6A66",
+      "#4C4660"
+    ],
+    "matieres": {
+      "trottoir": "neige"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+ "ciel": [
+  "#5FB3E6",
+  "#A9D8F0",
+  "#F4EBDD"
+ ],
+ "motif_ciel": "nuages",
+ "soleil": {
+  "couleur": "#FFF4E0",
+  "force": 1.0
+ },
+ "ambiante": {
+  "ciel": "#FFFFFF",
+  "sol": "#EFE6D8",
+  "force": 2.1
+ },
+ "nuit": 0,
+ "fenetres": [
+  "#FFE3C2"
+ ],
+ "part_fenetres": 0.5,
+ "meteo": null,
+ "socle": [
+  "#8C7B76",
+  "#5C5054"
+ ],
+ "matieres": {
+  "brownstone": "dalles",
+  "calcaire": "dalles"
+ }
+}

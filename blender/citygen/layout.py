@@ -16,18 +16,23 @@ La caméra de jeu est côté (+x, -y) : seules les façades sud et est sont dét
 Une ville = themes/<id>.json fusionné avec themes/_commun.json. Tout ce qui distingue
 Paris de Delhi passe par theme["style"] ; aucune ville n'est codée en dur ici, sauf le
 contenu de la place centrale (une fonction square_<nom> par ville).
+
+Les briques des villes ajoutées ensuite (canaux, plage, neige, enseignes, guirlandes, places
+multiples) sont dans voyage.py, classe mère de Plan. Elles ne tournent que si le thème les
+demande : éteintes, elles ne tirent rien au sort et les premières villes ne changent pas.
 """
 import json
 import math
 import os
 import random
 
+from .voyage import EXTRAS_VOYAGE, H_TROTTOIR, KIT_VOYAGE, TOITS_VOYAGE, VEHICULES_VOYAGE, Voyage
+
 AZIMUT = 45.0
 ELEVATION = 35.264
 LOIN = (-math.sqrt(0.5), math.sqrt(0.5))    # direction horizontale qui s'éloigne de la caméra
 LATERAL = (math.sqrt(0.5), math.sqrt(0.5))  # perpendiculaire à LOIN, à l'horizontale
 PENTE = math.tan(math.radians(ELEVATION))   # un rayon vers la caméra monte de PENTE m par mètre
-H_TROTTOIR = 0.15
 MARGE_SLOT = 0.3
 EP = 0.8          # profondeur des niches derrière les vitres
 VISIBLES = "SE"   # façades tournées vers la caméra
@@ -46,6 +51,8 @@ KIT = {"Perso_Debout", "Perso_Marche", "Perso_Salue", "Perso_Robe", "Perso_Raye"
        "Pot_Plante", "Pot_Fleurs", "Buisson", "Massif_Fleurs", "Palmier", "Arbre_D", "Coiffe_Toque",
        "Coiffe_Couronne", "Coiffe_HautDeForme", "Coiffe_Cone", "Coiffe_Sombrero", "Coiffe_Heaume",
        "Coiffe_Helice", "Coiffe_Lapin"}
+KIT_BASE = frozenset(KIT)  # modèles de assets/kit.glb, chargés par les villes sans kit à elles
+KIT |= KIT_VOYAGE          # kit_voyage.py : modèles des villes qui embarquent leur propre kit
 TAGS = ["Tag_Coin", "Tag_Zap", "Tag_Lol", "Tag_Coeur", "Tag_Smiley", "Tag_Couronne", "Tag_Fleche",
         "Tag_Eclair", "Tag_Canard"]
 COIFFES_FOLLES = ["Coiffe_Toque", "Coiffe_Couronne", "Coiffe_HautDeForme", "Coiffe_Cone", "Coiffe_Sombrero",
@@ -56,6 +63,7 @@ VEHICULES = {  # type du thème -> (modèle, longueur, largeur, hauteur)
     "voiture": ("Voiture", 4.2, 1.8, 1.45), "taxi": ("Taxi", 4.2, 1.8, 1.55),
     "camionnette": ("Camionnette", 5.0, 2.0, 2.2), "bus": ("Bus", 9.0, 2.5, 2.95),
     "rickshaw": ("Rickshaw", 2.6, 1.4, 1.75), "bus_scolaire": ("Bus", 9.0, 2.5, 2.95),
+    **VEHICULES_VOYAGE,
 }
 DOSSIER_THEMES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "themes")
 
@@ -100,6 +108,10 @@ def fusionner(theme):
     complet = {**{k: v for k, v in commun.items() if k not in ("palette", "style")}, **theme}
     complet["palette"] = {**commun["palette"], **theme.get("palette", {})}
     complet["style"] = {**commun["style"], **theme.get("style", {})}
+    complet["ambiance"] = {**commun["ambiance"], **theme.get("ambiance", {})}
+    complet["leurres_par_lieu"] = {**commun["leurres_par_lieu"], **theme.get("leurres_par_lieu", {})}
+    for lieu, types in theme.get("leurres_plus", {}).items():  # leurres propres à la ville, en plus
+        complet["leurres_par_lieu"][lieu] = complet["leurres_par_lieu"].get(lieu, []) + types
     return complet
 
 
@@ -109,14 +121,44 @@ def charger_theme(ville):
 
 
 SAYNETES_RUE_SEULEMENT = {"peintre", "demenagement", "panne", "geyser", "chantier"}  # besoin d'un mur et d'une chaussée
-TOITS = {"mansarde", "plat", "pignon"}
+TOITS = {"mansarde", "plat", "pignon"} | TOITS_VOYAGE
 BALCONS = {"filants", "secours", "jharokha", "aucun"}
 EXTRAS_TOIT = {"cheminee", "chateau_eau", "clim", "citerne", "cabanon", "dome", "linge", "transat", "jardin",
-               "pigeons", "singe", "chat", "vache"}
+               "pigeons", "singe", "chat", "vache"} | EXTRAS_VOYAGE
 
 
 class ThemeInvalide(ValueError):
     pass
+
+
+METEOS = {None, "neige", "pluie", "petales", "confettis", "confettis_rares", "poussiere"}
+CIELS = {"nuages", "nuages_gris", "etoiles"}
+
+
+def _hexa(v):
+    return isinstance(v, str) and len(v) == 7 and v[0] == "#" and all(c in "0123456789abcdefABCDEF" for c in v[1:])
+
+
+def valider_ambiance(theme):
+    """Vérifie theme["ambiance"] (ambiance.py) ; une lumière jaune trahirait ou cacherait les canards."""
+    a, fautes = theme["ambiance"], []
+    couleurs = [*a["ciel"], *a["fenetres"], *a["socle"], a["soleil"]["couleur"], a["ambiante"]["ciel"], a["ambiante"]["sol"]]
+    fautes += [f"couleur attendue sous la forme #RRGGBB, reçu {c!r}" for c in couleurs if not _hexa(c)]
+    for c in filter(_hexa, a["fenetres"]):
+        r, g, b = (int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        if r > 0.8 and g > 0.7 and b < 0.45:
+            fautes.append(f"fenetres : {c} est trop jaune")
+    if len(a["ciel"]) != 3 or len(a["socle"]) != 2:
+        fautes.append("ciel : trois couleurs (haut, milieu, bas) ; socle : deux couleurs (dessus, dessous)")
+    if a["meteo"] not in METEOS:
+        fautes.append(f"meteo : « {a['meteo']} » n'est pas connue (possibles : {', '.join(sorted(m for m in METEOS if m))})")
+    if a["motif_ciel"] not in CIELS:
+        fautes.append(f"motif_ciel : « {a['motif_ciel']} » n'est pas connu (possibles : {', '.join(sorted(CIELS))})")
+    if not 0 <= a["nuit"] <= 1:
+        fautes.append("nuit : un nombre de 0 (plein jour) à 1")
+    if fautes:
+        liste = "".join("\n  - " + f for f in fautes)
+        raise ThemeInvalide(f"ambiance de « {theme.get('id', '?')} » invalide :{liste}")
 
 
 def valider_theme(theme):
@@ -144,12 +186,20 @@ def valider_theme(theme):
     verifier("saynetes_rue", s["saynetes_rue"], saynetes, "une saynète")
     verifier("saynetes_place", s["saynetes_place"], saynetes - SAYNETES_RUE_SEULEMENT,
              "une saynète possible sur une place")
+    verifier("chaussee", [s["chaussee"]], {"asphalte", "canal"}, "un type de chaussée")
+    verifier("coiffes_ville", s["coiffes_ville"], KIT, "un modèle du kit")
+    verifier("accessoires", s["accessoires"], KIT, "un modèle du kit")
+    verifier("ornements", [o["modele"] for o in s["ornements"]], KIT, "un modèle du kit")
+    ilots_places = {n[6:] for n in dir(Plan) if n.startswith("place_")}
+    for case, nom in theme.get("places", {}).items():
+        if nom not in ilots_places:
+            fautes.append(f"places.{case} : « {nom} » n'est pas un îlot connu (possibles : {', '.join(sorted(ilots_places))})")
     verifier("betes", s["betes"], KIT, "un modèle du kit")
     verifier("arbres_modeles", s["arbres_modeles"], KIT, "un modèle du kit")
     for lieu, types in theme["leurres_par_lieu"].items():
         verifier(f"leurres_par_lieu.{lieu}", types, LEURRES, "un leurre")
     couleurs = ["murs", "auvents", "voitures", "bus", "couleurs", "vetements", "pantalons", "peaux", "cheveux",
-                "rayures", "fleurs", "linge", "accents", "poils", "tags_couleurs", "feuillages", "toits", "volets"]
+                "rayures", "fleurs", "linge", "accents", "poils", "tags_couleurs", "feuillages", "toits", "volets", "neons"]
     for cle in couleurs:
         verifier(cle, s.get(cle) or [], pal, "une couleur de la palette")
     verifier("bandeaux", s.get("bandeaux") or [], pal, "une couleur de la palette")
@@ -174,7 +224,7 @@ def valider_theme(theme):
         raise ThemeInvalide(f"thème « {theme.get('id', '?')} » invalide :{liste}")
 
 
-class Plan:
+class Plan(Voyage):
     def __init__(self, theme, denses=True):
         self.t, self.s = theme, theme["style"]
         # Faux : aucun bloc des cachettes denses ne s'exécute. Le test qui compare les deux
@@ -185,6 +235,7 @@ class Plan:
         self.prims, self.slots, self.insts = [], [], []
         self.lots, self.blocs, self.herbes, self.emprises = [], [], [], []
         self.denses = []  # cachettes_denses : jamais de self.rng pour elles
+        self.preparer_voyage()
 
     def choix(self, cle):
         if not self.s.get(cle):
@@ -228,9 +279,12 @@ class Plan:
                    for x0, y0, x1, y1 in rects)
 
     def sol_z(self, x, y):
+        for (x0, y0, x1, y1), z, _lieu in self.sols:  # canal, plage, mer (voyage.py)
+            if x0 < x < x1 and y0 < y < y1:
+                return z
         if self._dans(x, y, self.herbes):
             return H_TROTTOIR + 0.06
-        return H_TROTTOIR if self._dans(x, y, self.blocs) else 0.0
+        return H_TROTTOIR if self._dans(x, y, self.blocs) else self.z_rue
 
     def libre(self, x, y):
         return (abs(x) < self.demi - 0.5 and abs(y) < self.demi - 0.5
@@ -256,7 +310,7 @@ class Plan:
 
     def slot_sol(self, x, y):
         if self.libre(x, y):
-            self.slot("sol", x, y, self.sol_z(x, y))
+            self.slot(self.lieu_sol(x, y), x, y, self.sol_z(x, y))
 
     def _derriere(self, x, y, r, h):
         """Point derrière un obstacle (demi-largeur r, hauteur h), plus ou moins masqué."""
@@ -277,7 +331,9 @@ class Plan:
                   haut=haut or (self.choix("rayures") if modele == "Perso_Raye" else self.choix("vetements")),
                   bas=self.choix("pantalons"), peau=self.choix("peaux"))
         if coiffe == "auto":
-            if rng.random() < self.s["coiffes_folles"]:  # toque, heaume, plot sur la tête…
+            if self.s["coiffes_ville"] and rng.random() < self.s["part_coiffes_ville"]:  # masques, bonnets, fez…
+                coiffe = rng.choice(self.s["coiffes_ville"])
+            elif rng.random() < self.s["coiffes_folles"]:  # toque, heaume, plot sur la tête…
                 coiffe = rng.choice(COIFFES_FOLLES)
             else:
                 coiffe = rng.choices([None, "Coiffe_Court", "Coiffe_Long", "Coiffe_Chignon", "Coiffe_Chapeau",
@@ -285,6 +341,8 @@ class Plan:
         if coiffe:
             self.inst(coiffe, x, y, z + DZ_TETE.get(modele, 0.0) * k, rot, k,
                       cheveux=self.choix("cheveux"), chapeau=chapeau or self.choix("vetements"))
+        if self.s["accessoires"] and modele in DEBOUT and rng.random() < self.s["part_accessoires"]:
+            self.inst(rng.choice(self.s["accessoires"]), x, y, z, rot, k, toile=self.toile()[0])
 
     def poser(self, typ, pos, z, rot=0.0, k=1.0, r=0.3, **couleurs):
         """Pose un modèle au sol s'il y a la place (r = 0 : sans emprise, toujours posé)."""
@@ -565,6 +623,8 @@ class Plan:
         typ = typ or self.choix("vehicules")
         modele, long, larg, h = VEHICULES[typ]
         rot = (0.0 if le_long_de_x else math.pi / 2) + (math.pi if self.rng.random() < 0.5 else 0.0)
+        if typ in VEHICULES_VOYAGE:
+            return self.vehicule_voyage(typ, x, y, rot, le_long_de_x)
         couleurs = {"voiture": {"caisse": self.choix("voitures")}, "taxi": {"caisse": "jaune"},
                     "camionnette": {"caisse": "jaune"}, "bus": {"caisse": self.choix("bus")}, "bus_scolaire": {"caisse": "jaune"},
                     "rickshaw": {"caisse": "vertfonce", "toit": "jaune"}}[typ]
@@ -703,16 +763,21 @@ class Plan:
                     self._el(f, volets, c + wf / 2, c + wf / 2 + 0.3, 0.06, 0.11, zs, zs + hf)
                 x, y = self._pt(f, c + rng.uniform(-0.25, 0.25), -rng.uniform(0.38, 0.56))
                 tirage = rng.random()
-                if tirage < 0.30:
+                part = s["part_vitre"]  # fenêtres qui offrent une cachette ; 10 % ont quelqu'un
+                if tirage < part:
                     self.slot("vitre", x, y, zs)
-                elif tirage < 0.40:
+                elif tirage < part + 0.10:
                     self.buste(x, y, zs, math.atan2(f[2][1], f[2][0]))
-                elif tirage < 0.40 + s["jardinieres_fenetre"]:
+                elif tirage < part + 0.10 + s["jardinieres_fenetre"]:
                     self._el(f, "terre", c - 0.45, c + 0.45, 0.0, 0.22, zs - 0.22, zs)
                     fleur = self.choix("fleurs")
                     for d in (-0.28, 0.0, 0.28):
                         px, py = self._pt(f, c + d, 0.11)
                         self.sph(fleur, 0.1, (px, py, zs + 0.06))
+        if s["colombages"]:
+            self._colombages(f, n, centres, wf, al)
+        if s["ornements"]:
+            self._ornements(f, n, centres, bords, porte, al, mural)
 
     def balcons(self, f, n):
         rng, s = self.rng, self.s
@@ -759,6 +824,8 @@ class Plan:
     def extra_toit(self, typ, x, y, z):
         """Pose un élément de toit, renvoie (demi-largeur, hauteur) pour les cachettes."""
         rng = self.rng
+        if typ in EXTRAS_VOYAGE:
+            return getattr(self, "x_" + typ)(x, y, z)
         if typ == "transat":
             rot = rng.uniform(0, 6.28)
             self.inst("Transat", x, y, z, rot, toile=self.choix("auvents"))
@@ -873,6 +940,8 @@ class Plan:
         self.box("toiture", (lx - 0.3, ly - 0.3, 0.1), (cx, cy, z - 0.05))
         self._acrotere(x0, y0, x1, y1, z - 0.1, mur, 0.25, 0.7)
         self._garnir_toit(rect, z, 1.5)
+        if self.s["neige"]:
+            self._neige_acrotere(x0, y0, x1, y1, z + 0.6)
         if self.avec_denses:
             self._toit_dense(x0 + 0.6, y0 + 0.6, x1 - 0.6, y1 - 0.6, z)
 
@@ -891,6 +960,10 @@ class Plan:
         hr = min(5.0, (lx if faitage_y else ly) * 0.55)
         self.box(self.choix("toits"), (lx + 0.3, ly + 0.3, hr), (cx, cy, z0 + haut + hr / 2),
                  haut=(0.04, 1) if faitage_y else (1, 0.04))
+        if self.s["neige"]:
+            self._neige_pignon(rect, haut, hr, faitage_y)
+        if self.s["pignon_mur"] and cote in VISIBLES:
+            self._pignon_mur(rect, cote, haut, hr, mur)
         # Souche de cheminée sur le faîtage : seul endroit plat d'un toit en pente. Son
         # rebord sud et est cache à moitié ce qu'on y perche.
         d = self.rng.uniform(-0.25, 0.25) * (ly if faitage_y else lx)
@@ -907,6 +980,8 @@ class Plan:
                 demi = long / 2 * (1 - i / 4)
                 self._el(f, mur, long / 2 - demi, long / 2 + demi, -0.4, 0.06,
                          z0 + haut + i * hr / 4, z0 + haut + (i + 1) * hr / 4 + (0.5 if i == 3 else 0))
+        if self.s["cigognes"] and self.rng.random() < self.s["cigognes"]:
+            self.inst("Cigogne", px, py, zs + 0.1, self.rng.uniform(-1.2, 0.4))
 
     # ---- immeubles et îlots -----------------------------------------------
     def immeuble(self, rect, cotes, tour=False):
@@ -926,11 +1001,17 @@ class Plan:
             f = self._facade(rect, c)
             self.facade(f, n, haut, mur, trim)
             self.balcons(f, n)
+        if s["aveugles"]:
+            for c in VISIBLES:
+                if c not in visibles:
+                    self._mur_aveugle(rect, c, n, trim)
         toit = "plat" if tour or (s["toit"] == "pignon" and rng.random() < s["part_toit_plat"]) else s["toit"]
         if toit == "mansarde":
             self.toit_mansarde(rect, haut)
         elif toit == "pignon":
             self.toit_pignon(rect, haut, mur, cotes)
+        elif toit in TOITS_VOYAGE:
+            getattr(self, "toit_" + toit)(rect, haut, mur)
         else:
             self.toit_plat(rect, haut, mur)
 
@@ -1015,7 +1096,10 @@ class Plan:
             while a < bloc - 4.5:  # stationnement le long de la bordure, côté chaussée
                 if rng.random() < 0.5:
                     typ = self.choix("vehicules")
-                    typ = "voiture" if typ.startswith("bus") else typ
+                    typ = s["vehicule_court"] if typ.startswith("bus") or typ in ("vaporetto", "tram") else typ
+                    if self.canal and not self.eau_libre(*pt(a, -1.3), VEHICULES[typ], cote in "SN"):
+                        a += 3.0
+                        continue
                     a += self.vehicule(*pt(a, -1.3), le_long_de_x=cote in "SN", typ=typ) + 1.3
                 else:
                     a += 5.5
@@ -1144,13 +1228,28 @@ class Plan:
         t, s, rng = self.t, self.s, self.rng
         taille, n, rue = t["taille"], t["ilots"], t["rue"]
         bloc = (taille - n * rue) / n  # demi-rue en bordure de carte
-        self.box("asphalte", (taille, taille, 0.2), (0, 0, -0.1))
+        if self.canal:
+            self.fond_canal(taille)
+        elif self.mer:  # la chaussée s'arrête à la promenade
+            large = self.mer["largeur"]
+            self.box("asphalte", (taille, taille - large, 0.2), (0, large / 2, -0.1))
+        else:
+            self.box("asphalte", (taille, taille, 0.2), (0, 0, -0.1))
         origines = [-self.demi + rue / 2 + i * (bloc + rue) for i in range(n)]
         for bx in origines:
             for by in origines:
+                if self.dans_mer(by):
+                    continue
+                if self.canal:
+                    self.quai(bx, by, bloc)
                 self.box("trottoir", (bloc, bloc, H_TROTTOIR), (bx + bloc / 2, by + bloc / 2, H_TROTTOIR / 2))
                 self.blocs.append((bx, by, bx + bloc, by + bloc))
-        for c in origines[1:]:  # rues intérieures : pointillés, passages piétons, circulation
+        if self.canal:
+            self.canaux(origines, bloc, rue)
+        for c in origines[1:] if not self.canal else ():  # rues intérieures : pointillés, passages piétons, circulation
+            if self.mer:
+                self.rue_bord_de_mer(c, origines, bloc, rue)
+                continue
             axe = c - rue / 2
             a = -self.demi + 2
             while a < self.demi - 2:
@@ -1174,10 +1273,15 @@ class Plan:
         square = getattr(self, "square_" + s["square"])
         for i, bx in enumerate(origines):
             for j, by in enumerate(origines):
+                if self.dans_mer(by):
+                    continue
                 if [i, j] == t["square"]:
                     square(bx, by, bloc)
+                elif f"{i},{j}" in t.get("places", {}):
+                    getattr(self, "place_" + t["places"][f"{i},{j}"])(bx, by, bloc)
                 else:
                     self.ilot_bati(bx, by, bloc, fond=(i == 0 or j == n - 1))
+        self.finir_voyage(origines, bloc, rue)
         if self.avec_denses:
             self._sol_dense()
         return {"prims": self.prims, "insts": self.insts, "slots": self.slots, "lots": self.lots,
@@ -1199,7 +1303,7 @@ class Plan:
                     continue
                 if (abs(y) < self.demi - 0.5 and not self._dans(x, y, emprises, MARGE_SLOT)
                         and not self._dans(x, y, lots, 0.25)):
-                    self.dense("sol", x, y, self.sol_z(x, y))
+                    self.dense(self.lieu_sol(x, y), x, y, self.sol_z(x, y))
 
 
 def make_layout(theme, denses=True):

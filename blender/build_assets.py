@@ -269,8 +269,161 @@ def panneau():
     return b
 
 
+# ---- leurres des villes « voyage » (theme["leurres_plus"]) ----------------------
+def bouee():
+    b = Builder("Leurre_Bouee")
+    for i in range(12):
+        a, c = i * math.pi / 6, (i + 1) * math.pi / 6
+        b.tube(B if i % 3 == 0 else J, (0.175 * math.cos(a), 0.175 * math.sin(a), 0.075),
+               (0.175 * math.cos(c), 0.175 * math.sin(c), 0.075), 0.065, 0.065, seg=6)
+    return b
+
+
+def masque():
+    """Masque de carnaval posé sur son pied, avec trois plumes."""
+    b = Builder("Leurre_Masque")
+    b.cyl(G, 0.09, 0.03, xf((0, 0, 0.015)), seg=8)
+    b.cyl(G, 0.012, 0.2, xf((0, 0, 0.1)), seg=5)
+    b.sphere(J, 0.15, xf((0, 0, 0.3), (0.45, 1, 1.1)), u=10, v=6)
+    for s in (1, -1):
+        b.sphere(N, 0.036, xf((0.06, s * 0.06, 0.33), (0.4, 1.1, 0.6)), u=6, v=4)
+    for k in (-1, 0, 1):
+        b.box(V if k else B, (0.015, 0.06, 0.2), (-0.01, k * 0.08, 0.5), rot=(-k * 0.35, 0, 0), haut=(1, 0.4))
+    return b
+
+
+def boule_noel():
+    b = Builder("Leurre_BouleNoel")
+    b.sphere(J, 0.17, xf((0, 0, 0.17)))
+    b.lathe(B, [(0.168, 0.14), (0.174, 0.17), (0.168, 0.2)], seg=12)
+    b.cyl(G, 0.04, 0.05, xf((0, 0, 0.35)), seg=8)
+    return b
+
+
+def cadeau():
+    b = Builder("Leurre_Cadeau")
+    b.rbox(J, (0.3, 0.3, 0.26), (0, 0, 0.13), bevel=0.015)
+    b.box(B, (0.31, 0.05, 0.265), (0, 0, 0.133))
+    b.box(B, (0.05, 0.31, 0.265), (0, 0, 0.133))
+    for s in (1, -1):
+        b.box(B, (0.12, 0.05, 0.06), (0, s * 0.06, 0.295), rot=(s * 0.4, 0, H))
+    return b
+
+
+def etoile():
+    b = Builder("Leurre_Etoile")
+    for i in range(5):
+        a = H + i * 2 * math.pi / 5
+        b.box(J, (0.06, 0.13, 0.17), (0, 0.1 * math.cos(a), 0.22 + 0.1 * math.sin(a)), rot=(a - H, 0, 0), haut=(0.5, 0.05))
+    b.sphere(J, 0.085, xf((0, 0, 0.22), (0.6, 1, 1)), u=8, v=5)
+    return b
+
+
+def babouche():
+    """Paire de babouches à pointe relevée."""
+    b = Builder("Leurre_Babouche")
+    for s in (1, -1):
+        b.rbox(J, (0.3, 0.12, 0.07), (0, s * 0.08, 0.04), bevel=0.03)
+        b.sphere(J, 0.07, xf((0.08, s * 0.08, 0.07), (1.3, 0.9, 0.8)), u=8, v=5)
+        b.cone(J, 0.04, 0.0, 0.12, xf((0.19, s * 0.08, 0.1), rot=(0, 0.7, 0)), seg=5)
+        b.box(T, (0.13, 0.08, 0.01), (-0.07, s * 0.08, 0.078))
+    return b
+
+
+def lampe():
+    """Lampe à huile : son bec verseur a la silhouette d'un cou, mais rien d'orange."""
+    b = Builder("Leurre_Lampe")
+    b.lathe(J, [(0.07, 0), (0.05, 0.03), (0.13, 0.08), (0.14, 0.13), (0.06, 0.18), (0.03, 0.22), (0, 0.24)], seg=10)
+    b.tube(J, (0.1, 0, 0.12), (0.24, 0, 0.21), 0.045, 0.022, seg=6)
+    for p, q in (((-0.12, 0, 0.14), (-0.21, 0, 0.18)), ((-0.21, 0, 0.18), (-0.2, 0, 0.09)), ((-0.2, 0, 0.09), (-0.12, 0, 0.1))):
+        b.tube(J, p, q, 0.014, 0.014, seg=5)
+    b.sphere(G, 0.02, xf((0, 0, 0.25)), u=5, v=3)
+    return b
+
+
+def ananas():
+    b = Builder("Leurre_Ananas")
+    b.lathe(J, [(0.07, 0), (0.13, 0.08), (0.14, 0.2), (0.1, 0.32), (0, 0.35)], seg=9)
+    for i in range(12):
+        a, z = i * 2.4, 0.06 + 0.02 * i
+        r = 0.137 if z < 0.24 else 0.118
+        b.sphere(T, 0.014, xf((r * math.cos(a), r * math.sin(a), z)), u=4, v=3)
+    for i in range(7):
+        a = i * 0.9
+        b.box(V, (0.05, 0.02, 0.2), (0.045 * math.cos(a), 0.045 * math.sin(a), 0.43), rot=(0, 0.35, a), haut=(0.1, 1))
+    return b
+
+
+def chat_porte_bonheur():
+    """Chat doré, patte levée : des yeux et des oreilles, ni bec ni queue de canard."""
+    b = Builder("Leurre_ManekiNeko")
+    b.lathe(J, [(0.12, 0), (0.14, 0.05), (0.11, 0.18), (0.07, 0.22), (0, 0.23)], seg=10)
+    b.sphere(J, 0.115, xf((0.01, 0, 0.3), (0.95, 1.08, 0.9)), u=10, v=7)
+    for s in (1, -1):
+        b.cone(J, 0.04, 0.0, 0.08, xf((0, s * 0.075, 0.41), rot=(s * -0.3, 0, 0)), seg=5)
+        b.sphere(N, 0.014, xf((0.11, s * 0.045, 0.32)), u=5, v=3)
+    b.tube(J, (0.02, -0.12, 0.17), (0.05, -0.16, 0.34), 0.035, 0.035, seg=6)
+    b.lathe(O, [(0.095, 0.2), (0.105, 0.21), (0.095, 0.225)], seg=10)
+    return b
+
+
+def popcorn():
+    b = Builder("Leurre_Popcorn")
+    b.box(B, (0.22, 0.22, 0.24), (0, 0, 0.12), rot=(math.pi, 0, 0), haut=(0.75, 0.75))
+    for d in (-0.07, 0.07):
+        b.box(O, (0.04, 0.226, 0.24), (d, 0, 0.12), rot=(math.pi, 0, 0), haut=(0.75, 0.755))
+        b.box(O, (0.226, 0.04, 0.24), (0, d, 0.12), rot=(math.pi, 0, 0), haut=(0.755, 0.75))
+    for i in range(11):
+        a, r = i * 2.4, 0.03 + 0.008 * i
+        b.ico(J, 0.055, (r * math.cos(a), r * math.sin(a), 0.33 - 0.55 * r), sub=1)
+    return b
+
+
+def petit_bateau():
+    """Bateau de papier : il flotte sur les canaux et la mer."""
+    b = Builder("Leurre_PetitBateau")
+    b.box(J, (0.28, 0.12, 0.12), (0, 0, 0.07), rot=(math.pi, 0, 0), haut=(0.55, 0.5))
+    for s in (1, -1):
+        b.cone(J, 0.08, 0.0, 0.14, xf((s * 0.17, 0, 0.13), (1, 0.6, 1), (0, s * 0.75, 0)), seg=4)
+    b.box(J, (0.2, 0.03, 0.22), (0, 0, 0.23), haut=(0.02, 0.5))
+    b.box(B, (0.21, 0.035, 0.02), (0, 0, 0.135))
+    return b
+
+
+def theiere():
+    b = Builder("Leurre_Theiere")
+    b.lathe(J, [(0.07, 0), (0.13, 0.05), (0.145, 0.14), (0.1, 0.22), (0.05, 0.25), (0, 0.26)], seg=11)
+    b.tube(J, (0.11, 0, 0.1), (0.23, 0, 0.21), 0.035, 0.02, seg=6)
+    for p, q in (((-0.12, 0, 0.19), (-0.22, 0, 0.18)), ((-0.22, 0, 0.18), (-0.21, 0, 0.08)), ((-0.21, 0, 0.08), (-0.13, 0, 0.07))):
+        b.tube(J, p, q, 0.016, 0.016, seg=5)
+    b.sphere(N, 0.022, xf((0, 0, 0.28)), u=6, v=4)
+    b.lathe(B, [(0.143, 0.11), (0.149, 0.14), (0.136, 0.165)], seg=11)
+    return b
+
+
+def suroit():
+    """Chapeau de pluie de marin, oublié sous l'averse."""
+    b = Builder("Leurre_Suroit")
+    b.lathe(J, [(0.2, 0.02), (0.21, 0.04), (0.12, 0.09), (0.11, 0.16), (0.07, 0.21), (0, 0.225)], xf((0.0, 0, 0), (1.1, 0.95, 1)), seg=10)
+    b.lathe(N, [(0.122, 0.092), (0.12, 0.115)], xf((0.0, 0, 0), (1.1, 0.95, 1)), seg=10)
+    return b
+
+
+def lanterne():
+    b = Builder("Leurre_Lanterne")
+    b.cyl(N, 0.09, 0.03, xf((0, 0, 0.015)), seg=8)
+    b.lathe(J, [(0.09, 0.03), (0.16, 0.1), (0.175, 0.2), (0.16, 0.3), (0.09, 0.37)], seg=10)
+    b.cyl(N, 0.09, 0.03, xf((0, 0, 0.385)), seg=8)
+    b.tube(N, (0, 0, 0.4), (0, 0, 0.47), 0.01, 0.01, seg=4)
+    return b
+
+
+ASSETS_VOYAGE = [bouee, masque, boule_noel, cadeau, etoile, babouche, lampe, ananas, chat_porte_bonheur, popcorn,
+                 petit_bateau, theiere, suroit, lanterne]
+
 ASSETS = [banane, citron, fromage, sous_marin, bus_scolaire, seau, eponge, smiley, tournesol, valise,
-          parapluie, panneau, arrosoir, botte, ballon, canard, canard_loin, plot, borne_incendie, parasol, taxi, boite_aux_lettres, jardiniere, casque]
+          parapluie, panneau, arrosoir, botte, ballon, canard, canard_loin, plot, borne_incendie, parasol, taxi, boite_aux_lettres, jardiniere, casque,
+          *ASSETS_VOYAGE]
 
 
 def taille_jaune(obj):

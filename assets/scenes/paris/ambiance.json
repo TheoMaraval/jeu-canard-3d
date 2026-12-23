@@ -1,0 +1,34 @@
+{
+ "ciel": [
+  "#8FBFE6",
+  "#CFE3F0",
+  "#FFE9D2"
+ ],
+ "motif_ciel": "nuages",
+ "soleil": {
+  "couleur": "#FFF4E0",
+  "force": 1.0
+ },
+ "ambiante": {
+  "ciel": "#FFFFFF",
+  "sol": "#EFE6D8",
+  "force": 2.1
+ },
+ "nuit": 0,
+ "fenetres": [
+  "#FFE3C2"
+ ],
+ "part_fenetres": 0.5,
+ "meteo": null,
+ "socle": [
+  "#B79C7C",
+  "#83694F"
+ ],
+ "matieres": {
+  "mur1": "enduit",
+  "mur2": "enduit",
+  "mur3": "enduit",
+  "mur4": "enduit",
+  "mur5": "enduit"
+ }
+}

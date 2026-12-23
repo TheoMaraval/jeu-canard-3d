@@ -177,6 +177,10 @@ export function afficherAccueil(villes, { choisir, inviter, cacher }) {
     b.style.setProperty('--couleur', v.couleur);
     b.dataset.libelle = `${v.ville}, ${v.quartier} : ${v.etat}${v.record ? `, record ${v.record}` : ''}`;
     b.setAttribute('aria-label', b.dataset.libelle);
+    const image = element('img', 'vue');
+    Object.assign(image, { src: v.image, alt: '', loading: 'lazy', decoding: 'async', width: 480, height: 320 });
+    image.onerror = () => image.remove(); // ville sans vignette : le bandeau de couleur suffit
+    b.append(image);
     if (v.record) {
       const record = element('span', 'record');
       record.append(icone('i-etoile'), element('span', '', v.record));
@@ -186,8 +190,6 @@ export function afficherAccueil(villes, { choisir, inviter, cacher }) {
 
     const texte = element('span', 'texte');
     texte.append(element('span', 'nom', v.ville), element('span', 'quartier', v.quartier));
-    const go = element('span', 'go');
-    go.append(icone('i-fleche'));
     const jauge = element('span', 'jauge');
     const plein = element('span');
     jauge.style.setProperty('--avance', String(v.avance));
@@ -195,7 +197,7 @@ export function afficherAccueil(villes, { choisir, inviter, cacher }) {
     const etat = element('span', 'etat');
     etat.append(jauge, element('span', 'libelle', v.etat));
 
-    b.append(element('span', 'embleme', v.embleme), texte, go, etat);
+    b.append(element('span', 'embleme', v.embleme), texte, etat);
     b.onclick = () => (modeCacher ? cacher(v.id) : choisir(v.id));
     return b;
   }));

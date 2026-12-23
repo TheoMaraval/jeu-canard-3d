@@ -5,7 +5,9 @@
   "couleur": "#E0452F",
   "ordre": 1,
   "graine": 10014,
+  "mesure": "exacte",
   "rue": 14,
+  "ambiance": {"matieres": {"brownstone": "dalles", "calcaire": "dalles"}, "ciel": ["#5FB3E6", "#A9D8F0", "#F4EBDD"], "socle": ["#8C7B76", "#5C5054"]},
   "style": {
     "square": "new_york",
     "toit": "plat",

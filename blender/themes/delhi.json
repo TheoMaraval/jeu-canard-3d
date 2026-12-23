@@ -5,6 +5,7 @@
   "couleur": "#C93F8E",
   "ordre": 3,
   "graine": 110006,
+  "mesure": "exacte",
   "ilots": 4,
   "rue": 8,
   "trottoir": 2.0,
@@ -12,6 +13,7 @@
     1,
     2
   ],
+  "ambiance": {"matieres": {"gres": "brique"}, "ciel": ["#F2B27A", "#F8D3A6", "#FDECD6"], "meteo": "poussiere", "socle": ["#B87A54", "#855038"]},
   "style": {
     "square": "delhi",
     "toit": "plat",

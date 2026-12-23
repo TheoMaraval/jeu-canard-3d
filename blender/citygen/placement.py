@@ -14,7 +14,11 @@ LEURRES = {"Leurre_Plot", "Leurre_BorneIncendie", "Leurre_Parasol", "Leurre_Taxi
            "Leurre_Jardiniere", "Leurre_CasqueChantier", "Leurre_Arrosoir", "Leurre_Botte", "Leurre_Ballon",
            "Leurre_Banane", "Leurre_Citron", "Leurre_Fromage", "Leurre_SousMarin", "Leurre_BusScolaire",
            "Leurre_Seau", "Leurre_Eponge", "Leurre_Smiley", "Leurre_Tournesol", "Leurre_Valise",
-           "Leurre_Parapluie", "Leurre_Panneau"}
+           "Leurre_Parapluie", "Leurre_Panneau",
+           # villes « voyage » : proposés par theme["leurres_plus"], ville par ville
+           "Leurre_Bouee", "Leurre_Masque", "Leurre_BouleNoel", "Leurre_Cadeau", "Leurre_Etoile", "Leurre_Babouche",
+           "Leurre_Lampe", "Leurre_Ananas", "Leurre_ManekiNeko", "Leurre_Popcorn", "Leurre_PetitBateau",
+           "Leurre_Theiere", "Leurre_Suroit", "Leurre_Lanterne"}
 VIS_MIN_ABSOLUE = 0.15  # en dessous, un canard serait introuvable : jamais accepté
 
 

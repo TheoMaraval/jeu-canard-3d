@@ -1,0 +1,32 @@
+{
+ "ciel": [
+  "#93B9D4",
+  "#CBDDE6",
+  "#F6E7D6"
+ ],
+ "motif_ciel": "nuages_gris",
+ "soleil": {
+  "couleur": "#FFF4E0",
+  "force": 1.0
+ },
+ "ambiante": {
+  "ciel": "#FFFFFF",
+  "sol": "#EFE6D8",
+  "force": 2.1
+ },
+ "nuit": 0,
+ "fenetres": [
+  "#FFE3C2"
+ ],
+ "part_fenetres": 0.5,
+ "meteo": null,
+ "socle": [
+  "#A87860",
+  "#754E42"
+ ],
+ "matieres": {
+  "ocre": "enduit",
+  "creme": "enduit",
+  "rose_flamand": "enduit"
+ }
+}

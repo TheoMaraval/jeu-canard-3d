@@ -1,0 +1,261 @@
+{
+  "id": "londres",
+  "nom": "Londres — Averse sur l'horloge",
+  "embleme": "☂️",
+  "couleur": "#2B4C8C",
+  "ordre": 9,
+  "version": 1,
+  "graine": 1859,
+  "ilots": 3,
+  "rue": 12,
+  "trottoir": 2.5,
+  "square": [
+    1,
+    1
+  ],
+  "leurres_plus": {
+    "sol": [
+      "Leurre_Suroit",
+      "Leurre_Parapluie",
+      "Leurre_Theiere",
+      "Leurre_Suroit",
+      "Leurre_Parapluie",
+      "Leurre_Botte"
+    ],
+    "toit": [
+      "Leurre_Suroit",
+      "Leurre_Theiere"
+    ],
+    "vitre": [
+      "Leurre_Theiere",
+      "Leurre_Suroit",
+      "Leurre_Theiere"
+    ]
+  },
+  "style": {
+    "square": "londres",
+    "toit": "pignon",
+    "part_toit_plat": 0.6,
+    "toits": [
+      "ardoise",
+      "ardoise2"
+    ],
+    "gradins": false,
+    "etages": [
+      2,
+      4
+    ],
+    "largeur_lot": [
+      5,
+      8
+    ],
+    "profondeur": 7,
+    "pignon_mur": true,
+    "murs": [
+      "brique_londres",
+      "brique_brune",
+      "stuc",
+      "stuc",
+      "rose_poudre",
+      "bleu_poudre",
+      "menthe_pale",
+      "brique_rouge"
+    ],
+    "bandeaux": [
+      "stuc",
+      "calcaire"
+    ],
+    "auvents": [
+      "v_marine",
+      "v_rouge",
+      "v_vert",
+      "bordeaux"
+    ],
+    "accents": [
+      "v_rouge",
+      "v_marine"
+    ],
+    "toit_extras": [
+      "pots",
+      "pots",
+      "pots",
+      "chat",
+      "pigeons",
+      "pigeons",
+      "jardin",
+      "antenne",
+      "cheminee"
+    ],
+    "gens_sur_toits": 0.25,
+    "auvent": 0.55,
+    "toile_jaune": 0.16,
+    "arbres": 0.3,
+    "etals": 0.12,
+    "foule": 10,
+    "trafic": 4,
+    "tags": 0.25,
+    "lierre": 0.3,
+    "pots": 0.35,
+    "jardinieres_fenetre": 0.25,
+    "vehicules": [
+      "bus_etage",
+      "taxi_noir",
+      "taxi_noir",
+      "taxi_noir",
+      "voiture",
+      "camionnette"
+    ],
+    "vehicule_court": "taxi_noir",
+    "ornements": [
+      {
+        "modele": "Enseigne_Pub",
+        "ou": "boutique",
+        "p": 0.6,
+        "c": {
+          "toile": "auvents"
+        }
+      },
+      {
+        "modele": "Applique",
+        "ou": "porte",
+        "p": 0.8,
+        "c": {
+          "lum": "neons"
+        }
+      }
+    ],
+    "neons": [
+      "lum_creme"
+    ],
+    "cordes": [
+      {
+        "type": "fanions",
+        "pas": 10.0,
+        "p": 0.35,
+        "z": [
+          5.0,
+          6.5
+        ]
+      }
+    ],
+    "volants": [
+      {
+        "modele": "Nounou_Volante",
+        "r": 38,
+        "z": 27,
+        "dz": 2.0,
+        "duree": 70,
+        "k": 1.5
+      },
+      {
+        "modele": "Nounou_Volante",
+        "r": 22,
+        "z": 31,
+        "dz": 2.0,
+        "duree": 55,
+        "k": 1.5
+      },
+      {
+        "modele": "Nounou_Volante",
+        "r": 46,
+        "z": 24,
+        "dz": 2.0,
+        "duree": 85,
+        "k": 1.5
+      }
+    ],
+    "coiffes_ville": [
+      "Coiffe_Melon",
+      "Coiffe_Melon",
+      "Coiffe_HautDeForme",
+      "Coiffe_Casquette"
+    ],
+    "part_coiffes_ville": 0.3,
+    "accessoires": [
+      "Parapluie"
+    ],
+    "part_accessoires": 0.5,
+    "saynetes_rue": [
+      "telephone",
+      "telephone",
+      "garde",
+      "queue",
+      "queue",
+      "the_fou",
+      "chiens",
+      "ordures",
+      "demenagement",
+      "velos"
+    ],
+    "saynetes_place": [
+      "pigeons",
+      "artiste",
+      "chiens",
+      "mariage",
+      "fanfare"
+    ],
+    "nb_saynetes_place": 4,
+    "nb_betes": 3,
+    "betes": [
+      "Corgi",
+      "Pigeon",
+      "Pigeon",
+      "Chat",
+      "Chien",
+      "Renard"
+    ],
+    "feuillages": [
+      "feuillage",
+      "feuillage2",
+      "f_olive"
+    ],
+    "part_vitre": 0.45,
+    "aveugles": 0.7
+  },
+  "palette": {
+    "brique_londres": "#A8604A",
+    "brique_brune": "#8E5C4C",
+    "brique_rouge": "#B5523F",
+    "stuc": "#EFE9DD",
+    "rose_poudre": "#E8B7B4",
+    "bleu_poudre": "#A9BFD8",
+    "menthe_pale": "#B9D6C3",
+    "ardoise2": "#6B7388",
+    "bordeaux": "#7A2B3B",
+    "asphalte": "#66707F",
+    "trottoir": "#BFC3C8",
+    "herbe": "#7DB061",
+    "toiture": "#83868E"
+  },
+  "ambiance": {
+    "ciel": [
+      "#7F93AE",
+      "#AEBCCB",
+      "#DCE0E0"
+    ],
+    "motif_ciel": "nuages_gris",
+    "soleil": {
+      "couleur": "#EEF3FF",
+      "force": 0.6
+    },
+    "ambiante": {
+      "ciel": "#E3ECFA",
+      "sol": "#8D96A0",
+      "force": 2.05
+    },
+    "nuit": 0.3,
+    "fenetres": [
+      "#FFE3C2",
+      "#FFEBD2"
+    ],
+    "part_fenetres": 0.4,
+    "meteo": "pluie",
+    "socle": [
+      "#7B6A60",
+      "#4F4A52"
+    ],
+    "matieres": {
+      "stuc": "enduit"
+    }
+  }
+}

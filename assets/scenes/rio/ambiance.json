@@ -1,0 +1,38 @@
+{
+ "ciel": [
+  "#3FB2E8",
+  "#8FDcF2",
+  "#FFE9D0"
+ ],
+ "motif_ciel": "nuages",
+ "soleil": {
+  "couleur": "#FFF6E6",
+  "force": 1.15
+ },
+ "ambiante": {
+  "ciel": "#F2FBFF",
+  "sol": "#C9B79A",
+  "force": 2.05
+ },
+ "nuit": 0.0,
+ "fenetres": [
+  "#FFE3C2"
+ ],
+ "part_fenetres": 0.5,
+ "meteo": "confettis",
+ "socle": [
+  "#B98A5E",
+  "#8A6242"
+ ],
+ "eau": 26,
+ "matieres": {
+  "mangue": "enduit",
+  "corail": "enduit",
+  "turquoise": "enduit",
+  "lilas": "enduit",
+  "menthe": "enduit",
+  "ciel_rio": "enduit",
+  "blanc_casse": "enduit",
+  "rose_vif": "enduit"
+ }
+}

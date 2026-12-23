@@ -1,0 +1,332 @@
+{
+  "id": "tokyo",
+  "nom": "Tokyo — Kabukichō, la nuit",
+  "embleme": "🏮",
+  "couleur": "#E23D6B",
+  "ordre": 4,
+  "version": 1,
+  "graine": 1600021,
+  "ilots": 3,
+  "rue": 13,
+  "trottoir": 2.5,
+  "square": [
+    1,
+    1
+  ],
+  "leurres_plus": {
+    "sol": [
+      "Leurre_Lanterne",
+      "Leurre_ManekiNeko",
+      "Leurre_Lanterne",
+      "Leurre_ManekiNeko"
+    ],
+    "toit": [
+      "Leurre_Lanterne",
+      "Leurre_ManekiNeko"
+    ],
+    "vitre": [
+      "Leurre_ManekiNeko",
+      "Leurre_Lanterne",
+      "Leurre_ManekiNeko"
+    ]
+  },
+  "style": {
+    "square": "tokyo",
+    "toit": "plat",
+    "etages": [
+      3,
+      6
+    ],
+    "etages_tour": [
+      8,
+      11
+    ],
+    "tours": 0.35,
+    "largeur_lot": [
+      5,
+      9
+    ],
+    "profondeur": 8,
+    "murs": [
+      "nuit_bleu",
+      "nuit_violet",
+      "beton",
+      "rose_neon",
+      "petrole",
+      "craie",
+      "brique_nuit"
+    ],
+    "bandeaux": [
+      "craie",
+      "beton",
+      "nuit_bleu"
+    ],
+    "auvents": [
+      "v_rouge",
+      "v_marine",
+      "v_violet",
+      "v_turquoise"
+    ],
+    "accents": [
+      "v_turquoise",
+      "v_rose"
+    ],
+    "neons": [
+      "lum_rose",
+      "lum_cyan",
+      "lum_violet",
+      "lum_vert",
+      "lum_rouge",
+      "lum_orange",
+      "lum_creme"
+    ],
+    "toit_extras": [
+      "panneau",
+      "panneau",
+      "clim",
+      "clim",
+      "antenne",
+      "torii",
+      "jardin",
+      "linge",
+      "chat",
+      "caisse_eau",
+      "parabole"
+    ],
+    "auvent": 0.5,
+    "toile_jaune": 0.14,
+    "arbres": 0.22,
+    "etals": 0.12,
+    "foule": 10,
+    "trafic": 4,
+    "tags": 0.35,
+    "lierre": 0.04,
+    "fissures": 0.05,
+    "pots": 0.2,
+    "vehicules": [
+      "kei",
+      "kei",
+      "taxi",
+      "scooter",
+      "scooter",
+      "voiture",
+      "bus",
+      "camionnette"
+    ],
+    "vehicule_court": "kei",
+    "bus": [
+      "v_turquoise",
+      "v_vert"
+    ],
+    "voitures": [
+      "blanc",
+      "v_turquoise",
+      "v_rose",
+      "v_rouge",
+      "craie",
+      "v_bleu"
+    ],
+    "ornements": [
+      {
+        "modele": "Enseigne_Ramen",
+        "ou": "trumeau",
+        "p": 0.45,
+        "z": [
+          0.0,
+          3.5
+        ],
+        "c": {
+          "lum": "neons",
+          "lum2": "neons"
+        }
+      },
+      {
+        "modele": "Enseigne_Kamo",
+        "ou": "trumeau",
+        "p": 0.6,
+        "z": [
+          0.0,
+          6.0
+        ],
+        "c": {
+          "lum": "neons",
+          "lum2": "neons"
+        }
+      },
+      {
+        "modele": "Enseigne_Sushi",
+        "ou": "trumeau",
+        "p": 0.45,
+        "z": [
+          0.0,
+          6.0
+        ],
+        "c": {
+          "lum": "neons",
+          "lum2": "neons"
+        }
+      },
+      {
+        "modele": "Enseigne_Bar",
+        "ou": "trumeau",
+        "p": 0.45,
+        "z": [
+          0.0,
+          8.0
+        ],
+        "c": {
+          "lum": "neons",
+          "lum2": "neons"
+        }
+      },
+      {
+        "modele": "Enseigne_Canard",
+        "ou": "trumeau",
+        "p": 0.22,
+        "z": [
+          2.0,
+          9.0
+        ],
+        "k": 1.2,
+        "c": {
+          "lum": "neons"
+        }
+      },
+      {
+        "modele": "Climatiseur",
+        "ou": "trumeau",
+        "p": 0.8,
+        "nb": 3,
+        "z": [
+          0.3,
+          12.0
+        ]
+      },
+      {
+        "modele": "Enseigne_Cafe",
+        "ou": "boutique",
+        "p": 0.35,
+        "c": {
+          "toile": "auvents"
+        }
+      }
+    ],
+    "cordes": [
+      {
+        "type": "lanternes",
+        "pas": 7.0,
+        "p": 0.45,
+        "z": [
+          4.6,
+          6.2
+        ]
+      }
+    ],
+    "volants": [
+      {
+        "modele": "Dirigeable",
+        "r": 34,
+        "z": 38,
+        "dz": 1.5,
+        "duree": 110,
+        "k": 1.5
+      }
+    ],
+    "geant_rue": "Kaiju",
+    "coiffes_ville": [
+      "Coiffe_Kasa",
+      "Coiffe_Casquette"
+    ],
+    "part_coiffes_ville": 0.12,
+    "accessoires": [
+      "Parapluie"
+    ],
+    "part_accessoires": 0.07,
+    "saynetes_rue": [
+      "yatai",
+      "distributeurs",
+      "distributeurs",
+      "queue",
+      "velos",
+      "ordures",
+      "musicien",
+      "sumo",
+      "panne"
+    ],
+    "saynetes_place": [
+      "pigeons",
+      "ballons",
+      "mariage",
+      "artiste",
+      "sumo",
+      "distributeurs"
+    ],
+    "nb_saynetes_place": 4,
+    "nb_betes": 2,
+    "betes": [
+      "Chat",
+      "Chat",
+      "Chien",
+      "Pigeon"
+    ],
+    "feuillages": [
+      "cerisier",
+      "cerisier2",
+      "cerisier",
+      "feuillage2"
+    ],
+    "arbres_modeles": [
+      "Arbre_A",
+      "Arbre_D",
+      "Arbre_D"
+    ],
+    "aveugles": 0.95
+  },
+  "palette": {
+    "nuit_bleu": "#5A6BA8",
+    "nuit_violet": "#7D5FA6",
+    "beton": "#9AA0BC",
+    "rose_neon": "#C46F9A",
+    "petrole": "#3A7F98",
+    "craie": "#D5D6EA",
+    "brique_nuit": "#A2587A",
+    "asphalte": "#4C5170",
+    "trottoir": "#8F93B0",
+    "marquage": "#DADDF2",
+    "cerisier": "#F6AFCB",
+    "cerisier2": "#EE8DB6",
+    "interieur": "#2C2B50",
+    "gravier": "#A9A6C2",
+    "pierre": "#C6C4D8",
+    "toiture": "#666B8C"
+  },
+  "ambiance": {
+    "ciel": [
+      "#141433",
+      "#3B2A66",
+      "#7A3F86"
+    ],
+    "motif_ciel": "etoiles",
+    "soleil": {
+      "couleur": "#C9CCFF",
+      "force": 0.75
+    },
+    "ambiante": {
+      "ciel": "#D3CFFF",
+      "sol": "#9C7CC0",
+      "force": 1.75
+    },
+    "nuit": 1.0,
+    "fenetres": [
+      "#FFE3C2",
+      "#FFD0E6",
+      "#BFEFFF"
+    ],
+    "part_fenetres": 0.55,
+    "meteo": "petales",
+    "socle": [
+      "#3A3560",
+      "#2A2748"
+    ]
+  }
+}

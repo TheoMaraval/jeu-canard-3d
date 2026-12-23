@@ -9,9 +9,18 @@
 //
 // Tout ce qui est instancié (kit.glb, props.glb) passe par `instancier` : un seul maillage
 // par modèle, dont les matériaux T_<rôle> prennent une teinte propre à chaque instance.
+//
+// L'ambiance de la ville (ambiance.json) règle le ciel, la lumière, la météo et la nuit ; elle
+// s'applique de la même façon aux canards et aux leurres. Le décor vit (nuages, roue, tapis
+// volants…) à 30 images/s tant que l'appareil suit : voir `animer`.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EPAISSEUR_SOCLE, creerCiel } from './ciel.js';
+import { creerHalos } from './lumieres.js';
+import { GLSL_NUAGE, appliquerMotif, appliquerVitre, creerUniformes, motifDe, numeroterFaces } from './matieres.js';
+import { creerMeteo } from './meteo.js';
+import { RYTHME_INITIAL, ajusterRythme, etat, preparerChemin } from './mouvements.js';
 import { axesCamera, limitesCarte } from './vue.js';
 
 const TYPE_CANARD = 'Canard';
@@ -27,6 +36,17 @@ const ROLES_MAX = 4;
 const SEUIL_CONTOURS_PPM = 12; // en dessous, les coques des modèles ne sont pas dessinées
 const SEUIL_DECOUPE = 80; // au-delà de ce nombre d'instances, un modèle est découpé par zones
 const TAILLE_ZONE = 40; // mètres
+const SANS_HALO = /^(Cadre_Ampoules|Carrousel|Roue_|Char_)/; // trop grands pour un seul halo
+const HALO_MAX = 1.6; // m : au-delà, la partie lumineuse est une enseigne ou un manège, pas une lampe
+const SOUPLES = /^(Arbre_|Palmier|Buisson|Pot_Plante|Massif_Fleurs|Fanion|Linge|Koinobori|Ballons|Cerf_Volant)/; // le vent
+const FLOTTANTS = /^(Gondole|Barque|Vaporetto|Voilier)/; // la houle
+
+/** Ambiance par défaut, si une ville n'a pas (encore) d'ambiance.json. */
+const AMBIANCE = {
+  ciel: ['#7ec4ec', '#bfe2f4', '#fff0da'], motif_ciel: 'nuages', soleil: { couleur: '#fff4e0', force: 1 },
+  ambiante: { ciel: '#ffffff', sol: '#efe6d8', force: 2.1 }, nuit: 0, fenetres: ['#ffe3c2'], part_fenetres: 0.5,
+  meteo: null, socle: ['#a9876a', '#7f6250'], matieres: {},
+};
 
 // Ombrage en trois paliers nets (cel-shading) au lieu d'un dégradé.
 const PALIERS = new THREE.DataTexture(new Uint8Array([150, 215, 255]), 3, 1, THREE.RedFormat);
@@ -43,29 +63,44 @@ async function json(url) {
 }
 
 /** Matériau « dessin » du bâti à partir d'un matériau glTF. */
-function dessin(source) {
+function dessin(source, ambiance, uniformes) {
   if (source.name === MAT_VERRE) {
-    return new THREE.MeshBasicMaterial({
+    return appliquerVitre(new THREE.MeshBasicMaterial({
       name: MAT_VERRE, color: '#6fc3ee', transparent: true, opacity: 0.42, depthWrite: false,
-    });
+    }), uniformes);
   }
-  return new THREE.MeshToonMaterial({
+  return appliquerMotif(new THREE.MeshToonMaterial({
     gradientMap: PALIERS,
     name: source.name,
     color: source.color,
     polygonOffset: true, // recule les faces d'un cheveu : les traits d'arête passent devant
     polygonOffsetFactor: 1,
     polygonOffsetUnits: 1,
-  });
+  }), motifDe(source.name, ambiance.matieres), uniformes);
 }
 
+/**
+ * Mouvement des sommets d'un modèle instancié : le vent penche les feuillages, l'eau berce les
+ * barques. Attribut `vie` = (vent, houle), en mètres. Partagé par le modèle et sa coque.
+ */
+const GLSL_VIE = `
+  vec3 origine = (instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+  float souffle = sin(uTemps * 1.3 + origine.x * 0.13 + origine.z * 0.09) + 0.5 * sin(uTemps * 3.1 + origine.x * 0.7);
+  transformed.xz += vie.x * souffle * vec2(0.8, 0.5);
+  transformed.y += vie.y * sin(uTemps * 1.1 + origine.x * 0.4 + origine.z * 0.6);`;
+
 /** Matériau des modèles instanciés : couleur par sommet, ou teinte d'instance selon le rôle. */
-function materiauInstances() {
+function materiauInstances(uniformes) {
   const m = new THREE.MeshToonMaterial({ gradientMap: PALIERS, vertexColors: true });
   m.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniformes);
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>
+${GLSL_NUAGE}
+varying float vLueur;
 attribute float role;
+attribute float lueur;
+attribute vec2 vie;
 attribute vec3 tint1;
 attribute vec3 tint2;
 attribute vec3 tint3;
@@ -74,19 +109,30 @@ attribute vec3 tint4;`)
   if (role > 3.5) vColor.rgb = tint4;
   else if (role > 2.5) vColor.rgb = tint3;
   else if (role > 1.5) vColor.rgb = tint2;
-  else if (role > 0.5) vColor.rgb = tint1;`);
+  else if (role > 0.5) vColor.rgb = tint1;
+  vec3 pied = (instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+  vLueur = lueur;
+  // les ampoules scintillent un peu, chacune à son rythme ; le reste passe sous l'ombre des nuages
+  vColor.rgb *= lueur > 0.5 ? 0.93 + 0.07 * sin(uTemps * 2.3 + pied.x * 5.0 + pied.z * 3.0) : nuage(pied.xz);`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>${GLSL_VIE}`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vLueur;')
+      .replace('#include <opaque_fragment>', `outgoingLight = mix(outgoingLight, diffuseColor.rgb, step(0.5, vLueur));
+#include <opaque_fragment>`);
   };
   return m;
 }
 
 /** Matériau de coque : faces arrière noires, gonflées de `epaisseur` mètres le long des normales. */
-function materiauCoque(epaisseur) {
+function materiauCoque(epaisseur, uniformes) {
   const m = new THREE.MeshBasicMaterial({ color: ENCRE, side: THREE.BackSide });
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uEpaisseur = epaisseur;
-    shader.vertexShader = `uniform float uEpaisseur;\n${shader.vertexShader}`.replace(
+    shader.uniforms.uTemps = uniformes.uTemps;
+    shader.vertexShader = `uniform float uEpaisseur;\nuniform float uTemps;\nattribute vec2 vie;\n${shader.vertexShader}`.replace(
       '#include <begin_vertex>',
-      '#include <begin_vertex>\n  transformed += normalize(normal) * uEpaisseur;',
+      `#include <begin_vertex>\n  // même trait sur un pigeon géant que sur un pigeon : on compense l'agrandissement
+  transformed += normalize(normal) * uEpaisseur / max(1.0, length(instanceMatrix[0].xyz));${GLSL_VIE}`,
     );
   };
   return m;
@@ -98,16 +144,24 @@ function roleDe(materiau) {
   return materiau.name === MAT_JAUNE ? 'jaune' : null;
 }
 
+/** Matériau qui éclaire : néons et ampoules toujours, lampadaires et phares quand il fait sombre. */
+const estLumineux = (nom, nuit) => /^(N_|T_lum)/.test(nom) || (nuit > 0.25 && /^K_(Lampe|Phare)$/.test(nom));
+
 /**
  * Fusionne les primitives d'un modèle glTF en une géométrie : attribut `color` (couleur
- * fixe du matériau) et attribut `role` (0 = fixe, 1..4 = teinte d'instance).
+ * fixe du matériau) et attribut `role` (0 = fixe, 1..4 = teinte d'instance). `lampe` : boîte
+ * de la partie lumineuse, pour son halo.
  */
-function fusionnerModele(racine, nom) {
+function fusionnerModele(racine, nom, nuit) {
   const noeud = racine.getObjectByName(nom);
   if (!noeud) throw new Error(`modèle « ${nom} » absent du fichier glb`);
   const parties = noeud.isMesh ? [noeud] : noeud.children.filter((c) => c.isMesh);
   const roles = [];
   const defauts = [];
+  const boite = new THREE.Box3();
+  for (const m of parties) boite.expandByObject(m);
+  const hauteur = Math.max(0.1, boite.max.y);
+  const lampe = { boite: new THREE.Box3(), role: -1, couleur: null };
   const geometrie = mergeGeometries(parties.map((m) => {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', m.geometry.getAttribute('position').clone());
@@ -128,10 +182,29 @@ function fusionnerModele(racine, nom) {
     for (let i = 0; i < n; i += 1) couleurs.set([c.r, c.g, c.b], i * 3);
     g.setAttribute('color', new THREE.BufferAttribute(couleurs, 3));
     g.setAttribute('role', new THREE.BufferAttribute(new Float32Array(n).fill(index), 1));
+    const lueur = estLumineux(m.material.name, nuit);
+    g.setAttribute('lueur', new THREE.BufferAttribute(new Float32Array(n).fill(lueur ? 1 : 0), 1));
+    if (lueur && m.material.name !== 'K_Phare') {
+      m.geometry.computeBoundingBox();
+      lampe.boite.union(m.geometry.boundingBox);
+      if (!lampe.couleur || index) { // la teinte de l'instance l'emporte sur une couleur fixe
+        lampe.role = index - 1;
+        lampe.couleur = m.material.color;
+      }
+    }
+    const vie = new Float32Array(n * 2);
+    const y = g.getAttribute('position');
+    const pendu = boite.max.y < 0.3; // linge et fanions pendent sous leur point d'attache
+    for (let i = 0; i < n; i += 1) {
+      const t = pendu ? y.getY(i) / Math.min(-0.1, boite.min.y) : y.getY(i) / hauteur;
+      if (SOUPLES.test(nom)) vie[i * 2] = 0.022 * hauteur * Math.max(0, t) ** 2 + (pendu ? 0.05 * Math.max(0, t) : 0);
+      if (FLOTTANTS.test(nom)) vie[i * 2 + 1] = 0.03;
+    }
+    g.setAttribute('vie', new THREE.BufferAttribute(vie, 2));
     return g;
   }));
   if (roles.length > ROLES_MAX) throw new Error(`${nom} : ${roles.length} teintes, ${ROLES_MAX} au plus`);
-  return { geometrie, roles, defauts };
+  return { geometrie, roles, defauts, lampe: lampe.couleur ? lampe : null };
 }
 
 /**
@@ -153,21 +226,27 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
 
   const dossier = `scenes/${info.id}`;
   const loader = new GLTFLoader();
-  const [placements, decor, quartier, props, kit] = await Promise.all([
+  const [placements, decor, propre, quartier, props, kit] = await Promise.all([
     json(`${dossier}/placements.json`),
     json(`${dossier}/decor.json`),
+    json(`${dossier}/ambiance.json`).catch(() => ({})),
     loader.loadAsync(`${dossier}/quartier.glb`),
     loader.loadAsync('props.glb'),
     loader.loadAsync('kit.glb'),
   ]);
+  // modèles propres à la ville (gondole, torii…) : seulement si elle en a
+  const kitVille = decor.kit ? await loader.loadAsync(`${dossier}/kit.glb`) : null;
+  const ambiance = { ...AMBIANCE, ...propre };
   const k = placements.echelle ?? 1;
   const gabarit = placements.gabarit ?? 0.5;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#f6ecd4'); // papier, comme --papier dans style.css
+  const uniformes = creerUniformes(THREE, ambiance);
   const epaisseur = { value: 0.02 };
-  const coque = materiauCoque(epaisseur);
-  const teinte = materiauInstances();
+  const coque = materiauCoque(epaisseur, uniformes);
+  const teinte = materiauInstances(uniformes);
+  const lumieres = []; // lampes à entourer d'un halo
+  const mobiles = []; // instances animées : {im, i, inst, chemin}
 
   // --- bâti -------------------------------------------------------------------
   quartier.scene.updateMatrixWorld(true);
@@ -175,11 +254,15 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
   quartier.scene.traverse((o) => {
     if (!o.isMesh) return;
     const verre = o.material.name === MAT_VERRE;
-    o.material = dessin(o.material);
+    o.material = dessin(o.material, ambiance, uniformes);
     o.castShadow = !verre;
     o.receiveShadow = !verre;
-    if (verre) o.renderOrder = 2; // après tout ce qui est opaque, canards compris
-    else opaques.push(o);
+    if (verre) {
+      o.renderOrder = 2; // après tout ce qui est opaque, canards compris
+      const { index, attributes } = o.geometry;
+      o.geometry.setAttribute('numero', new THREE.BufferAttribute(numeroterFaces(index.array, attributes.position), 1));
+    }
+    if (!verre) opaques.push(o);
   });
   scene.add(quartier.scene);
 
@@ -197,8 +280,9 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
   scene.add(traits); // le bâti n'a pas de coque : ses arêtes suffisent
   const contours = []; // coques des modèles instanciés, masquées en vue d'ensemble
 
-  scene.add(new THREE.HemisphereLight('#ffffff', '#efe6d8', 2.1)); // sol presque blanc : murs en aplat
-  const soleil = new THREE.DirectionalLight('#fff4e0', 1.0);
+  // sol clair : murs en aplat
+  scene.add(new THREE.HemisphereLight(ambiance.ambiante.ciel, ambiance.ambiante.sol, ambiance.ambiante.force));
+  const soleil = new THREE.DirectionalLight(ambiance.soleil.couleur, ambiance.soleil.force);
   soleil.position.set(-70, 130, 90); // sud-ouest : ombres portées vers la droite de l'écran
   soleil.castShadow = true;
   soleil.shadow.mapSize.set(2048, 2048);
@@ -220,7 +304,8 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
    * @param instances [{p, r, s, c: {rôle: '#hex'}}]
    */
   function instancier(racine, nom, instances) {
-    const modele = fusionnerModele(racine, nom);
+    const modele = fusionnerModele(racine, nom, ambiance.nuit);
+    noterLumieres(nom, modele, instances);
     if (instances.length <= SEUIL_DECOUPE) return creer(modele, modele.geometrie, instances);
     // Modèle très répété (passants, arbres) : un maillage par zone de la carte. De près,
     // seules les zones à l'écran sont dessinées (élimination par le champ de la caméra).
@@ -232,6 +317,25 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
     }
     for (const groupe of zones.values()) creer(modele, modele.geometrie.clone(), groupe);
     return null;
+  }
+
+  /** Retient les lampes d'un modèle : une par instance, à sa couleur. */
+  function noterLumieres(nom, { lampe, roles }, instances) {
+    if (!lampe || SANS_HALO.test(nom)) return;
+    const rayon = lampe.boite.getSize(new THREE.Vector3()).length() / 2;
+    if (rayon > HALO_MAX) return;
+    const milieu = lampe.boite.getCenter(new THREE.Vector3());
+    for (const inst of instances) {
+      if (inst.anim) continue; // le halo ne suivrait pas
+      const hex = lampe.role >= 0 ? inst.c?.[roles[lampe.role]] : null;
+      const c = milieu.clone().applyMatrix4(matrice(inst));
+      lumieres.push({
+        centre: c.toArray(),
+        rayon: (nom === 'Ampoule' ? 0.34 : 0.4 + rayon * 1.1) * inst.s,
+        couleur: hex ? new THREE.Color(hex) : lampe.couleur.clone(),
+        sol: nom.startsWith('Lampadaire') ? inst.p[1] : null,
+      });
+    }
   }
 
   function creer({ roles, defauts }, geometrie, instances) {
@@ -253,12 +357,20 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
         tints[j].setXYZ(i, couleur.r, couleur.g, couleur.b);
       });
     });
-    im.castShadow = true;
+    const anime = instances.some((inst) => inst.anim);
+    if (anime) {
+      instances.forEach((inst, i) => mobiles.push({
+        im, i, inst, chemin: inst.anim.t === 'chemin' ? preparerChemin(inst.anim) : null,
+      }));
+      im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    }
+    im.castShadow = !anime; // l'ombre est calculée une seule fois : elle ne suivrait pas
     im.receiveShadow = true;
     const contour = new THREE.InstancedMesh(geometrie, coque, n);
     contour.instanceMatrix = im.instanceMatrix; // mêmes positions, mêmes animations
     im.add(contour); // enfant : suit la visibilité du maillage
     contours.push(contour);
+    for (const m of [im, contour]) m.frustumCulled = !anime;
     scene.add(im);
     /** Change la teinte d'un rôle pour une instance. */
     im.userData.teindre = (i, role, c) => {
@@ -283,7 +395,12 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
     }
     return m;
   };
-  for (const [type, instances] of parType(decor.instances)) instancier(kit.scene, type, instances);
+  for (const [type, instances] of parType(decor.instances)) {
+    const racine = kitVille?.scene.getObjectByName(type) ? kitVille.scene : kit.scene;
+    const [fixes, animees] = [instances.filter((i) => !i.anim), instances.filter((i) => i.anim)];
+    if (fixes.length) instancier(racine, type, fixes);
+    if (animees.length) instancier(racine, type, animees);
+  }
 
   const enInstance = (o) => ({ p: o.position, r: o.rotation, s: k });
   const VIDE = { p: [0, -1000, 0], r: 0, s: 0 }; // emplacement libre : hors de vue, taille nulle
@@ -305,8 +422,8 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
   // --- caméra orthographique à angle fixe -----------------------------------
   const versCamera = placements.camera.vers_camera;
   const axes = axesCamera(versCamera);
-  const hauteurMax = new THREE.Box3().setFromObject(quartier.scene).max.y;
-  const limites = limitesCarte(placements.taille, hauteurMax, axes, gabarit);
+  const boiteVille = new THREE.Box3().setFromObject(quartier.scene);
+  const limites = limitesCarte(placements.taille, boiteVille.max.y, axes, gabarit, EPAISSEUR_SOCLE * 0.8);
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 900);
   const base = new THREE.Vector3(...versCamera).multiplyScalar(DISTANCE_CAMERA);
   camera.position.copy(base);
@@ -314,18 +431,84 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
   const vDroite = new THREE.Vector3(...axes.droite);
   const vHaut = new THREE.Vector3(...axes.haut);
 
+  // --- ce qui vit : ciel, météo, halos, instances animées ----------------------
+  const ciel = creerCiel({ ambiance, camera, axes, taille: placements.taille, niveau: boiteVille.min.y, uniformes });
+  scene.add(...ciel.objets);
+  const meteo = creerMeteo(ambiance.meteo, uniformes);
+  if (meteo) scene.add(meteo.objet);
+  const halos = creerHalos(lumieres, ambiance.nuit, camera);
+  if (halos) scene.add(halos.objet);
+
+  const mPose = new THREE.Matrix4();
+  const mPos = new THREE.Vector3();
+  const mEch = new THREE.Vector3();
+  const mQ = new THREE.Quaternion();
+  const mQ2 = new THREE.Quaternion();
+  const mAxe = new THREE.Vector3();
+  const HAUT = new THREE.Vector3(0, 1, 0);
+  const AVANT = new THREE.Vector3(0, 0, 1);
+  function poserMobiles(temps) {
+    for (const { im, i, inst, chemin } of mobiles) {
+      const e = etat(inst, temps, chemin);
+      mQ.setFromAxisAngle(HAUT, e.lacet);
+      if (e.axe) mQ.multiply(mQ2.setFromAxisAngle(mAxe.set(...e.axe), e.angle));
+      if (e.tangage) mQ.multiply(mQ2.setFromAxisAngle(AVANT, e.tangage));
+      im.setMatrixAt(i, mPose.compose(mPos.set(...e.p), mQ, mEch.setScalar(inst.s)));
+      im.instanceMatrix.needsUpdate = true;
+    }
+  }
+
+  let derniere = { vue: { u: 0, v: 0, ppm: 10 }, ecran: { w: 1, h: 1 } };
+  let temps = 0; // s, temps du décor : n'avance que lorsqu'il est animé
+  function preparerImage() {
+    uniformes.uTemps.value = temps;
+    ciel.maj(temps, derniere.vue, derniere.ecran);
+    meteo?.maj(derniere.vue, derniere.ecran);
+    halos?.maj(derniere.vue.ppm);
+    poserMobiles(temps);
+  }
+
   let enAttente = false;
   function demanderRendu() {
     if (enAttente) return;
     enAttente = true;
     requestAnimationFrame(() => {
       enAttente = false;
+      preparerImage();
       renderer.render(scene, camera);
     });
   }
 
+  // Le décor bouge à 30 images/s ; un appareil qui ne suit pas passe à 15, puis le décor se fige
+  // et le jeu ne dessine plus que lorsque la vue change, comme avant.
+  let rythme = matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? { intervalle: Infinity, lentes: 0 } : RYTHME_INITIAL;
+  let precedente = 0;
+  function animer(t) {
+    if (rythme.intervalle === Infinity) return;
+    requestAnimationFrame(animer);
+    const ecart = t - precedente;
+    if (ecart < rythme.intervalle - 4) return; // -4 ms : un écran à 60 Hz ne tombe jamais juste
+    precedente = t;
+    if (ecart > 1000) return; // onglet revenu au premier plan
+    temps += ecart / 1000;
+    rythme = ajusterRythme(rythme, ecart);
+    demanderRendu();
+  }
+  requestAnimationFrame((t) => {
+    precedente = t;
+    animer(t);
+  });
+
+  let taille = '';
   function appliquerVue(vue, ecran, revele) {
-    renderer.setSize(ecran.w, ecran.h, false);
+    // redimensionner efface l'image et réalloue les tampons : seulement si l'écran a changé
+    if (taille !== `${ecran.w}x${ecran.h}`) {
+      renderer.setSize(ecran.w, ecran.h, false);
+      taille = `${ecran.w}x${ecran.h}`;
+    }
+    derniere = { vue, ecran };
+    uniformes.uPpm.value = vue.ppm * renderer.getPixelRatio();
     const dw = ecran.w / (2 * vue.ppm);
     const dh = ecran.h / (2 * vue.ppm);
     Object.assign(camera, { left: -dw, right: dw, top: dh, bottom: -dh });
@@ -485,7 +668,22 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
         id: c.id, lieu: c.lieu, centre: [c.position[0], c.position[1] + HAUTEUR_CENTRE * k, c.position[2]],
       }));
     },
-    stats: () => ({ ...renderer.info.render, objets: placements.objets.length, decor: decor.instances.length }),
+    stats: () => ({
+      ...renderer.info.render, objets: placements.objets.length, decor: decor.instances.length, rythme: rythme.intervalle,
+    }),
+    /**
+     * Photo de la ville avec une vue donnée, sans l'interface (vignettes de l'accueil, voir docs/05).
+     * @returns {string} image en data URL
+     */
+    photo(vue, l, h, type = 'image/webp', qualite = 0.82) {
+      const { vue: v0, ecran: e0 } = derniere;
+      appliquerVue(vue, { w: l, h }, false);
+      preparerImage();
+      renderer.render(scene, camera);
+      const image = canvas.toDataURL(type, qualite);
+      appliquerVue(v0, e0, false);
+      return image;
+    },
     contexte: renderer.getContext(), // pour la mesure de fluidité (nom de la puce graphique)
     /**
      * Mesure de fluidité : dessine `n` images d'affilée avec la vue actuelle et renvoie la
@@ -497,6 +695,7 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
       const durees = [];
       for (let i = 0; i < n; i += 1) {
         const t = performance.now();
+        preparerImage();
         renderer.render(scene, camera);
         gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
         durees.push(performance.now() - t);

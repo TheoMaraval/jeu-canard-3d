@@ -1,0 +1,3922 @@
+{
+ "ville": "londres",
+ "version": 1,
+ "graine": 1859,
+ "repere": "glTF : Y vers le haut, mètres, carte centrée sur l'origine",
+ "taille": 120,
+ "echelle": 0.7,
+ "gabarit": 0.35,
+ "camera": {
+  "azimut": 45.0,
+  "elevation": 35.264,
+  "vers_camera": [
+   0.57735,
+   0.57734,
+   0.57735
+  ]
+ },
+ "objets": [
+  {
+   "id": "canard-01",
+   "type": "Canard",
+   "position": [
+    -41.784,
+    10.25,
+    50.757
+   ],
+   "rotation": 5.934,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "A1"
+  },
+  {
+   "id": "canard-02",
+   "type": "Canard",
+   "position": [
+    -40.9,
+    0.15,
+    12.206
+   ],
+   "rotation": 0.087,
+   "visibilite": 0.444,
+   "lieu": "sol",
+   "zone": "A2"
+  },
+  {
+   "id": "canard-03",
+   "type": "Canard",
+   "position": [
+    -49.281,
+    16.25,
+    -5.172
+   ],
+   "rotation": 0.087,
+   "visibilite": 0.444,
+   "lieu": "toit",
+   "zone": "A3"
+  },
+  {
+   "id": "canard-04",
+   "type": "Canard",
+   "position": [
+    -47.616,
+    8.05,
+    -29.019
+   ],
+   "rotation": 5.498,
+   "visibilite": 0.778,
+   "lieu": "vitre",
+   "zone": "A4"
+  },
+  {
+   "id": "canard-05",
+   "type": "Canard",
+   "position": [
+    -48.209,
+    20.462,
+    -49.725
+   ],
+   "rotation": 5.498,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "A5",
+   "assoupli": 3
+  },
+  {
+   "id": "canard-06",
+   "type": "Canard",
+   "position": [
+    -34.532,
+    0.15,
+    52.25
+   ],
+   "rotation": 0.087,
+   "visibilite": 0.333,
+   "lieu": "sol",
+   "zone": "B1"
+  },
+  {
+   "id": "canard-07",
+   "type": "Canard",
+   "position": [
+    -29.201,
+    16.25,
+    31.456
+   ],
+   "rotation": 4.625,
+   "visibilite": 0.556,
+   "lieu": "toit",
+   "zone": "B2"
+  },
+  {
+   "id": "canard-08",
+   "type": "Canard",
+   "position": [
+    -28.959,
+    8.05,
+    3.131
+   ],
+   "rotation": 5.498,
+   "visibilite": 0.778,
+   "lieu": "vitre",
+   "zone": "B3"
+  },
+  {
+   "id": "canard-09",
+   "type": "Canard",
+   "position": [
+    -29.203,
+    10.25,
+    -31.159
+   ],
+   "rotation": 4.276,
+   "visibilite": 0.556,
+   "lieu": "toit",
+   "zone": "B4"
+  },
+  {
+   "id": "canard-10",
+   "type": "Canard",
+   "position": [
+    -27.823,
+    0.15,
+    -45.502
+   ],
+   "rotation": 5.061,
+   "visibilite": 0.667,
+   "lieu": "sol",
+   "zone": "B5"
+  },
+  {
+   "id": "canard-11",
+   "type": "Canard",
+   "position": [
+    -5.62,
+    10.25,
+    47.221
+   ],
+   "rotation": 4.276,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "C1"
+  },
+  {
+   "id": "canard-12",
+   "type": "Canard",
+   "position": [
+    -1.409,
+    13.25,
+    34.91
+   ],
+   "rotation": 0.436,
+   "visibilite": 0.222,
+   "lieu": "toit",
+   "zone": "C2",
+   "assoupli": 1
+  },
+  {
+   "id": "canard-13",
+   "type": "Canard",
+   "position": [
+    -6.993,
+    0.21,
+    -10.307
+   ],
+   "rotation": 4.276,
+   "visibilite": 0.667,
+   "lieu": "sol",
+   "zone": "C3"
+  },
+  {
+   "id": "canard-14",
+   "type": "Canard",
+   "position": [
+    -0.579,
+    0.15,
+    -26.742
+   ],
+   "rotation": 0.087,
+   "visibilite": 0.333,
+   "lieu": "sol",
+   "zone": "C4"
+  },
+  {
+   "id": "canard-15",
+   "type": "Canard",
+   "position": [
+    -1.376,
+    10.25,
+    -45.119
+   ],
+   "rotation": 0.436,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "C5"
+  },
+  {
+   "id": "canard-16",
+   "type": "Canard",
+   "position": [
+    10.997,
+    8.05,
+    42.937
+   ],
+   "rotation": 0.087,
+   "visibilite": 0.667,
+   "lieu": "vitre",
+   "zone": "D1"
+  },
+  {
+   "id": "canard-17",
+   "type": "Canard",
+   "position": [
+    11.116,
+    8.05,
+    30.262
+   ],
+   "rotation": 0.087,
+   "visibilite": 0.778,
+   "lieu": "vitre",
+   "zone": "D2"
+  },
+  {
+   "id": "canard-18",
+   "type": "Canard",
+   "position": [
+    3.345,
+    0.21,
+    -2.621
+   ],
+   "rotation": 5.061,
+   "visibilite": 0.519,
+   "lieu": "sol",
+   "zone": "D3"
+  },
+  {
+   "id": "canard-19",
+   "type": "Canard",
+   "position": [
+    5.08,
+    16.25,
+    -31.352
+   ],
+   "rotation": 5.061,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "D4"
+  },
+  {
+   "id": "canard-20",
+   "type": "Canard",
+   "position": [
+    10.999,
+    8.05,
+    -37.664
+   ],
+   "rotation": 0.087,
+   "visibilite": 0.667,
+   "lieu": "vitre",
+   "zone": "D5"
+  },
+  {
+   "id": "canard-21",
+   "type": "Canard",
+   "position": [
+    31.934,
+    10.25,
+    50.87
+   ],
+   "rotation": 0.436,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "E1"
+  },
+  {
+   "id": "canard-22",
+   "type": "Canard",
+   "position": [
+    29.1,
+    0.15,
+    12.232
+   ],
+   "rotation": 0.087,
+   "visibilite": 0.333,
+   "lieu": "sol",
+   "zone": "E2"
+  },
+  {
+   "id": "canard-23",
+   "type": "Canard",
+   "position": [
+    39.724,
+    16.25,
+    10.844
+   ],
+   "rotation": 0.087,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "E3"
+  },
+  {
+   "id": "canard-24",
+   "type": "Canard",
+   "position": [
+    39.746,
+    13.25,
+    -30.675
+   ],
+   "rotation": 4.276,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "E4"
+  },
+  {
+   "id": "canard-25",
+   "type": "Canard",
+   "position": [
+    37.207,
+    13.25,
+    -45.238
+   ],
+   "rotation": 5.934,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "E5"
+  },
+  {
+   "id": "canard-26",
+   "type": "Canard",
+   "position": [
+    40.553,
+    0.15,
+    51.978
+   ],
+   "rotation": 5.498,
+   "visibilite": 0.407,
+   "lieu": "sol",
+   "zone": "F1"
+  },
+  {
+   "id": "canard-27",
+   "type": "Canard",
+   "position": [
+    51.645,
+    0.15,
+    27.556
+   ],
+   "rotation": 4.625,
+   "visibilite": 0.778,
+   "lieu": "sol",
+   "zone": "F2"
+  },
+  {
+   "id": "canard-28",
+   "type": "Canard",
+   "position": [
+    45.323,
+    11.05,
+    11.091
+   ],
+   "rotation": 5.498,
+   "visibilite": 0.778,
+   "lieu": "vitre",
+   "zone": "F3"
+  },
+  {
+   "id": "canard-29",
+   "type": "Canard",
+   "position": [
+    50.802,
+    13.25,
+    -29.4
+   ],
+   "rotation": 4.625,
+   "visibilite": 0.556,
+   "lieu": "toit",
+   "zone": "F4"
+  },
+  {
+   "id": "canard-30",
+   "type": "Canard",
+   "position": [
+    52.13,
+    0.15,
+    -45.374
+   ],
+   "rotation": 4.625,
+   "visibilite": 0.667,
+   "lieu": "sol",
+   "zone": "F5"
+  },
+  {
+   "id": "leurre-001",
+   "type": "Leurre_Arrosoir",
+   "position": [
+    11.0,
+    8.05,
+    -30.419
+   ],
+   "rotation": 4.001,
+   "visibilite": 0.778,
+   "lieu": "vitre",
+   "zone": "D4"
+  },
+  {
+   "id": "leurre-002",
+   "type": "Leurre_Ballon",
+   "position": [
+    -35.337,
+    0.15,
+    -28.094
+   ],
+   "rotation": 0.702,
+   "visibilite": 0.926,
+   "lieu": "sol",
+   "zone": "B4"
+  },
+  {
+   "id": "leurre-003",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    49.042,
+    16.25,
+    37.063
+   ],
+   "rotation": 3.141,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "F1"
+  },
+  {
+   "id": "leurre-004",
+   "type": "Leurre_BoiteAuxLettres",
+   "position": [
+    -13.106,
+    0.15,
+    -4.625
+   ],
+   "rotation": 2.585,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "C3"
+  },
+  {
+   "id": "leurre-005",
+   "type": "Leurre_BorneIncendie",
+   "position": [
+    26.575,
+    0.15,
+    52.883
+   ],
+   "rotation": 4.187,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E1"
+  },
+  {
+   "id": "leurre-006",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    -31.147,
+    10.25,
+    41.028
+   ],
+   "rotation": 4.094,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "B1"
+  },
+  {
+   "id": "leurre-007",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    -35.327,
+    16.25,
+    31.912
+   ],
+   "rotation": 3.705,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "B2"
+  },
+  {
+   "id": "leurre-008",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    53.392,
+    0.15,
+    13.38
+   ],
+   "rotation": 1.6,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F2"
+  },
+  {
+   "id": "leurre-009",
+   "type": "Leurre_Citron",
+   "position": [
+    35.521,
+    0.55,
+    -28.962
+   ],
+   "rotation": 2.301,
+   "visibilite": 1.0,
+   "lieu": "vitre",
+   "zone": "E4"
+  },
+  {
+   "id": "leurre-010",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    7.145,
+    16.25,
+    -43.194
+   ],
+   "rotation": 2.437,
+   "visibilite": 0.926,
+   "lieu": "toit",
+   "zone": "D5"
+  },
+  {
+   "id": "leurre-011",
+   "type": "Leurre_Fromage",
+   "position": [
+    8.25,
+    0.51,
+    -8.335
+   ],
+   "rotation": 1.052,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D3"
+  },
+  {
+   "id": "leurre-012",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    42.641,
+    11.05,
+    10.954
+   ],
+   "rotation": 4.13,
+   "visibilite": 0.333,
+   "lieu": "vitre",
+   "zone": "F3"
+  },
+  {
+   "id": "leurre-013",
+   "type": "Leurre_Panneau",
+   "position": [
+    -47.347,
+    18.323,
+    30.515
+   ],
+   "rotation": 5.031,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "A2"
+  },
+  {
+   "id": "leurre-014",
+   "type": "Leurre_Parapluie",
+   "position": [
+    -3.283,
+    0.15,
+    12.723
+   ],
+   "rotation": 3.051,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C2"
+  },
+  {
+   "id": "leurre-015",
+   "type": "Leurre_Parasol",
+   "position": [
+    -12.664,
+    0.15,
+    52.982
+   ],
+   "rotation": 3.354,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C1"
+  },
+  {
+   "id": "leurre-016",
+   "type": "Leurre_Plot",
+   "position": [
+    34.765,
+    13.25,
+    -37.86
+   ],
+   "rotation": 3.443,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "E5"
+  },
+  {
+   "id": "leurre-017",
+   "type": "Leurre_Seau",
+   "position": [
+    -8.43,
+    14.101,
+    -47.793
+   ],
+   "rotation": 2.93,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "C5"
+  },
+  {
+   "id": "leurre-018",
+   "type": "Leurre_Smiley",
+   "position": [
+    7.94,
+    13.25,
+    41.769
+   ],
+   "rotation": 4.402,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "D1"
+  },
+  {
+   "id": "leurre-019",
+   "type": "Leurre_Suroit",
+   "position": [
+    -50.8,
+    16.25,
+    3.806
+   ],
+   "rotation": 6.045,
+   "visibilite": 0.444,
+   "lieu": "toit",
+   "zone": "A3"
+  },
+  {
+   "id": "leurre-020",
+   "type": "Leurre_Suroit",
+   "position": [
+    -46.108,
+    0.15,
+    53.568
+   ],
+   "rotation": 0.211,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "A1"
+  },
+  {
+   "id": "leurre-021",
+   "type": "Leurre_Taxi",
+   "position": [
+    32.925,
+    0.15,
+    11.868
+   ],
+   "rotation": 0.969,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E3"
+  },
+  {
+   "id": "leurre-022",
+   "type": "Leurre_Theiere",
+   "position": [
+    44.703,
+    0.15,
+    -27.94
+   ],
+   "rotation": 5.462,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "F4"
+  },
+  {
+   "id": "leurre-023",
+   "type": "Leurre_Tournesol",
+   "position": [
+    -27.831,
+    0.15,
+    -10.145
+   ],
+   "rotation": 6.156,
+   "visibilite": 0.667,
+   "lieu": "sol",
+   "zone": "B3"
+  },
+  {
+   "id": "leurre-024",
+   "type": "Leurre_Valise",
+   "position": [
+    -44.825,
+    0.15,
+    -26.805
+   ],
+   "rotation": 4.958,
+   "visibilite": 0.519,
+   "lieu": "sol",
+   "zone": "A4"
+  },
+  {
+   "id": "leurre-025",
+   "type": "Leurre_BoiteAuxLettres",
+   "position": [
+    37.822,
+    0.15,
+    12.117
+   ],
+   "rotation": 5.235,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E2"
+  },
+  {
+   "id": "leurre-026",
+   "type": "Leurre_Botte",
+   "position": [
+    12.691,
+    0.15,
+    27.198
+   ],
+   "rotation": 2.466,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D2"
+  },
+  {
+   "id": "leurre-027",
+   "type": "Leurre_Ballon",
+   "position": [
+    -40.054,
+    15.65,
+    -47.79
+   ],
+   "rotation": 1.64,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "A5"
+  },
+  {
+   "id": "leurre-028",
+   "type": "Leurre_Panneau",
+   "position": [
+    -30.06,
+    16.25,
+    -47.523
+   ],
+   "rotation": 2.867,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "B5"
+  },
+  {
+   "id": "leurre-029",
+   "type": "Leurre_Theiere",
+   "position": [
+    41.672,
+    13.25,
+    -48.469
+   ],
+   "rotation": 6.076,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "F5"
+  },
+  {
+   "id": "leurre-030",
+   "type": "Leurre_Taxi",
+   "position": [
+    -12.072,
+    0.15,
+    -27.803
+   ],
+   "rotation": 3.367,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C4"
+  },
+  {
+   "id": "leurre-031",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    5.237,
+    0.15,
+    -27.867
+   ],
+   "rotation": 4.871,
+   "visibilite": 0.667,
+   "lieu": "sol",
+   "zone": "D4"
+  },
+  {
+   "id": "leurre-032",
+   "type": "Leurre_Botte",
+   "position": [
+    27.401,
+    0.15,
+    50.966
+   ],
+   "rotation": 0.66,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E1"
+  },
+  {
+   "id": "leurre-033",
+   "type": "Leurre_Panneau",
+   "position": [
+    -45.286,
+    16.25,
+    5.501
+   ],
+   "rotation": 6.196,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "A3"
+  },
+  {
+   "id": "leurre-034",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    36.443,
+    11.05,
+    10.976
+   ],
+   "rotation": 4.066,
+   "visibilite": 0.667,
+   "lieu": "vitre",
+   "zone": "E3"
+  },
+  {
+   "id": "leurre-035",
+   "type": "Leurre_Valise",
+   "position": [
+    -28.943,
+    11.05,
+    30.252
+   ],
+   "rotation": 2.668,
+   "visibilite": 0.667,
+   "lieu": "vitre",
+   "zone": "B2"
+  },
+  {
+   "id": "leurre-036",
+   "type": "Leurre_Plot",
+   "position": [
+    -49.141,
+    15.857,
+    37.352
+   ],
+   "rotation": 4.691,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "A1"
+  },
+  {
+   "id": "leurre-037",
+   "type": "Leurre_Plot",
+   "position": [
+    33.464,
+    13.25,
+    -48.31
+   ],
+   "rotation": 0.432,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "E5"
+  },
+  {
+   "id": "leurre-038",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    -11.071,
+    0.21,
+    -4.373
+   ],
+   "rotation": 2.129,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C3"
+  },
+  {
+   "id": "leurre-039",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    -9.768,
+    0.15,
+    52.245
+   ],
+   "rotation": 4.554,
+   "visibilite": 0.333,
+   "lieu": "sol",
+   "zone": "C1"
+  },
+  {
+   "id": "leurre-040",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    4.266,
+    0.21,
+    -3.077
+   ],
+   "rotation": 5.449,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D3"
+  },
+  {
+   "id": "leurre-041",
+   "type": "Leurre_Tournesol",
+   "position": [
+    31.547,
+    17.008,
+    31.525
+   ],
+   "rotation": 1.445,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "E2"
+  },
+  {
+   "id": "leurre-042",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    -29.042,
+    8.05,
+    -30.232
+   ],
+   "rotation": 4.575,
+   "visibilite": 0.333,
+   "lieu": "vitre",
+   "zone": "B4"
+  },
+  {
+   "id": "leurre-043",
+   "type": "Leurre_Botte",
+   "position": [
+    30.747,
+    0.15,
+    -26.93
+   ],
+   "rotation": 1.74,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E4"
+  },
+  {
+   "id": "leurre-044",
+   "type": "Leurre_SousMarin",
+   "position": [
+    11.068,
+    0.55,
+    -47.394
+   ],
+   "rotation": 3.226,
+   "visibilite": 1.0,
+   "lieu": "vitre",
+   "zone": "D5"
+  },
+  {
+   "id": "leurre-045",
+   "type": "Leurre_Tournesol",
+   "position": [
+    -30.473,
+    12.856,
+    -2.6
+   ],
+   "rotation": 0.116,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "B3"
+  },
+  {
+   "id": "leurre-046",
+   "type": "Leurre_Ballon",
+   "position": [
+    -30.352,
+    0.55,
+    50.976
+   ],
+   "rotation": 1.046,
+   "visibilite": 1.0,
+   "lieu": "vitre",
+   "zone": "B1"
+  },
+  {
+   "id": "leurre-047",
+   "type": "Leurre_Smiley",
+   "position": [
+    -7.923,
+    14.768,
+    31.793
+   ],
+   "rotation": 0.531,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "C2"
+  },
+  {
+   "id": "leurre-048",
+   "type": "Leurre_Parapluie",
+   "position": [
+    52.708,
+    0.15,
+    -1.737
+   ],
+   "rotation": 0.893,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F3"
+  },
+  {
+   "id": "leurre-049",
+   "type": "Leurre_Suroit",
+   "position": [
+    -47.73,
+    19.486,
+    -42.068
+   ],
+   "rotation": 2.128,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "A5"
+  },
+  {
+   "id": "leurre-050",
+   "type": "Leurre_Banane",
+   "position": [
+    49.783,
+    11.05,
+    51.053
+   ],
+   "rotation": 3.445,
+   "visibilite": 0.667,
+   "lieu": "vitre",
+   "zone": "F1"
+  },
+  {
+   "id": "leurre-051",
+   "type": "Leurre_Suroit",
+   "position": [
+    -40.116,
+    13.883,
+    32.154
+   ],
+   "rotation": 2.798,
+   "visibilite": 0.889,
+   "lieu": "toit",
+   "zone": "A2"
+  },
+  {
+   "id": "leurre-052",
+   "type": "Leurre_Suroit",
+   "position": [
+    -5.22,
+    16.25,
+    -38.236
+   ],
+   "rotation": 2.304,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "C5"
+  },
+  {
+   "id": "leurre-053",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    51.058,
+    0.55,
+    -41.948
+   ],
+   "rotation": 0.992,
+   "visibilite": 1.0,
+   "lieu": "vitre",
+   "zone": "F5"
+  },
+  {
+   "id": "leurre-054",
+   "type": "Leurre_Ballon",
+   "position": [
+    -29.241,
+    16.25,
+    -45.4
+   ],
+   "rotation": 5.821,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "B5"
+  },
+  {
+   "id": "leurre-055",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    11.063,
+    0.55,
+    47.378
+   ],
+   "rotation": 0.089,
+   "visibilite": 1.0,
+   "lieu": "vitre",
+   "zone": "D1"
+  },
+  {
+   "id": "leurre-056",
+   "type": "Leurre_Eponge",
+   "position": [
+    11.078,
+    0.55,
+    33.289
+   ],
+   "rotation": 0.556,
+   "visibilite": 0.667,
+   "lieu": "vitre",
+   "zone": "D2"
+  },
+  {
+   "id": "leurre-057",
+   "type": "Leurre_Parapluie",
+   "position": [
+    53.226,
+    0.15,
+    26.685
+   ],
+   "rotation": 0.907,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F2"
+  },
+  {
+   "id": "leurre-058",
+   "type": "Leurre_Parasol",
+   "position": [
+    -40.72,
+    0.15,
+    -28.165
+   ],
+   "rotation": 1.594,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "A4"
+  },
+  {
+   "id": "leurre-059",
+   "type": "Leurre_Seau",
+   "position": [
+    44.357,
+    13.25,
+    -33.051
+   ],
+   "rotation": 3.767,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "F4"
+  },
+  {
+   "id": "leurre-060",
+   "type": "Leurre_Parapluie",
+   "position": [
+    -5.825,
+    0.15,
+    -12.837
+   ],
+   "rotation": 1.094,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C4"
+  },
+  {
+   "id": "leurre-061",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    37.967,
+    0.55,
+    51.062
+   ],
+   "rotation": 5.543,
+   "visibilite": 0.741,
+   "lieu": "vitre",
+   "zone": "E1"
+  },
+  {
+   "id": "leurre-062",
+   "type": "Leurre_Parasol",
+   "position": [
+    6.082,
+    16.25,
+    -42.886
+   ],
+   "rotation": 1.491,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "D5"
+  },
+  {
+   "id": "leurre-063",
+   "type": "Leurre_Seau",
+   "position": [
+    -27.79,
+    0.15,
+    11.048
+   ],
+   "rotation": 3.701,
+   "visibilite": 0.926,
+   "lieu": "sol",
+   "zone": "B3"
+  },
+  {
+   "id": "leurre-064",
+   "type": "Leurre_Banane",
+   "position": [
+    41.623,
+    0.15,
+    12.774
+   ],
+   "rotation": 6.197,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F2"
+  },
+  {
+   "id": "leurre-065",
+   "type": "Leurre_Seau",
+   "position": [
+    46.881,
+    21.614,
+    48.579
+   ],
+   "rotation": 1.369,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "F1"
+  },
+  {
+   "id": "leurre-066",
+   "type": "Leurre_Fromage",
+   "position": [
+    13.527,
+    0.15,
+    -34.678
+   ],
+   "rotation": 3.415,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D4"
+  },
+  {
+   "id": "leurre-067",
+   "type": "Leurre_Ballon",
+   "position": [
+    -50.822,
+    0.15,
+    52.27
+   ],
+   "rotation": 2.146,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "A1"
+  },
+  {
+   "id": "leurre-068",
+   "type": "Leurre_Suroit",
+   "position": [
+    29.569,
+    0.15,
+    -27.973
+   ],
+   "rotation": 2.868,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "E4"
+  },
+  {
+   "id": "leurre-069",
+   "type": "Leurre_Theiere",
+   "position": [
+    -1.074,
+    13.25,
+    32.943
+   ],
+   "rotation": 6.211,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "C2"
+  },
+  {
+   "id": "leurre-070",
+   "type": "Leurre_Tournesol",
+   "position": [
+    30.839,
+    13.25,
+    -38.199
+   ],
+   "rotation": 0.668,
+   "visibilite": 0.778,
+   "lieu": "toit",
+   "zone": "E5"
+  },
+  {
+   "id": "leurre-071",
+   "type": "Leurre_Parapluie",
+   "position": [
+    15.236,
+    0.0,
+    44.985
+   ],
+   "rotation": 2.698,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "D1"
+  },
+  {
+   "id": "leurre-072",
+   "type": "Leurre_Smiley",
+   "position": [
+    -5.246,
+    16.25,
+    37.087
+   ],
+   "rotation": 2.215,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "C1"
+  },
+  {
+   "id": "leurre-073",
+   "type": "Leurre_Plot",
+   "position": [
+    38.916,
+    16.25,
+    6.7
+   ],
+   "rotation": 5.611,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "E3"
+  },
+  {
+   "id": "leurre-074",
+   "type": "Leurre_Panneau",
+   "position": [
+    -5.101,
+    16.25,
+    -36.4
+   ],
+   "rotation": 5.133,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "C5"
+  },
+  {
+   "id": "leurre-075",
+   "type": "Leurre_Seau",
+   "position": [
+    -44.097,
+    0.15,
+    -28.073
+   ],
+   "rotation": 6.01,
+   "visibilite": 0.37,
+   "lieu": "sol",
+   "zone": "A4"
+  },
+  {
+   "id": "leurre-076",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    -28.073,
+    0.15,
+    39.745
+   ],
+   "rotation": 1.952,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "B1"
+  },
+  {
+   "id": "leurre-077",
+   "type": "Leurre_Citron",
+   "position": [
+    12.986,
+    0.15,
+    28.583
+   ],
+   "rotation": 3.947,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D2"
+  },
+  {
+   "id": "leurre-078",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    30.305,
+    0.15,
+    12.03
+   ],
+   "rotation": 1.005,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "E2"
+  },
+  {
+   "id": "leurre-079",
+   "type": "Leurre_Suroit",
+   "position": [
+    -0.056,
+    0.15,
+    -27.997
+   ],
+   "rotation": 2.092,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C4"
+  },
+  {
+   "id": "leurre-080",
+   "type": "Leurre_Fromage",
+   "position": [
+    52.749,
+    0.15,
+    -3.615
+   ],
+   "rotation": 0.273,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F3"
+  },
+  {
+   "id": "leurre-081",
+   "type": "Leurre_Tournesol",
+   "position": [
+    51.101,
+    0.55,
+    -39.716
+   ],
+   "rotation": 5.894,
+   "visibilite": 0.852,
+   "lieu": "vitre",
+   "zone": "F5"
+  },
+  {
+   "id": "leurre-082",
+   "type": "Leurre_Theiere",
+   "position": [
+    -34.961,
+    8.05,
+    -28.898
+   ],
+   "rotation": 1.087,
+   "visibilite": 0.667,
+   "lieu": "vitre",
+   "zone": "B4"
+  },
+  {
+   "id": "leurre-083",
+   "type": "Leurre_Botte",
+   "position": [
+    -27.516,
+    0.15,
+    -36.478
+   ],
+   "rotation": 0.464,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "B5"
+  },
+  {
+   "id": "leurre-084",
+   "type": "Leurre_Citron",
+   "position": [
+    -31.007,
+    0.15,
+    12.397
+   ],
+   "rotation": 2.332,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "B2"
+  },
+  {
+   "id": "leurre-085",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    51.932,
+    0.15,
+    -34.1
+   ],
+   "rotation": 1.53,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F4"
+  },
+  {
+   "id": "leurre-086",
+   "type": "Leurre_Plot",
+   "position": [
+    -46.752,
+    16.25,
+    8.122
+   ],
+   "rotation": 0.544,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "A3"
+  },
+  {
+   "id": "leurre-087",
+   "type": "Leurre_Ballon",
+   "position": [
+    2.041,
+    0.21,
+    6.801
+   ],
+   "rotation": 4.088,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D3"
+  },
+  {
+   "id": "leurre-088",
+   "type": "Leurre_SousMarin",
+   "position": [
+    -8.318,
+    0.21,
+    -1.447
+   ],
+   "rotation": 0.144,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C3"
+  },
+  {
+   "id": "leurre-089",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    4.585,
+    0.15,
+    -13.412
+   ],
+   "rotation": 0.384,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D4"
+  },
+  {
+   "id": "leurre-090",
+   "type": "Leurre_Banane",
+   "position": [
+    28.716,
+    0.15,
+    13.223
+   ],
+   "rotation": 4.115,
+   "visibilite": 0.519,
+   "lieu": "sol",
+   "zone": "E2"
+  },
+  {
+   "id": "leurre-091",
+   "type": "Leurre_SousMarin",
+   "position": [
+    -3.58,
+    0.21,
+    -7.373
+   ],
+   "rotation": 0.008,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C3"
+  },
+  {
+   "id": "leurre-092",
+   "type": "Leurre_Ballon",
+   "position": [
+    51.046,
+    8.05,
+    -36.899
+   ],
+   "rotation": 0.171,
+   "visibilite": 0.333,
+   "lieu": "vitre",
+   "zone": "F5"
+  },
+  {
+   "id": "leurre-093",
+   "type": "Leurre_Parapluie",
+   "position": [
+    -28.956,
+    0.15,
+    13.659
+   ],
+   "rotation": 4.998,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "B2"
+  },
+  {
+   "id": "leurre-094",
+   "type": "Leurre_Smiley",
+   "position": [
+    -45.996,
+    16.25,
+    10.861
+   ],
+   "rotation": 2.701,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "A3"
+  },
+  {
+   "id": "leurre-095",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    52.038,
+    0.15,
+    -26.895
+   ],
+   "rotation": 4.484,
+   "visibilite": 0.704,
+   "lieu": "sol",
+   "zone": "F4"
+  },
+  {
+   "id": "leurre-096",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    -33.737,
+    13.25,
+    -10.212
+   ],
+   "rotation": 1.571,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "B3"
+  },
+  {
+   "id": "leurre-097",
+   "type": "Leurre_Tournesol",
+   "position": [
+    33.19,
+    13.25,
+    -37.625
+   ],
+   "rotation": 4.213,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "E5"
+  },
+  {
+   "id": "leurre-098",
+   "type": "Leurre_Ballon",
+   "position": [
+    -1.34,
+    8.05,
+    50.962
+   ],
+   "rotation": 4.632,
+   "visibilite": 0.778,
+   "lieu": "vitre",
+   "zone": "C1"
+  },
+  {
+   "id": "leurre-099",
+   "type": "Leurre_Suroit",
+   "position": [
+    -52.321,
+    0.15,
+    -27.963
+   ],
+   "rotation": 1.835,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "A4"
+  },
+  {
+   "id": "leurre-100",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    30.109,
+    0.15,
+    53.301
+   ],
+   "rotation": 6.217,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E1"
+  },
+  {
+   "id": "leurre-101",
+   "type": "Leurre_Parasol",
+   "position": [
+    35.724,
+    16.25,
+    10.849
+   ],
+   "rotation": 0.804,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "E3"
+  },
+  {
+   "id": "leurre-102",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    52.218,
+    0.15,
+    29.566
+   ],
+   "rotation": 3.1,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "F2"
+  },
+  {
+   "id": "leurre-103",
+   "type": "Leurre_Tournesol",
+   "position": [
+    -49.416,
+    0.15,
+    53.657
+   ],
+   "rotation": 1.348,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "A1"
+  },
+  {
+   "id": "leurre-104",
+   "type": "Leurre_Fromage",
+   "position": [
+    4.649,
+    0.55,
+    51.031
+   ],
+   "rotation": 3.635,
+   "visibilite": 0.37,
+   "lieu": "vitre",
+   "zone": "D1"
+  },
+  {
+   "id": "leurre-105",
+   "type": "Leurre_Tournesol",
+   "position": [
+    11.065,
+    0.21,
+    -0.955
+   ],
+   "rotation": 4.925,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D3"
+  },
+  {
+   "id": "leurre-106",
+   "type": "Leurre_Parapluie",
+   "position": [
+    52.183,
+    0.15,
+    51.952
+   ],
+   "rotation": 2.324,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F1"
+  },
+  {
+   "id": "leurre-107",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    -4.785,
+    13.25,
+    -34.482
+   ],
+   "rotation": 6.273,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "C4"
+  },
+  {
+   "id": "leurre-108",
+   "type": "Leurre_Banane",
+   "position": [
+    -28.9,
+    8.05,
+    -49.977
+   ],
+   "rotation": 3.66,
+   "visibilite": 0.667,
+   "lieu": "vitre",
+   "zone": "B5"
+  },
+  {
+   "id": "leurre-109",
+   "type": "Leurre_Eponge",
+   "position": [
+    12.167,
+    0.15,
+    35.9
+   ],
+   "rotation": 3.272,
+   "visibilite": 0.815,
+   "lieu": "sol",
+   "zone": "D2"
+  },
+  {
+   "id": "leurre-110",
+   "type": "Leurre_Valise",
+   "position": [
+    11.202,
+    0.15,
+    -53.175
+   ],
+   "rotation": 1.413,
+   "visibilite": 0.333,
+   "lieu": "sol",
+   "zone": "D5"
+  },
+  {
+   "id": "leurre-111",
+   "type": "Leurre_Parapluie",
+   "position": [
+    39.333,
+    0.15,
+    -26.83
+   ],
+   "rotation": 3.842,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E4"
+  },
+  {
+   "id": "leurre-112",
+   "type": "Leurre_Tournesol",
+   "position": [
+    50.879,
+    13.25,
+    6.492
+   ],
+   "rotation": 3.686,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "F3"
+  },
+  {
+   "id": "leurre-113",
+   "type": "Leurre_Seau",
+   "position": [
+    -35.607,
+    10.25,
+    -29.158
+   ],
+   "rotation": 2.217,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "B4"
+  },
+  {
+   "id": "leurre-114",
+   "type": "Leurre_Plot",
+   "position": [
+    -2.871,
+    10.25,
+    -49.586
+   ],
+   "rotation": 6.065,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "C5"
+  },
+  {
+   "id": "leurre-115",
+   "type": "Leurre_Valise",
+   "position": [
+    -28.94,
+    5.05,
+    43.188
+   ],
+   "rotation": 3.818,
+   "visibilite": 0.889,
+   "lieu": "vitre",
+   "zone": "B1"
+  },
+  {
+   "id": "leurre-116",
+   "type": "Leurre_Smiley",
+   "position": [
+    -1.182,
+    0.15,
+    12.659
+   ],
+   "rotation": 2.613,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C2"
+  },
+  {
+   "id": "leurre-117",
+   "type": "Leurre_Theiere",
+   "position": [
+    -28.119,
+    0.15,
+    8.478
+   ],
+   "rotation": 3.145,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "B3"
+  },
+  {
+   "id": "leurre-118",
+   "type": "Leurre_Panneau",
+   "position": [
+    -29.151,
+    10.25,
+    -29.4
+   ],
+   "rotation": 4.836,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "B4"
+  },
+  {
+   "id": "leurre-119",
+   "type": "Leurre_SousMarin",
+   "position": [
+    30.587,
+    0.15,
+    -28.016
+   ],
+   "rotation": 3.319,
+   "visibilite": 0.926,
+   "lieu": "sol",
+   "zone": "E4"
+  },
+  {
+   "id": "leurre-120",
+   "type": "Leurre_Theiere",
+   "position": [
+    51.089,
+    0.55,
+    30.868
+   ],
+   "rotation": 1.35,
+   "visibilite": 1.0,
+   "lieu": "vitre",
+   "zone": "F2"
+  },
+  {
+   "id": "leurre-121",
+   "type": "Leurre_Parapluie",
+   "position": [
+    49.155,
+    13.25,
+    6.105
+   ],
+   "rotation": 5.102,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "F3"
+  },
+  {
+   "id": "leurre-122",
+   "type": "Leurre_Taxi",
+   "position": [
+    -33.368,
+    0.15,
+    52.228
+   ],
+   "rotation": 2.491,
+   "visibilite": 0.667,
+   "lieu": "sol",
+   "zone": "B1"
+  },
+  {
+   "id": "leurre-123",
+   "type": "Leurre_Citron",
+   "position": [
+    11.072,
+    8.05,
+    33.643
+   ],
+   "rotation": 5.391,
+   "visibilite": 0.778,
+   "lieu": "vitre",
+   "zone": "D2"
+  },
+  {
+   "id": "leurre-124",
+   "type": "Leurre_Tournesol",
+   "position": [
+    50.836,
+    10.25,
+    -48.278
+   ],
+   "rotation": 2.866,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "F5"
+  },
+  {
+   "id": "leurre-125",
+   "type": "Leurre_BoiteAuxLettres",
+   "position": [
+    52.993,
+    0.15,
+    -26.548
+   ],
+   "rotation": 4.328,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F4"
+  },
+  {
+   "id": "leurre-126",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    -1.138,
+    13.25,
+    29.623
+   ],
+   "rotation": 0.618,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "C2"
+  },
+  {
+   "id": "leurre-127",
+   "type": "Leurre_BoiteAuxLettres",
+   "position": [
+    13.008,
+    0.15,
+    36.749
+   ],
+   "rotation": 5.405,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D1"
+  },
+  {
+   "id": "leurre-128",
+   "type": "Leurre_Arrosoir",
+   "position": [
+    35.326,
+    0.15,
+    52.132
+   ],
+   "rotation": 3.182,
+   "visibilite": 0.667,
+   "lieu": "sol",
+   "zone": "E1"
+  },
+  {
+   "id": "leurre-129",
+   "type": "Leurre_Parapluie",
+   "position": [
+    11.806,
+    0.21,
+    -11.449
+   ],
+   "rotation": 3.746,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D3"
+  },
+  {
+   "id": "leurre-130",
+   "type": "Leurre_Botte",
+   "position": [
+    12.916,
+    0.15,
+    -31.581
+   ],
+   "rotation": 0.218,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D4"
+  },
+  {
+   "id": "leurre-131",
+   "type": "Leurre_Botte",
+   "position": [
+    30.846,
+    0.15,
+    13.159
+   ],
+   "rotation": 1.19,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E2"
+  },
+  {
+   "id": "leurre-132",
+   "type": "Leurre_Botte",
+   "position": [
+    53.373,
+    0.15,
+    36.661
+   ],
+   "rotation": 4.857,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F1"
+  },
+  {
+   "id": "leurre-133",
+   "type": "Leurre_Tournesol",
+   "position": [
+    11.096,
+    0.55,
+    -36.4
+   ],
+   "rotation": 5.211,
+   "visibilite": 0.444,
+   "lieu": "vitre",
+   "zone": "D5"
+  },
+  {
+   "id": "leurre-134",
+   "type": "Leurre_Parapluie",
+   "position": [
+    -11.982,
+    0.15,
+    -28.834
+   ],
+   "rotation": 3.105,
+   "visibilite": 0.778,
+   "lieu": "sol",
+   "zone": "C4"
+  },
+  {
+   "id": "leurre-135",
+   "type": "Leurre_Banane",
+   "position": [
+    -0.699,
+    0.15,
+    52.534
+   ],
+   "rotation": 4.694,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C1"
+  },
+  {
+   "id": "leurre-136",
+   "type": "Leurre_Parasol",
+   "position": [
+    -12.948,
+    0.15,
+    3.804
+   ],
+   "rotation": 5.711,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C3"
+  },
+  {
+   "id": "leurre-137",
+   "type": "Leurre_Tournesol",
+   "position": [
+    34.617,
+    13.25,
+    -45.4
+   ],
+   "rotation": 4.376,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "E5"
+  },
+  {
+   "id": "leurre-138",
+   "type": "Leurre_Banane",
+   "position": [
+    -28.944,
+    0.55,
+    -48.051
+   ],
+   "rotation": 5.065,
+   "visibilite": 1.0,
+   "lieu": "vitre",
+   "zone": "B5"
+  },
+  {
+   "id": "leurre-139",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    -49.368,
+    16.25,
+    8.296
+   ],
+   "rotation": 4.203,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "A3"
+  },
+  {
+   "id": "leurre-140",
+   "type": "Leurre_Theiere",
+   "position": [
+    33.413,
+    5.05,
+    10.991
+   ],
+   "rotation": 2.811,
+   "visibilite": 0.333,
+   "lieu": "vitre",
+   "zone": "E3"
+  },
+  {
+   "id": "leurre-141",
+   "type": "Leurre_Panneau",
+   "position": [
+    -47.486,
+    21.111,
+    -31.322
+   ],
+   "rotation": 4.105,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "A4"
+  },
+  {
+   "id": "leurre-142",
+   "type": "Leurre_Arrosoir",
+   "position": [
+    -32.35,
+    16.25,
+    30.811
+   ],
+   "rotation": 5.789,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "B2"
+  },
+  {
+   "id": "leurre-143",
+   "type": "Leurre_Theiere",
+   "position": [
+    -53.707,
+    0.15,
+    52.428
+   ],
+   "rotation": 0.743,
+   "visibilite": 0.778,
+   "lieu": "sol",
+   "zone": "A1"
+  },
+  {
+   "id": "leurre-144",
+   "type": "Leurre_BoiteAuxLettres",
+   "position": [
+    13.428,
+    0.15,
+    -8.618
+   ],
+   "rotation": 4.585,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D3"
+  },
+  {
+   "id": "leurre-145",
+   "type": "Leurre_Theiere",
+   "position": [
+    39.1,
+    0.15,
+    -27.938
+   ],
+   "rotation": 5.26,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "E4"
+  },
+  {
+   "id": "leurre-146",
+   "type": "Leurre_Plot",
+   "position": [
+    49.068,
+    16.25,
+    40.434
+   ],
+   "rotation": 1.661,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "F1"
+  },
+  {
+   "id": "leurre-147",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    11.109,
+    14.05,
+    33.917
+   ],
+   "rotation": 2.52,
+   "visibilite": 0.333,
+   "lieu": "vitre",
+   "zone": "D2"
+  },
+  {
+   "id": "leurre-148",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    40.874,
+    16.25,
+    9.203
+   ],
+   "rotation": 3.773,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "F3"
+  },
+  {
+   "id": "leurre-149",
+   "type": "Leurre_Ballon",
+   "position": [
+    -0.868,
+    0.21,
+    -9.151
+   ],
+   "rotation": 3.548,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C3"
+  },
+  {
+   "id": "leurre-150",
+   "type": "Leurre_Arrosoir",
+   "position": [
+    -43.612,
+    0.55,
+    51.052
+   ],
+   "rotation": 6.186,
+   "visibilite": 1.0,
+   "lieu": "vitre",
+   "zone": "A1"
+  },
+  {
+   "id": "leurre-151",
+   "type": "Leurre_Tournesol",
+   "position": [
+    52.464,
+    0.15,
+    -27.908
+   ],
+   "rotation": 2.249,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F4"
+  },
+  {
+   "id": "leurre-152",
+   "type": "Leurre_Suroit",
+   "position": [
+    47.424,
+    13.25,
+    -42.337
+   ],
+   "rotation": 2.295,
+   "visibilite": 0.889,
+   "lieu": "toit",
+   "zone": "F5"
+  },
+  {
+   "id": "leurre-153",
+   "type": "Leurre_Smiley",
+   "position": [
+    -28.969,
+    0.55,
+    -49.461
+   ],
+   "rotation": 2.516,
+   "visibilite": 1.0,
+   "lieu": "vitre",
+   "zone": "B5"
+  },
+  {
+   "id": "leurre-154",
+   "type": "Leurre_Panneau",
+   "position": [
+    -33.803,
+    10.25,
+    -29.153
+   ],
+   "rotation": 0.544,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "B4"
+  },
+  {
+   "id": "leurre-155",
+   "type": "Leurre_Tournesol",
+   "position": [
+    12.482,
+    0.15,
+    -41.021
+   ],
+   "rotation": 0.042,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D5"
+  },
+  {
+   "id": "leurre-156",
+   "type": "Leurre_Theiere",
+   "position": [
+    38.261,
+    16.25,
+    10.867
+   ],
+   "rotation": 0.056,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "E3"
+  },
+  {
+   "id": "leurre-157",
+   "type": "Leurre_Suroit",
+   "position": [
+    -27.92,
+    0.15,
+    9.987
+   ],
+   "rotation": 0.798,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "B3"
+  },
+  {
+   "id": "leurre-158",
+   "type": "Leurre_Plot",
+   "position": [
+    -47.129,
+    16.25,
+    1.488
+   ],
+   "rotation": 0.459,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "A3"
+  },
+  {
+   "id": "leurre-159",
+   "type": "Leurre_Ballon",
+   "position": [
+    5.138,
+    16.25,
+    -29.4
+   ],
+   "rotation": 3.202,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "D4"
+  },
+  {
+   "id": "leurre-160",
+   "type": "Leurre_Arrosoir",
+   "position": [
+    30.513,
+    13.25,
+    -40.941
+   ],
+   "rotation": 0.368,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "E5"
+  },
+  {
+   "id": "leurre-161",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    10.825,
+    13.25,
+    48.751
+   ],
+   "rotation": 6.04,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "D1"
+  },
+  {
+   "id": "leurre-162",
+   "type": "Leurre_Tournesol",
+   "position": [
+    -5.883,
+    0.15,
+    -26.776
+   ],
+   "rotation": 1.582,
+   "visibilite": 0.444,
+   "lieu": "sol",
+   "zone": "C4"
+  },
+  {
+   "id": "leurre-163",
+   "type": "Leurre_Panneau",
+   "position": [
+    -26.951,
+    0.15,
+    13.405
+   ],
+   "rotation": 1.904,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "B2"
+  },
+  {
+   "id": "leurre-164",
+   "type": "Leurre_BorneIncendie",
+   "position": [
+    52.824,
+    0.15,
+    32.686
+   ],
+   "rotation": 1.074,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F2"
+  },
+  {
+   "id": "leurre-165",
+   "type": "Leurre_Botte",
+   "position": [
+    -12.356,
+    0.15,
+    51.988
+   ],
+   "rotation": 5.681,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C1"
+  },
+  {
+   "id": "leurre-166",
+   "type": "Leurre_Ballon",
+   "position": [
+    -27.6,
+    0.15,
+    43.005
+   ],
+   "rotation": 4.98,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "B1"
+  },
+  {
+   "id": "leurre-167",
+   "type": "Leurre_Banane",
+   "position": [
+    26.725,
+    0.15,
+    49.92
+   ],
+   "rotation": 1.177,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "E1"
+  },
+  {
+   "id": "leurre-168",
+   "type": "Leurre_Botte",
+   "position": [
+    26.916,
+    0.15,
+    12.078
+   ],
+   "rotation": 4.115,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E2"
+  },
+  {
+   "id": "leurre-169",
+   "type": "Leurre_Suroit",
+   "position": [
+    -49.3,
+    0.965,
+    -27.4
+   ],
+   "rotation": 1.342,
+   "visibilite": 0.963,
+   "lieu": "sol",
+   "zone": "A4"
+  },
+  {
+   "id": "leurre-170",
+   "type": "Leurre_Tournesol",
+   "position": [
+    51.038,
+    0.55,
+    -40.879
+   ],
+   "rotation": 1.36,
+   "visibilite": 1.0,
+   "lieu": "vitre",
+   "zone": "F5"
+  },
+  {
+   "id": "leurre-171",
+   "type": "Leurre_Taxi",
+   "position": [
+    -27.854,
+    0.15,
+    5.9
+   ],
+   "rotation": 0.216,
+   "visibilite": 0.815,
+   "lieu": "sol",
+   "zone": "B3"
+  },
+  {
+   "id": "leurre-172",
+   "type": "Leurre_Eponge",
+   "position": [
+    7.718,
+    0.21,
+    6.136
+   ],
+   "rotation": 3.688,
+   "visibilite": 0.667,
+   "lieu": "sol",
+   "zone": "D3"
+  },
+  {
+   "id": "leurre-173",
+   "type": "Leurre_Valise",
+   "position": [
+    4.071,
+    11.05,
+    -28.943
+   ],
+   "rotation": 5.663,
+   "visibilite": 0.667,
+   "lieu": "vitre",
+   "zone": "D4"
+  },
+  {
+   "id": "leurre-174",
+   "type": "Leurre_Plot",
+   "position": [
+    33.053,
+    13.25,
+    -46.136
+   ],
+   "rotation": 3.818,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "E5"
+  },
+  {
+   "id": "leurre-175",
+   "type": "Leurre_Banane",
+   "position": [
+    -26.702,
+    0.15,
+    39.21
+   ],
+   "rotation": 0.653,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "B1"
+  },
+  {
+   "id": "leurre-176",
+   "type": "Leurre_Smiley",
+   "position": [
+    37.319,
+    0.15,
+    13.486
+   ],
+   "rotation": 3.051,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E2"
+  },
+  {
+   "id": "leurre-177",
+   "type": "Leurre_Fromage",
+   "position": [
+    40.323,
+    0.15,
+    -27.985
+   ],
+   "rotation": 1.142,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "F4"
+  },
+  {
+   "id": "leurre-178",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    13.019,
+    0.15,
+    30.473
+   ],
+   "rotation": 0.064,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D2"
+  },
+  {
+   "id": "leurre-179",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    -49.707,
+    8.05,
+    11.087
+   ],
+   "rotation": 3.061,
+   "visibilite": 0.444,
+   "lieu": "vitre",
+   "zone": "A3"
+  },
+  {
+   "id": "leurre-180",
+   "type": "Leurre_BoiteAuxLettres",
+   "position": [
+    7.109,
+    0.0,
+    -57.471
+   ],
+   "rotation": 1.6,
+   "visibilite": 0.815,
+   "lieu": "sol",
+   "zone": "D5"
+  },
+  {
+   "id": "leurre-181",
+   "type": "Leurre_Tournesol",
+   "position": [
+    50.061,
+    0.15,
+    26.989
+   ],
+   "rotation": 4.323,
+   "visibilite": 0.556,
+   "lieu": "sol",
+   "zone": "F2"
+  },
+  {
+   "id": "leurre-182",
+   "type": "Leurre_Suroit",
+   "position": [
+    -5.225,
+    16.25,
+    43.6
+   ],
+   "rotation": 2.595,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "C1"
+  },
+  {
+   "id": "leurre-183",
+   "type": "Leurre_Suroit",
+   "position": [
+    39.398,
+    0.15,
+    53.099
+   ],
+   "rotation": 1.603,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E1"
+  },
+  {
+   "id": "leurre-184",
+   "type": "Leurre_Parapluie",
+   "position": [
+    13.256,
+    0.15,
+    39.998
+   ],
+   "rotation": 1.564,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D1"
+  },
+  {
+   "id": "leurre-185",
+   "type": "Leurre_Valise",
+   "position": [
+    -50.139,
+    14.05,
+    -28.891
+   ],
+   "rotation": 4.482,
+   "visibilite": 0.778,
+   "lieu": "vitre",
+   "zone": "A4"
+  },
+  {
+   "id": "leurre-186",
+   "type": "Leurre_Smiley",
+   "position": [
+    -32.418,
+    13.486,
+    -42.117
+   ],
+   "rotation": 4.722,
+   "visibilite": 0.593,
+   "lieu": "toit",
+   "zone": "B5"
+  },
+  {
+   "id": "leurre-187",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    -41.658,
+    0.15,
+    52.865
+   ],
+   "rotation": 1.901,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "A1"
+  },
+  {
+   "id": "leurre-188",
+   "type": "Leurre_Fromage",
+   "position": [
+    43.829,
+    14.05,
+    51.075
+   ],
+   "rotation": 1.914,
+   "visibilite": 0.889,
+   "lieu": "vitre",
+   "zone": "F1"
+  },
+  {
+   "id": "leurre-189",
+   "type": "Leurre_Suroit",
+   "position": [
+    51.922,
+    0.15,
+    4.635
+   ],
+   "rotation": 3.263,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F3"
+  },
+  {
+   "id": "leurre-190",
+   "type": "Leurre_Plot",
+   "position": [
+    -27.482,
+    0.15,
+    35.143
+   ],
+   "rotation": 1.094,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "B2"
+  },
+  {
+   "id": "leurre-191",
+   "type": "Leurre_Theiere",
+   "position": [
+    39.806,
+    13.25,
+    -29.4
+   ],
+   "rotation": 0.044,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "E4"
+  },
+  {
+   "id": "leurre-192",
+   "type": "Leurre_Seau",
+   "position": [
+    31.214,
+    10.25,
+    -2.858
+   ],
+   "rotation": 0.031,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "E3"
+  },
+  {
+   "id": "leurre-193",
+   "type": "Leurre_Plot",
+   "position": [
+    -8.891,
+    19.63,
+    -33.745
+   ],
+   "rotation": 3.963,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "C4"
+  },
+  {
+   "id": "leurre-194",
+   "type": "Leurre_Panneau",
+   "position": [
+    -11.243,
+    0.21,
+    -3.192
+   ],
+   "rotation": 5.505,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C3"
+  },
+  {
+   "id": "leurre-195",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    -39.888,
+    17.545,
+    -31.733
+   ],
+   "rotation": 0.2,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "B4"
+  },
+  {
+   "id": "leurre-196",
+   "type": "Leurre_Ballon",
+   "position": [
+    48.368,
+    17.5,
+    31.922
+   ],
+   "rotation": 2.628,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "F2"
+  },
+  {
+   "id": "leurre-197",
+   "type": "Leurre_Ballon",
+   "position": [
+    -35.039,
+    16.25,
+    34.756
+   ],
+   "rotation": 5.51,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "B2"
+  },
+  {
+   "id": "leurre-198",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    37.039,
+    20.974,
+    -8.961
+   ],
+   "rotation": 0.086,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "E3"
+  },
+  {
+   "id": "leurre-199",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    -49.517,
+    16.25,
+    46.509
+   ],
+   "rotation": 4.076,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "A1"
+  },
+  {
+   "id": "leurre-200",
+   "type": "Leurre_Plot",
+   "position": [
+    5.114,
+    13.25,
+    45.346
+   ],
+   "rotation": 1.569,
+   "visibilite": 0.556,
+   "lieu": "toit",
+   "zone": "D1"
+  },
+  {
+   "id": "leurre-201",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    45.466,
+    13.25,
+    -29.179
+   ],
+   "rotation": 1.174,
+   "visibilite": 0.444,
+   "lieu": "toit",
+   "zone": "F4"
+  },
+  {
+   "id": "leurre-202",
+   "type": "Leurre_SousMarin",
+   "position": [
+    12.245,
+    0.21,
+    -1.543
+   ],
+   "rotation": 4.718,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D3"
+  },
+  {
+   "id": "leurre-203",
+   "type": "Leurre_Banane",
+   "position": [
+    52.155,
+    0.15,
+    6.288
+   ],
+   "rotation": 4.505,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "F3"
+  },
+  {
+   "id": "leurre-204",
+   "type": "Leurre_Banane",
+   "position": [
+    11.026,
+    0.55,
+    -48.483
+   ],
+   "rotation": 5.913,
+   "visibilite": 0.778,
+   "lieu": "vitre",
+   "zone": "D5"
+  },
+  {
+   "id": "leurre-205",
+   "type": "Leurre_Seau",
+   "position": [
+    -42.631,
+    13.25,
+    6.015
+   ],
+   "rotation": 5.279,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "A3"
+  },
+  {
+   "id": "leurre-206",
+   "type": "Leurre_Panneau",
+   "position": [
+    -29.159,
+    16.25,
+    5.558
+   ],
+   "rotation": 1.9,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "B3"
+  },
+  {
+   "id": "leurre-207",
+   "type": "Leurre_Plot",
+   "position": [
+    -0.398,
+    0.21,
+    9.419
+   ],
+   "rotation": 3.784,
+   "visibilite": 0.593,
+   "lieu": "sol",
+   "zone": "C3"
+  },
+  {
+   "id": "leurre-208",
+   "type": "Leurre_BoiteAuxLettres",
+   "position": [
+    -2.828,
+    0.21,
+    -12.087
+   ],
+   "rotation": 5.847,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C4"
+  },
+  {
+   "id": "leurre-209",
+   "type": "Leurre_Panneau",
+   "position": [
+    -32.246,
+    18.764,
+    -37.494
+   ],
+   "rotation": 3.531,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "B5"
+  },
+  {
+   "id": "leurre-210",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    -44.775,
+    5.05,
+    -29.051
+   ],
+   "rotation": 4.097,
+   "visibilite": 0.333,
+   "lieu": "vitre",
+   "zone": "A4"
+  },
+  {
+   "id": "leurre-211",
+   "type": "Leurre_Parasol",
+   "position": [
+    43.247,
+    0.15,
+    52.179
+   ],
+   "rotation": 2.816,
+   "visibilite": 0.778,
+   "lieu": "sol",
+   "zone": "F1"
+  },
+  {
+   "id": "leurre-212",
+   "type": "Leurre_Seau",
+   "position": [
+    35.472,
+    0.15,
+    12.088
+   ],
+   "rotation": 2.168,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "E2"
+  },
+  {
+   "id": "leurre-213",
+   "type": "Leurre_SousMarin",
+   "position": [
+    0.686,
+    0.15,
+    -26.984
+   ],
+   "rotation": 2.145,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D4"
+  },
+  {
+   "id": "leurre-214",
+   "type": "Leurre_Parasol",
+   "position": [
+    39.706,
+    13.25,
+    -32.414
+   ],
+   "rotation": 5.454,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "E4"
+  },
+  {
+   "id": "leurre-215",
+   "type": "Leurre_Theiere",
+   "position": [
+    -10.6,
+    0.55,
+    51.02
+   ],
+   "rotation": 3.519,
+   "visibilite": 1.0,
+   "lieu": "vitre",
+   "zone": "C1"
+  },
+  {
+   "id": "leurre-216",
+   "type": "Leurre_Theiere",
+   "position": [
+    32.37,
+    13.25,
+    -40.05
+   ],
+   "rotation": 6.077,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "E5"
+  },
+  {
+   "id": "leurre-217",
+   "type": "Leurre_Smiley",
+   "position": [
+    51.064,
+    0.55,
+    -43.41
+   ],
+   "rotation": 5.661,
+   "visibilite": 1.0,
+   "lieu": "vitre",
+   "zone": "F5"
+  },
+  {
+   "id": "leurre-218",
+   "type": "Leurre_Suroit",
+   "position": [
+    33.128,
+    10.25,
+    47.819
+   ],
+   "rotation": 2.936,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "E1"
+  },
+  {
+   "id": "leurre-219",
+   "type": "Leurre_Botte",
+   "position": [
+    7.697,
+    0.15,
+    13.229
+   ],
+   "rotation": 6.198,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D2"
+  },
+  {
+   "id": "leurre-220",
+   "type": "Leurre_Botte",
+   "position": [
+    -27.754,
+    0.15,
+    40.862
+   ],
+   "rotation": 6.27,
+   "visibilite": 0.407,
+   "lieu": "sol",
+   "zone": "B1"
+  },
+  {
+   "id": "leurre-221",
+   "type": "Leurre_Plot",
+   "position": [
+    -27.212,
+    0.15,
+    -34.445
+   ],
+   "rotation": 0.86,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "B4"
+  },
+  {
+   "id": "leurre-222",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    -27.602,
+    0.15,
+    -32.436
+   ],
+   "rotation": 5.456,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "B4"
+  },
+  {
+   "id": "leurre-223",
+   "type": "Leurre_Arrosoir",
+   "position": [
+    53.534,
+    0.15,
+    -36.258
+   ],
+   "rotation": 1.104,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F5"
+  },
+  {
+   "id": "leurre-224",
+   "type": "Leurre_Tournesol",
+   "position": [
+    10.001,
+    0.15,
+    -53.209
+   ],
+   "rotation": 2.137,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "D5"
+  },
+  {
+   "id": "leurre-225",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    -37.185,
+    8.05,
+    10.967
+   ],
+   "rotation": 5.332,
+   "visibilite": 0.889,
+   "lieu": "vitre",
+   "zone": "B3"
+  },
+  {
+   "id": "leurre-226",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    10.908,
+    13.25,
+    38.484
+   ],
+   "rotation": 2.056,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "D1"
+  },
+  {
+   "id": "leurre-227",
+   "type": "Leurre_Theiere",
+   "position": [
+    -50.375,
+    5.05,
+    -29.04
+   ],
+   "rotation": 2.453,
+   "visibilite": 0.778,
+   "lieu": "vitre",
+   "zone": "A4"
+  },
+  {
+   "id": "leurre-228",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    35.415,
+    5.05,
+    51.083
+   ],
+   "rotation": 3.834,
+   "visibilite": 0.778,
+   "lieu": "vitre",
+   "zone": "E1"
+  },
+  {
+   "id": "leurre-229",
+   "type": "Leurre_Valise",
+   "position": [
+    -47.274,
+    14.05,
+    51.028
+   ],
+   "rotation": 5.343,
+   "visibilite": 0.444,
+   "lieu": "vitre",
+   "zone": "A1"
+  },
+  {
+   "id": "leurre-230",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    53.585,
+    0.15,
+    51.662
+   ],
+   "rotation": 2.569,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F1"
+  },
+  {
+   "id": "leurre-231",
+   "type": "Leurre_SousMarin",
+   "position": [
+    -7.436,
+    11.05,
+    -28.883
+   ],
+   "rotation": 2.951,
+   "visibilite": 0.889,
+   "lieu": "vitre",
+   "zone": "C4"
+  },
+  {
+   "id": "leurre-232",
+   "type": "Leurre_Arrosoir",
+   "position": [
+    26.076,
+    0.15,
+    12.775
+   ],
+   "rotation": 1.137,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E2"
+  },
+  {
+   "id": "leurre-233",
+   "type": "Leurre_Suroit",
+   "position": [
+    37.198,
+    13.25,
+    -46.65
+   ],
+   "rotation": 1.375,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "E5"
+  },
+  {
+   "id": "leurre-234",
+   "type": "Leurre_Ballon",
+   "position": [
+    -5.127,
+    16.25,
+    40.487
+   ],
+   "rotation": 1.896,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "C1"
+  },
+  {
+   "id": "leurre-235",
+   "type": "Leurre_Valise",
+   "position": [
+    -40.352,
+    5.05,
+    11.089
+   ],
+   "rotation": 3.379,
+   "visibilite": 0.667,
+   "lieu": "vitre",
+   "zone": "A3"
+  },
+  {
+   "id": "leurre-236",
+   "type": "Leurre_Arrosoir",
+   "position": [
+    52.282,
+    0.15,
+    13.028
+   ],
+   "rotation": 5.955,
+   "visibilite": 0.963,
+   "lieu": "sol",
+   "zone": "F2"
+  },
+  {
+   "id": "leurre-237",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    42.987,
+    18.976,
+    -6.454
+   ],
+   "rotation": 2.533,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "F3"
+  },
+  {
+   "id": "leurre-238",
+   "type": "Leurre_Parapluie",
+   "position": [
+    -9.945,
+    0.21,
+    -3.155
+   ],
+   "rotation": 5.673,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C3"
+  },
+  {
+   "id": "leurre-239",
+   "type": "Leurre_Panneau",
+   "position": [
+    -34.224,
+    16.25,
+    49.004
+   ],
+   "rotation": 5.815,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "B1"
+  },
+  {
+   "id": "leurre-240",
+   "type": "Leurre_Panneau",
+   "position": [
+    49.729,
+    13.25,
+    -31.74
+   ],
+   "rotation": 2.619,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "F4"
+  },
+  {
+   "id": "leurre-241",
+   "type": "Leurre_Banane",
+   "position": [
+    39.697,
+    5.05,
+    11.054
+   ],
+   "rotation": 4.146,
+   "visibilite": 0.333,
+   "lieu": "vitre",
+   "zone": "E3"
+  },
+  {
+   "id": "leurre-242",
+   "type": "Leurre_Botte",
+   "position": [
+    11.617,
+    0.15,
+    -26.618
+   ],
+   "rotation": 3.037,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D4"
+  },
+  {
+   "id": "leurre-243",
+   "type": "Leurre_Parapluie",
+   "position": [
+    13.304,
+    0.15,
+    33.299
+   ],
+   "rotation": 3.5,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D2"
+  },
+  {
+   "id": "leurre-244",
+   "type": "Leurre_Parapluie",
+   "position": [
+    9.723,
+    0.21,
+    -2.287
+   ],
+   "rotation": 2.739,
+   "visibilite": 0.667,
+   "lieu": "sol",
+   "zone": "D3"
+  },
+  {
+   "id": "leurre-245",
+   "type": "Leurre_Parasol",
+   "position": [
+    -29.141,
+    16.25,
+    33.393
+   ],
+   "rotation": 1.508,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "B2"
+  },
+  {
+   "id": "leurre-246",
+   "type": "Leurre_Seau",
+   "position": [
+    30.417,
+    10.25,
+    -29.247
+   ],
+   "rotation": 2.446,
+   "visibilite": 0.667,
+   "lieu": "toit",
+   "zone": "E4"
+  },
+  {
+   "id": "leurre-247",
+   "type": "Leurre_Parapluie",
+   "position": [
+    -27.403,
+    0.15,
+    -42.104
+   ],
+   "rotation": 5.757,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "B5"
+  },
+  {
+   "id": "leurre-248",
+   "type": "Leurre_BusScolaire",
+   "position": [
+    -30.944,
+    0.15,
+    13.62
+   ],
+   "rotation": 0.243,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "B2"
+  },
+  {
+   "id": "leurre-249",
+   "type": "Leurre_CasqueChantier",
+   "position": [
+    45.461,
+    0.15,
+    52.232
+   ],
+   "rotation": 5.909,
+   "visibilite": 0.333,
+   "lieu": "sol",
+   "zone": "F1"
+  },
+  {
+   "id": "leurre-250",
+   "type": "Leurre_Parapluie",
+   "position": [
+    -29.13,
+    10.25,
+    43.6
+   ],
+   "rotation": 3.129,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "B1"
+  },
+  {
+   "id": "leurre-251",
+   "type": "Leurre_SousMarin",
+   "position": [
+    39.15,
+    0.15,
+    13.688
+   ],
+   "rotation": 2.827,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "E2"
+  },
+  {
+   "id": "leurre-252",
+   "type": "Leurre_Theiere",
+   "position": [
+    -32.585,
+    5.05,
+    -28.954
+   ],
+   "rotation": 2.32,
+   "visibilite": 0.778,
+   "lieu": "vitre",
+   "zone": "B4"
+  },
+  {
+   "id": "leurre-253",
+   "type": "Leurre_Panneau",
+   "position": [
+    3.901,
+    0.21,
+    -12.058
+   ],
+   "rotation": 2.69,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D4"
+  },
+  {
+   "id": "leurre-254",
+   "type": "Leurre_Ballon",
+   "position": [
+    50.802,
+    10.25,
+    -46.664
+   ],
+   "rotation": 5.162,
+   "visibilite": 0.556,
+   "lieu": "toit",
+   "zone": "F5"
+  },
+  {
+   "id": "leurre-255",
+   "type": "Leurre_Parapluie",
+   "position": [
+    -46.579,
+    16.25,
+    48.692
+   ],
+   "rotation": 3.165,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "A1"
+  },
+  {
+   "id": "leurre-256",
+   "type": "Leurre_Parapluie",
+   "position": [
+    -5.489,
+    0.15,
+    52.807
+   ],
+   "rotation": 4.895,
+   "visibilite": 0.333,
+   "lieu": "sol",
+   "zone": "C1"
+  },
+  {
+   "id": "leurre-257",
+   "type": "Leurre_Parasol",
+   "position": [
+    52.102,
+    0.15,
+    -35.546
+   ],
+   "rotation": 1.966,
+   "visibilite": 0.667,
+   "lieu": "sol",
+   "zone": "F4"
+  },
+  {
+   "id": "leurre-258",
+   "type": "Leurre_Seau",
+   "position": [
+    53.465,
+    0.15,
+    12.231
+   ],
+   "rotation": 4.066,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "F2"
+  },
+  {
+   "id": "leurre-259",
+   "type": "Leurre_Arrosoir",
+   "position": [
+    -1.967,
+    0.15,
+    -26.761
+   ],
+   "rotation": 4.688,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "C4"
+  },
+  {
+   "id": "leurre-260",
+   "type": "Leurre_Seau",
+   "position": [
+    34.886,
+    13.25,
+    -39.446
+   ],
+   "rotation": 0.124,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "E5"
+  },
+  {
+   "id": "leurre-261",
+   "type": "Leurre_Plot",
+   "position": [
+    30.104,
+    0.15,
+    52.127
+   ],
+   "rotation": 3.138,
+   "visibilite": 0.667,
+   "lieu": "sol",
+   "zone": "E1"
+  },
+  {
+   "id": "leurre-262",
+   "type": "Leurre_Smiley",
+   "position": [
+    -36.987,
+    14.05,
+    11.093
+   ],
+   "rotation": 3.959,
+   "visibilite": 0.667,
+   "lieu": "vitre",
+   "zone": "B3"
+  },
+  {
+   "id": "leurre-263",
+   "type": "Leurre_Ballon",
+   "position": [
+    31.604,
+    17.238,
+    6.807
+   ],
+   "rotation": 5.887,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "E3"
+  },
+  {
+   "id": "leurre-264",
+   "type": "Leurre_Ballon",
+   "position": [
+    8.43,
+    13.25,
+    50.829
+   ],
+   "rotation": 6.214,
+   "visibilite": 0.444,
+   "lieu": "toit",
+   "zone": "D1"
+  },
+  {
+   "id": "leurre-265",
+   "type": "Leurre_Parasol",
+   "position": [
+    -32.661,
+    16.25,
+    -47.299
+   ],
+   "rotation": 5.8,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "B5"
+  },
+  {
+   "id": "leurre-266",
+   "type": "Leurre_Plot",
+   "position": [
+    32.367,
+    10.25,
+    -29.141
+   ],
+   "rotation": 0.475,
+   "visibilite": 0.333,
+   "lieu": "toit",
+   "zone": "E4"
+  },
+  {
+   "id": "leurre-267",
+   "type": "Leurre_Botte",
+   "position": [
+    1.956,
+    0.21,
+    -6.976
+   ],
+   "rotation": 2.067,
+   "visibilite": 0.889,
+   "lieu": "sol",
+   "zone": "D3"
+  },
+  {
+   "id": "leurre-268",
+   "type": "Leurre_Jardiniere",
+   "position": [
+    6.759,
+    20.5,
+    31.825
+   ],
+   "rotation": 4.631,
+   "visibilite": 1.0,
+   "lieu": "toit",
+   "zone": "D2"
+  },
+  {
+   "id": "leurre-269",
+   "type": "Leurre_Tournesol",
+   "position": [
+    11.985,
+    0.15,
+    -43.628
+   ],
+   "rotation": 1.059,
+   "visibilite": 1.0,
+   "lieu": "sol",
+   "zone": "D5"
+  },
+  {
+   "id": "leurre-270",
+   "type": "Leurre_Eponge",
+   "position": [
+    -42.855,
+    0.55,
+    10.944
+   ],
+   "rotation": 3.489,
+   "visibilite": 0.889,
+   "lieu": "vitre",
+   "zone": "A3"
+  }
+ ]
+}

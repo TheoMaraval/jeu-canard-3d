@@ -54,7 +54,30 @@ def _sph(p, u=8, v=5):
     return verts, faces, True
 
 
-FORMES = {"box": _box, "cyl": _cyl, "sph": _sph}
+def _barre(p):
+    """Barre de section larg x ep entre deux points p0 et p1 : câble, poutre, rail, toile tendue.
+
+    `n` (facultatif, vertical par défaut) : direction dans laquelle se mesure l'épaisseur.
+    """
+    (ax, ay, az), (bx, by, bz) = p["p0"], p["p1"]
+    d = (bx - ax, by - ay, bz - az)
+    long = math.sqrt(sum(c * c for c in d))
+    d = tuple(c / long for c in d)
+    n = p.get("n", (0.0, 0.0, 1.0))
+    if abs(sum(a * b for a, b in zip(d, n))) > 0.98:  # barre parallèle à n : autre repère
+        n = (1.0, 0.0, 0.0) if abs(d[0]) < 0.9 else (0.0, 1.0, 0.0)
+    croix = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])  # noqa: E731
+    s = croix(n, d)
+    ls = math.sqrt(sum(c * c for c in s))
+    s = tuple(c / ls for c in s)
+    m = croix(d, s)
+    la, ep = p["larg"] / 2, p["ep"] / 2
+    verts = [tuple(d[i] * e + s[i] * x * la + m[i] * y * ep for i in range(3))
+             for e in (-long / 2, long / 2) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    return verts, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], False
+
+
+FORMES = {"box": _box, "cyl": _cyl, "sph": _sph, "barre": _barre}
 
 
 def primitive(p):

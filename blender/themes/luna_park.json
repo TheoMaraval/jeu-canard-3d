@@ -1,0 +1,293 @@
+{
+  "id": "luna_park",
+  "nom": "Luna Park — La fête foraine",
+  "embleme": "🎡",
+  "couleur": "#7B3FC4",
+  "ordre": 10,
+  "version": 1,
+  "graine": 777,
+  "ilots": 3,
+  "rue": 8,
+  "trottoir": 2.5,
+  "square": [
+    1,
+    1
+  ],
+  "places": {
+    "0,2": "roue",
+    "2,1": "chapiteau",
+    "1,0": "autos",
+    "2,0": "foire"
+  },
+  "leurres_plus": {
+    "sol": [
+      "Leurre_Popcorn",
+      "Leurre_Ballon",
+      "Leurre_Smiley",
+      "Leurre_Popcorn",
+      "Leurre_Etoile",
+      "Leurre_Bouee"
+    ],
+    "toit": [
+      "Leurre_Etoile",
+      "Leurre_Popcorn",
+      "Leurre_Ballon"
+    ],
+    "vitre": [
+      "Leurre_Popcorn",
+      "Leurre_Etoile",
+      "Leurre_Smiley"
+    ]
+  },
+  "style": {
+    "square": "luna",
+    "toit": "plat",
+    "etages": [
+      3,
+      5
+    ],
+    "largeur_lot": [
+      5,
+      8
+    ],
+    "profondeur": 7,
+    "montagnes": [
+      40,
+      -40,
+      16,
+      13.5
+    ],
+    "murs": [
+      "lavande",
+      "rose_bonbon",
+      "menthe",
+      "peche",
+      "bleu_nuit",
+      "turquoise_pale",
+      "prune"
+    ],
+    "bandeaux": [
+      "creme",
+      "rose_bonbon"
+    ],
+    "auvents": [
+      "v_rouge",
+      "v_violet",
+      "v_turquoise",
+      "v_rose",
+      "v_bleu"
+    ],
+    "accents": [
+      "v_turquoise",
+      "v_rose"
+    ],
+    "neons": [
+      "lum_rose",
+      "lum_cyan",
+      "lum_creme",
+      "lum_violet",
+      "lum_rouge",
+      "lum_vert"
+    ],
+    "toit_extras": [
+      "panneau",
+      "transat",
+      "linge",
+      "pigeons",
+      "chat",
+      "jardin",
+      "piscine",
+      "clim"
+    ],
+    "gens_sur_toits": 0.5,
+    "auvent": 0.75,
+    "toile_jaune": 0.16,
+    "arbres": 0.15,
+    "etals": 0.3,
+    "foule": 11,
+    "trafic": 3,
+    "tags": 0.4,
+    "lierre": 0.05,
+    "pots": 0.2,
+    "rideaux": 0.03,
+    "vehicules": [
+      "kei",
+      "camionnette",
+      "taxi",
+      "voiture",
+      "scooter"
+    ],
+    "vehicule_court": "kei",
+    "ornements": [
+      {
+        "modele": "Cadre_Ampoules",
+        "ou": "boutique",
+        "p": 0.7,
+        "c": {
+          "toile": "auvents",
+          "lum": "neons"
+        }
+      },
+      {
+        "modele": "Etoile_Lum",
+        "ou": "trumeau",
+        "p": 0.4,
+        "nb": 2,
+        "z": [
+          2.0,
+          10.0
+        ],
+        "k": 1.2,
+        "c": {
+          "lum": "neons"
+        }
+      },
+      {
+        "modele": "Enseigne_Canard",
+        "ou": "trumeau",
+        "p": 0.3,
+        "z": [
+          2.0,
+          9.0
+        ],
+        "k": 1.2,
+        "c": {
+          "lum": "neons"
+        }
+      }
+    ],
+    "cordes": [
+      {
+        "type": "fanions",
+        "pas": 6.0,
+        "p": 0.5,
+        "z": [
+          5.0,
+          6.5
+        ]
+      },
+      {
+        "type": "guirlande",
+        "pas": 8.0,
+        "p": 0.6,
+        "z": [
+          5.0,
+          6.5
+        ]
+      }
+    ],
+    "volants": [
+      {
+        "modele": "Montgolfiere",
+        "r": 44,
+        "z": 28,
+        "dz": 2.0,
+        "duree": 130,
+        "k": 1.4
+      },
+      {
+        "modele": "Montgolfiere",
+        "r": 26,
+        "z": 34,
+        "dz": 2.0,
+        "duree": 105,
+        "k": 1.4
+      },
+      {
+        "modele": "Montgolfiere",
+        "r": 38,
+        "z": 31,
+        "dz": 2.0,
+        "duree": 150,
+        "k": 1.4
+      }
+    ],
+    "coiffes_ville": [
+      "Coiffe_Clown",
+      "Coiffe_Helice",
+      "Coiffe_Lapin",
+      "Coiffe_Canotier"
+    ],
+    "part_coiffes_ville": 0.25,
+    "saynetes_rue": [
+      "clowns",
+      "clowns",
+      "barbe_a_papa",
+      "ballons",
+      "canon",
+      "fanfare",
+      "queue",
+      "peche_canards",
+      "ordures"
+    ],
+    "saynetes_place": [
+      "clowns",
+      "ballons",
+      "barbe_a_papa",
+      "fanfare",
+      "peche_canards"
+    ],
+    "nb_saynetes_place": 2,
+    "nb_betes": 3,
+    "betes": [
+      "Chien",
+      "Pigeon",
+      "Chat",
+      "Singe",
+      "Pigeon"
+    ],
+    "feuillages": [
+      "f_violet",
+      "f_rose",
+      "feuillage2"
+    ],
+    "part_vitre": 0.6,
+    "aveugles": 0.8
+  },
+  "palette": {
+    "lavande": "#A493D6",
+    "rose_bonbon": "#F2A0C4",
+    "menthe": "#9FDCC2",
+    "peche": "#F4B590",
+    "bleu_nuit": "#5B6BB5",
+    "turquoise_pale": "#86CFD6",
+    "prune": "#9A5C9E",
+    "creme": "#F7EBDD",
+    "asphalte": "#6C6390",
+    "trottoir": "#BDB0D2",
+    "marquage": "#E9E2F6",
+    "f_violet": "#9C78C9",
+    "sable_foire": "#CDA9B4",
+    "herbe": "#7FB28A",
+    "toiture": "#8C80AE"
+  },
+  "ambiance": {
+    "ciel": [
+      "#2B1B5A",
+      "#8A3F8F",
+      "#F58A6B"
+    ],
+    "motif_ciel": "etoiles",
+    "soleil": {
+      "couleur": "#FFD9D0",
+      "force": 0.85
+    },
+    "ambiante": {
+      "ciel": "#E0CCFF",
+      "sol": "#A8608C",
+      "force": 1.85
+    },
+    "nuit": 0.85,
+    "fenetres": [
+      "#FFE3C2",
+      "#FFD0E6",
+      "#BFEFFF"
+    ],
+    "part_fenetres": 0.55,
+    "meteo": "confettis",
+    "socle": [
+      "#6A4C86",
+      "#43305E"
+    ]
+  }
+}

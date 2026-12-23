@@ -14,6 +14,7 @@ import sys
 import time
 
 import bpy
+import numpy as np
 from mathutils import Vector
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,6 +40,68 @@ ECART_CACHETTES = 0.35  # m : en deçà, deux cachettes du mode défi n'en font 
 def argument(nom, defaut):
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     return argv[argv.index(nom) + 1] if nom in argv else defaut
+
+
+def fondre_kit():
+    """Réunit les milliers d'instances du kit en un seul maillage, le temps de la mesure.
+
+    Un lancer de rayon teste chaque objet de la scène l'un après l'autre : avec un seul gros
+    maillage (et son arbre), la mesure passe de plusieurs minutes à dix secondes.
+
+    Même résultat, à l'arrondi près : à Lille, 2 cachettes rasantes sur 2 659 voient un rayon
+    de plus ou de moins. C'est assez pour changer l'empreinte et invalider les défis envoyés :
+    les quatre premières villes gardent donc "mesure": "exacte" dans leur thème, à retirer
+    le jour où leur `version` augmente de toute façon.
+    """
+    col = bpy.data.collections.get("Kit")
+    if not col or not col.objects:
+        return
+    bruts, sommets, faces, n = {}, [], [], 0
+    bpy.context.view_layer.update()
+    for o in col.objects:
+        me = o.data
+        if me.name not in bruts:
+            me.calc_loop_triangles()
+            v = np.empty(len(me.vertices) * 3, np.float32)
+            me.vertices.foreach_get("co", v)
+            t = np.empty(len(me.loop_triangles) * 3, np.int32)
+            me.loop_triangles.foreach_get("vertices", t)
+            bruts[me.name] = v.reshape(-1, 3), t
+        v, t = bruts[me.name]
+        m = np.array(o.matrix_world, np.float32)
+        sommets.append(v @ m[:3, :3].T + m[:3, 3])
+        faces.append(t + n)
+        n += len(v)
+    sommets, faces = np.concatenate(sommets), np.concatenate(faces)
+    me = bpy.data.meshes.new("Kit_Fondu")
+    me.vertices.add(n)
+    me.vertices.foreach_set("co", sommets.ravel())
+    me.loops.add(len(faces))
+    me.loops.foreach_set("vertex_index", faces)
+    me.polygons.add(len(faces) // 3)
+    me.polygons.foreach_set("loop_start", np.arange(0, len(faces), 3, dtype=np.int32))
+    me.update(calc_edges=True)
+    bpy.context.scene.collection.objects.link(bpy.data.objects.new("Kit_Fondu", me))
+    bpy.context.scene.collection.children.unlink(col)
+
+
+class Verrou:
+    """Un seul script à la fois met à jour scenes.json (villes générées en parallèle)."""
+
+    def __init__(self, chemin):
+        self.chemin = chemin + ".verrou"
+
+    def __enter__(self):
+        for _ in range(600):
+            try:
+                os.close(os.open(self.chemin, os.O_CREAT | os.O_EXCL))
+                return
+            except FileExistsError:
+                time.sleep(0.1)
+        raise TimeoutError(f"{self.chemin} : verrou resté en place ? Le supprimer s'il n'y a plus de génération en cours.")
+
+    def __exit__(self, *_):
+        os.remove(self.chemin)
 
 
 def rayon(scene, dg, origine, direction, portee=400.0):
@@ -111,6 +174,8 @@ def main():
     theme = charger_theme(ville)
     k = theme["echelle_objets"]
     scene = bpy.context.scene
+    if theme["mesure"] == "rapide":
+        fondre_kit()
     dg = bpy.context.evaluated_depsgraph_get()
 
     plan = make_layout(theme)
@@ -172,14 +237,15 @@ def main():
         f.write("\n]}\n")
 
     index = os.path.join(ROOT, "assets", "scenes.json")
-    scenes = json.load(open(index, encoding="utf8")) if os.path.exists(index) else []
-    scenes = [s for s in scenes if s["id"] != ville]
-    # "ordre" (facultatif dans le thème) fixe la place dans le menu de l'app ; sinon : à la fin
-    scenes.append({"id": ville, "nom": theme["nom"], "version": theme["version"], "ordre": theme.get("ordre", 99),
-                   "embleme": theme.get("embleme", "🏙️"), "couleur": theme.get("couleur", "#3F6FD8"),
-                   "canards": theme["canards"], "empreinte": emp})
-    with open(index, "w", encoding="utf8") as f:
-        json.dump(sorted(scenes, key=lambda s: (s.get("ordre", 99), s["id"])), f, ensure_ascii=False, indent=1)
+    with Verrou(index):
+        scenes = json.load(open(index, encoding="utf8")) if os.path.exists(index) else []
+        scenes = [s for s in scenes if s["id"] != ville]
+        # "ordre" (facultatif dans le thème) fixe la place dans le menu de l'app ; sinon : à la fin
+        scenes.append({"id": ville, "nom": theme["nom"], "version": theme["version"], "ordre": theme.get("ordre", 99),
+                       "embleme": theme.get("embleme", "🏙️"), "couleur": theme.get("couleur", "#3F6FD8"),
+                       "canards": theme["canards"], "empreinte": emp})
+        with open(index, "w", encoding="utf8") as f:
+            json.dump(sorted(scenes, key=lambda s: (s.get("ordre", 99), s["id"])), f, ensure_ascii=False, indent=1)
 
     canards = [o for o in objets if o["type"] == CANARD]
     lo, hi = theme["visibilite_canard"]

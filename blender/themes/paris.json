@@ -5,6 +5,8 @@
   "couleur": "#3F6FD8",
   "ordre": 0,
   "graine": 20261116,
+  "mesure": "exacte",
+  "ambiance": {"ciel": ["#8FBFE6", "#CFE3F0", "#FFE9D2"], "socle": ["#B79C7C", "#83694F"]},
   "style": {
     "square": "paris",
     "toit": "mansarde",

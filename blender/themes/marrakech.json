@@ -1,0 +1,281 @@
+{
+  "id": "marrakech",
+  "nom": "Marrakech — La médina",
+  "embleme": "🐪",
+  "couleur": "#D9622B",
+  "ordre": 7,
+  "version": 1,
+  "graine": 40000,
+  "ilots": 4,
+  "rue": 7,
+  "trottoir": 2.0,
+  "square": [
+    1,
+    2
+  ],
+  "leurres_plus": {
+    "sol": [
+      "Leurre_Babouche",
+      "Leurre_Lampe",
+      "Leurre_Theiere",
+      "Leurre_Babouche",
+      "Leurre_Lampe"
+    ],
+    "toit": [
+      "Leurre_Theiere",
+      "Leurre_Babouche",
+      "Leurre_Lampe"
+    ],
+    "vitre": [
+      "Leurre_Lampe",
+      "Leurre_Babouche",
+      "Leurre_Theiere"
+    ]
+  },
+  "style": {
+    "square": "marrakech",
+    "toit": "merlons",
+    "etages": [
+      1,
+      3
+    ],
+    "largeur_lot": [
+      5,
+      8
+    ],
+    "profondeur": 6,
+    "murs": [
+      "ocre_rouge",
+      "ocre_rose",
+      "terracotta",
+      "sable_clair",
+      "ocre_minaret",
+      "rose_medina"
+    ],
+    "bandeaux": [
+      "sable_clair",
+      "ocre_minaret",
+      "chaux"
+    ],
+    "auvents": [
+      "v_rouge",
+      "v_orange",
+      "v_turquoise",
+      "v_violet",
+      "v_marine"
+    ],
+    "accents": [
+      "zellige",
+      "v_turquoise",
+      "v_bleu"
+    ],
+    "couleurs": [
+      "v_rouge",
+      "v_bleu",
+      "v_turquoise",
+      "v_orange",
+      "v_violet",
+      "v_rose",
+      "v_vert",
+      "blanc"
+    ],
+    "toit_extras": [
+      "tapis",
+      "tapis",
+      "the",
+      "the",
+      "parabole",
+      "parabole",
+      "linge",
+      "linge",
+      "jardin",
+      "chat",
+      "chat",
+      "citerne",
+      "dome"
+    ],
+    "gens_sur_toits": 0.5,
+    "auvent": 0.7,
+    "toile_jaune": 0.15,
+    "arbres": 0.12,
+    "etals": 0.5,
+    "foule": 9,
+    "trafic": 3,
+    "tags": 0.2,
+    "lierre": 0.08,
+    "pots": 0.3,
+    "jardinieres_fenetre": 0.06,
+    "vehicules": [
+      "charrette",
+      "charrette",
+      "scooter",
+      "scooter",
+      "taxi",
+      "voiture"
+    ],
+    "vehicule_court": "scooter",
+    "ornements": [
+      {
+        "modele": "Arc_Maure",
+        "ou": "fenetre",
+        "p": 0.45,
+        "c": {
+          "toile": "bandeaux"
+        }
+      },
+      {
+        "modele": "Moucharabieh",
+        "ou": "fenetre",
+        "p": 0.2
+      },
+      {
+        "modele": "Applique",
+        "ou": "porte",
+        "p": 0.8,
+        "c": {
+          "lum": "neons"
+        }
+      },
+      {
+        "modele": "Enseigne_Cafe",
+        "ou": "boutique",
+        "p": 0.12,
+        "c": {
+          "toile": "auvents"
+        }
+      }
+    ],
+    "neons": [
+      "lum_creme",
+      "lum_orange"
+    ],
+    "cordes": [
+      {
+        "type": "toiles",
+        "pas": 6.0,
+        "p": 0.28,
+        "z": [
+          4.8,
+          5.6
+        ]
+      },
+      {
+        "type": "lanternes",
+        "pas": 9.0,
+        "p": 0.3,
+        "z": [
+          4.6,
+          5.6
+        ]
+      }
+    ],
+    "volants": [
+      {
+        "modele": "Tapis_Volant",
+        "r": 40,
+        "z": 21,
+        "dz": 2.0,
+        "duree": 44,
+        "k": 1.3
+      },
+      {
+        "modele": "Tapis_Volant",
+        "r": 24,
+        "z": 24,
+        "dz": 2.0,
+        "duree": 34,
+        "k": 1.3
+      },
+      {
+        "modele": "Tapis_Volant",
+        "r": 48,
+        "z": 19,
+        "dz": 2.0,
+        "duree": 60,
+        "k": 1.3
+      }
+    ],
+    "coiffes_ville": [
+      "Coiffe_Turban",
+      "Coiffe_Fez",
+      "Coiffe_Turban"
+    ],
+    "part_coiffes_ville": 0.35,
+    "saynetes_rue": [
+      "epices",
+      "tapis",
+      "tapis",
+      "charmeur",
+      "etal_renverse",
+      "queue",
+      "musicien",
+      "chantier",
+      "velos"
+    ],
+    "saynetes_place": [
+      "dromadaires",
+      "charmeur",
+      "epices",
+      "musicien",
+      "tapis"
+    ],
+    "nb_saynetes_place": 3,
+    "nb_betes": 3,
+    "betes": [
+      "Chat",
+      "Chat",
+      "Poule",
+      "Ane",
+      "Chien"
+    ],
+    "arbres_modeles": [
+      "Palmier",
+      "Palmier",
+      "Palmier",
+      "Arbre_B"
+    ],
+    "feuillages": [
+      "feuillage",
+      "feuillage2",
+      "f_olive"
+    ],
+    "aveugles": 0.35
+  },
+  "palette": {
+    "ocre_rouge": "#C96A4A",
+    "ocre_rose": "#DE8E70",
+    "terracotta": "#D07B58",
+    "sable_clair": "#EBCBA6",
+    "rose_medina": "#E3A08A",
+    "chaux": "#F4E8DA",
+    "asphalte": "#D6A683",
+    "trottoir": "#E6C3A0",
+    "marquage": "#E8CBAE",
+    "terre_battue": "#DDAF8A",
+    "toiture": "#D49C7C",
+    "porte": "#2F6F86"
+  },
+  "ambiance": {
+    "ciel": [
+      "#F29F6B",
+      "#F9C49A",
+      "#FCE6CF"
+    ],
+    "motif_ciel": "nuages",
+    "soleil": {
+      "couleur": "#FFE2C2",
+      "force": 1.15
+    },
+    "ambiante": {
+      "ciel": "#FFF0E0",
+      "sol": "#D98F6A",
+      "force": 1.95
+    },
+    "nuit": 0.0,
+    "meteo": "poussiere",
+    "socle": [
+      "#C07A52",
+      "#8E5238"
+    ]
+  }
+}

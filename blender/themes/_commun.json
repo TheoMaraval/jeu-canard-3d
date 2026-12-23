@@ -1,5 +1,6 @@
 {
   "version": 3,
+  "mesure": "rapide",
   "taille": 120,
   "ilots": 3,
   "rue": 12,
@@ -285,7 +286,29 @@
       "Arbre_C",
       "Arbre_D",
       "Arbre_D"
-    ]
+    ],
+    "chaussee": "asphalte",
+    "vehicule_court": "voiture",
+    "neige": false,
+    "colombages": false,
+    "pignon_mur": false,
+    "cigognes": 0.0,
+    "ornements": [],
+    "cordes": [],
+    "volants": [],
+    "geant_rue": null,
+    "montagnes": null,
+    "coiffes_ville": [],
+    "part_coiffes_ville": 0.0,
+    "accessoires": [],
+    "part_accessoires": 0.0,
+    "neons": [
+      "lum_rose",
+      "lum_cyan",
+      "lum_creme"
+    ],
+    "part_vitre": 0.3,
+    "aveugles": 0
   },
   "palette": {
     "jaune": "#FFD21E",
@@ -344,6 +367,66 @@
     "poil_brun": "#8A5A3A",
     "poil_noir": "#2B2622",
     "poil_blanc": "#F1ECE0",
-    "poil_roux": "#C9783A"
+    "poil_roux": "#C9783A",
+    "lum_rose": "#FF5FA8",
+    "lum_cyan": "#4FE3F2",
+    "lum_creme": "#FFF0D2",
+    "lum_rouge": "#FF4B4B",
+    "lum_vert": "#5BF29A",
+    "lum_violet": "#B57BFF",
+    "lum_orange": "#FF9A4D",
+    "fenetre_lum": "#FFE3C2",
+    "eau_canal": "#3FA7A0",
+    "eau_mer": "#3FB4D8",
+    "quai": "#B9A58C",
+    "pont": "#D8C3A5",
+    "sable": "#EBD3A6",
+    "mosaique": "#D9D4C8",
+    "ecume": "#EAF7F8",
+    "poutre": "#6B4630",
+    "neige": "#F4F8FF",
+    "laque": "#C8362E",
+    "tuile_nuit": "#3C4468",
+    "gravier": "#B9B4C4",
+    "dalles": "#D9CDBB",
+    "brique_claire": "#D08A66",
+    "rose_venise": "#E3A08C",
+    "plomb": "#8FA3B5",
+    "gres_rose": "#D08D7C",
+    "calcaire": "#DCCFB0",
+    "sapin": "#2F7A52",
+    "glace": "#BFE6F5",
+    "neige_tassee": "#E6ECF6",
+    "ocre_minaret": "#D98A5C",
+    "zellige": "#2E9C8F",
+    "sable_foire": "#D9B9A0",
+    "piste": "#4A4E66"
+  },
+  "ambiance": {
+    "ciel": [
+      "#7EC4EC",
+      "#BFE2F4",
+      "#FFF0DA"
+    ],
+    "motif_ciel": "nuages",
+    "soleil": {
+      "couleur": "#FFF4E0",
+      "force": 1.0
+    },
+    "ambiante": {
+      "ciel": "#FFFFFF",
+      "sol": "#EFE6D8",
+      "force": 2.1
+    },
+    "nuit": 0,
+    "fenetres": [
+      "#FFE3C2"
+    ],
+    "part_fenetres": 0.5,
+    "meteo": null,
+    "socle": [
+      "#A9876A",
+      "#7F6250"
+    ]
   }
 }

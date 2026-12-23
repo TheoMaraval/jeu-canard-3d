@@ -1,0 +1,37 @@
+{
+ "ciel": [
+  "#141433",
+  "#3B2A66",
+  "#7A3F86"
+ ],
+ "motif_ciel": "etoiles",
+ "soleil": {
+  "couleur": "#C9CCFF",
+  "force": 0.75
+ },
+ "ambiante": {
+  "ciel": "#D3CFFF",
+  "sol": "#9C7CC0",
+  "force": 1.75
+ },
+ "nuit": 1.0,
+ "fenetres": [
+  "#FFE3C2",
+  "#FFD0E6",
+  "#BFEFFF"
+ ],
+ "part_fenetres": 0.55,
+ "meteo": "petales",
+ "socle": [
+  "#3A3560",
+  "#2A2748"
+ ],
+ "matieres": {
+  "nuit_bleu": "enduit",
+  "nuit_violet": "enduit",
+  "beton": "enduit",
+  "rose_neon": "enduit",
+  "petrole": "enduit",
+  "craie": "enduit"
+ }
+}

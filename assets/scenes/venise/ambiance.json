@@ -1,0 +1,37 @@
+{
+ "ciel": [
+  "#7CC7D9",
+  "#BFE3DF",
+  "#FBE3C8"
+ ],
+ "motif_ciel": "nuages",
+ "soleil": {
+  "couleur": "#FFF1DC",
+  "force": 1.0
+ },
+ "ambiante": {
+  "ciel": "#EAF7FF",
+  "sol": "#9CC4B8",
+  "force": 2.05
+ },
+ "nuit": 0.0,
+ "fenetres": [
+  "#FFE3C2"
+ ],
+ "part_fenetres": 0.5,
+ "meteo": "confettis_rares",
+ "socle": [
+  "#A98F74",
+  "#7B6350"
+ ],
+ "eau": "canal",
+ "matieres": {
+  "rose_venise": "enduit",
+  "ocre_rose": "enduit",
+  "terracotta": "enduit",
+  "creme": "enduit",
+  "saumon": "enduit",
+  "rouge_pompei": "enduit",
+  "vert_eau": "enduit"
+ }
+}

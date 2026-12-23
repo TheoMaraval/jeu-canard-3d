@@ -5,7 +5,9 @@
   "couleur": "#E07A1F",
   "ordre": 2,
   "graine": 59000,
+  "mesure": "exacte",
   "rue": 9,
+  "ambiance": {"ciel": ["#93B9D4", "#CBDDE6", "#F6E7D6"], "motif_ciel": "nuages_gris", "socle": ["#A87860", "#754E42"]},
   "style": {
     "square": "lille",
     "toit": "pignon",

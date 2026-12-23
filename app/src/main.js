@@ -65,6 +65,7 @@ function accueil(scenes) {
       id: s.id,
       embleme: s.embleme ?? '🏙️',
       couleur: s.couleur ?? '#3f6fd8',
+      image: `scenes/${s.id}/vignette.webp`,
       ...decouperNom(s.nom),
       etat: resumeVille(sauvegarde, total),
       avance: progression(sauvegarde, total),
@@ -299,7 +300,7 @@ async function jouer(info, recu = null) {
   if (terminee(partie)) finir();
 
   // pour le diagnostic depuis la console : window.jeu.stats()
-  window.jeu = { stats: scene.stats, vue: () => vue, partie: () => serialiser(partie), get canards() { return scene.canards; }, axes: scene.axes };
+  window.jeu = { stats: scene.stats, photo: scene.photo, limites: scene.limites, vue: () => vue, partie: () => serialiser(partie), get canards() { return scene.canards; }, axes: scene.axes };
 
   // `&debug` dans l'adresse : panneau de mesure de fluidité (voir docs/05)
   if (new URLSearchParams(location.search).has('debug')) {
