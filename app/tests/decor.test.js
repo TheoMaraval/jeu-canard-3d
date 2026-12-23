@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { hasardDe } from '../src/alea.js';
+import { forceHalos } from '../src/lumieres.js';
 import { METEOS, nombrePour } from '../src/meteo.js';
 import { MOTIFS, motifDe, numeroterFaces } from '../src/matieres.js';
 import {
@@ -126,6 +127,15 @@ describe('ambiance des villes', () => {
     const grand = nombrePour('neige', { w: 3840, h: 2160 });
     expect(grand).toBeGreaterThan(petit);
     expect(grand).toBeLessThanOrEqual(3 * petit);
+  });
+});
+
+describe('halos', () => {
+  it('discrets de loin, francs à zoom moyen, presque éteints quand on cherche un bec', () => {
+    expect(forceHalos(3)).toBeLessThan(0.5);
+    expect(forceHalos(30)).toBe(1);
+    expect(forceHalos(80)).toBeLessThan(0.25);
+    expect(forceHalos(200)).toBeCloseTo(forceHalos(80));
   });
 });
 

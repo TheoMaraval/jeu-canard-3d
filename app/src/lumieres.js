@@ -1,6 +1,16 @@
 // Halos des lampes, enseignes et guirlandes : deux disques nets, comme un reflet dessiné à
 // l'encre claire, ajoutés à l'image. Et, sous les lampadaires, une flaque de lumière au sol.
 import * as THREE from 'three';
+import { approche } from './matieres.js';
+
+/**
+ * Force des halos selon le zoom (px par mètre). De loin, des centaines se superposent : on les
+ * adoucit. De près, un halo couvrirait tout l'écran et délaverait un canard derrière une vitre :
+ * il s'efface aux trois quarts avant le zoom où l'on touche les canards (80 px/m).
+ */
+export function forceHalos(ppm) {
+  return Math.min(1, 0.35 + ppm / 38) * (1 - 0.78 * approche(ppm));
+}
 
 /** Une lumière du décor : {centre: [x, y, z], rayon (m), couleur: THREE.Color, sol: y du sol ou null}. */
 export function creerHalos(lumieres, force, camera) {
@@ -59,9 +69,8 @@ void main() {
   });
   return {
     objet: groupe,
-    /** De loin, des centaines de halos se superposent : on les adoucit. */
     maj(ppm) {
-      const a = Math.min(1, 0.35 + ppm / 38);
+      const a = forceHalos(ppm);
       for (const { mat, opacite } of materiaux) mat.uniforms.uForce.value = opacite * force * a;
     },
   };

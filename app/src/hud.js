@@ -1,7 +1,7 @@
 // Interface par-dessus la scène : accueil, barre de jeu, aide, chargement, messages, fin.
 // Les fonctions de format (`chrono`, `pourcent`) sont pures et testées.
 
-const $ = (id) => document.getElementById(id);
+export const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
 
 /** Chronomètre : « 3:07 », ou « 1:02:09 » au-delà d'une heure. */
@@ -43,14 +43,18 @@ export function afficherCompteur(trouves, total) {
   $('compteur-barre').style.width = `${total ? (100 * trouves) / total : 0}%`;
 }
 
+/** Relance une animation CSS, même si elle vient de jouer. */
+export function relancer(id, classe) {
+  const e = $(id);
+  e.classList.remove(classe);
+  void e.offsetWidth;
+  e.classList.add(classe);
+}
+
 /** Petite fête quand un canard est trouvé : le compteur saute, un « +1 » jaillit. */
 export function celebrer() {
-  for (const [id, classe] of [['compteur', 'saute'], ['bravo', 'actif']]) {
-    const e = $(id);
-    e.classList.remove(classe);
-    void e.offsetWidth; // relance l'animation même si elle vient de jouer
-    e.classList.add(classe);
-  }
+  relancer('compteur', 'saute');
+  relancer('bravo', 'actif');
   navigator.vibrate?.(30);
 }
 
@@ -94,11 +98,11 @@ export function afficherHud({ menu, partager, son }) {
   $('hud').hidden = false;
 }
 
-/** Bouton haut-parleur : icône et libellé selon l'état du son. */
-export function afficherSon(actif) {
-  $('son-icone').setAttribute('href', actif ? '#i-son' : '#i-muet');
-  $('son').setAttribute('aria-pressed', String(actif));
-  $('son').setAttribute('aria-label', actif ? 'Couper le son' : 'Remettre le son');
+/** Bouton haut-parleur : icône et libellé selon l'état du son (`prefixe` : 'duel-' pendant un duel). */
+export function afficherSon(actif, prefixe = '') {
+  $(`${prefixe}son-icone`).setAttribute('href', actif ? '#i-son' : '#i-muet');
+  $(`${prefixe}son`).setAttribute('aria-pressed', String(actif));
+  $(`${prefixe}son`).setAttribute('aria-label', actif ? 'Couper le son' : 'Remettre le son');
 }
 
 /** Barre du mode « Cacher » : compteur de canards posés, menu et partage ; ni chrono ni son. */
@@ -152,23 +156,40 @@ export function demanderPrenom(initial) {
  * Écran d'accueil : un ticket par ville.
  * @param villes [{id, embleme, couleur, ville, quartier, etat, avance (0–1), fini, record (« 8:12 » ou null)}]
  */
-export function afficherAccueil(villes, { choisir, inviter, cacher }) {
-  // « Cacher mes canards » : les tickets servent alors à choisir la ville où cacher
-  let modeCacher = false;
-  const majMode = () => {
-    $('titre-villes').textContent = modeCacher ? 'Où cacher tes canards ?' : 'Choisis ta ville';
-    $('cacher-texte').textContent = modeCacher ? 'Annuler' : 'Cacher mes canards';
-    $('cacher').classList.toggle('secondaire', modeCacher);
-    $('accueil').classList.toggle('mode-cacher', modeCacher);
-    // les tickets ne lancent plus la partie : l'annonce vocale doit le dire
+export function afficherAccueil(villes, { choisir, inviter, cacher, creerDuel, rejoindre }) {
+  // les cartes servent à jouer, à choisir où cacher ses canards, ou à choisir la ville d'un duel
+  const MODES = {
+    jouer: { titre: 'Choisis ta ville', aller: choisir, libelle: null },
+    cacher: { titre: 'Où cacher tes canards ?', aller: cacher, libelle: 'Cacher mes canards à' },
+    duel: { titre: 'Où se passe le duel ?', aller: creerDuel, libelle: 'Créer un duel à' },
+  };
+  let mode = 'jouer';
+  const passer = (nouveau) => {
+    mode = nouveau;
+    $('titre-villes').textContent = MODES[mode].titre;
+    $('cacher-texte').textContent = mode === 'cacher' ? 'Annuler' : 'Cacher mes canards';
+    $('cacher').classList.toggle('secondaire', mode === 'cacher');
+    $('creer-duel').textContent = mode === 'duel' ? 'Annuler' : 'Créer une partie';
+    $('accueil').classList.toggle('mode-choix', mode !== 'jouer');
+    // les cartes ne lancent plus la partie : l'annonce vocale doit le dire
     for (const t of $('villes').children) {
-      t.setAttribute('aria-label', modeCacher ? `Cacher mes canards à ${t.querySelector('.nom').textContent}` : t.dataset.libelle);
+      const { libelle } = MODES[mode];
+      t.setAttribute('aria-label', libelle ? `${libelle} ${t.querySelector('.nom').textContent}` : t.dataset.libelle);
     }
   };
-  $('cacher').onclick = () => {
-    modeCacher = !modeCacher;
-    majMode();
-    if (modeCacher) $('titre-villes').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  const basculer = (vers) => {
+    passer(mode === vers ? 'jouer' : vers);
+    if (mode !== 'jouer') $('titre-villes').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  };
+  $('cacher').onclick = () => basculer('cacher');
+  $('creer-duel').onclick = () => basculer('duel');
+  $('rejoindre-form').onsubmit = (e) => {
+    e.preventDefault();
+    if (!rejoindre($('numero-duel').value)) {
+      relancer('numero-duel', 'non');
+      $('numero-duel').focus();
+      afficherBref('Un numéro de jeu a 5 chiffres, par exemple 48213.');
+    }
   };
   $('villes').replaceChildren(...villes.map((v) => {
     const b = element('button', `carte-ville${v.fini ? ' fini' : ''}${v.avance ? '' : ' neuve'}`);
@@ -198,10 +219,10 @@ export function afficherAccueil(villes, { choisir, inviter, cacher }) {
     etat.append(jauge, element('span', 'libelle', v.etat));
 
     b.append(element('span', 'embleme', v.embleme), texte, etat);
-    b.onclick = () => (modeCacher ? cacher(v.id) : choisir(v.id));
+    b.onclick = () => MODES[mode].aller(v.id);
     return b;
   }));
-  majMode(); // après les tickets (leurs libellés en dépendent) ; repart du mode normal
+  passer('jouer'); // après les cartes (leurs libellés en dépendent) ; repart du mode normal
   $('inviter').onclick = inviter;
   $('accueil').hidden = false;
   $('hud').hidden = true;
@@ -262,9 +283,9 @@ export function afficherBref(texte, ms = 2600) {
 
 // -------------------------------------------------------------------------- fin
 
-function lancerConfettis() {
+export function confettis(idBoite = 'confettis') {
   const couleurs = ['#ffd21e', '#ff7a00', '#2fb36a', '#3f6fd8', '#e0452f', '#c93f8e'];
-  const boite = $('confettis');
+  const boite = $(idBoite);
   boite.replaceChildren(...Array.from({ length: 60 }, (_, i) => {
     const c = element('i');
     c.style.left = `${Math.random() * 100}%`;
@@ -307,5 +328,5 @@ export function afficherFin(
   $('rejouer').onclick = rejouer;
   $('partager-score').onclick = partager;
   $('autre-ville').onclick = autreVille;
-  lancerConfettis();
+  confettis();
 }

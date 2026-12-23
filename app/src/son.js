@@ -93,10 +93,11 @@ export function creerSon(
   }
 
   // Un son ne doit jamais casser la partie : une erreur audio est ignorée.
-  function coin() {
+  /** `grave` : le canard de l'adversaire, plus lent et plus bas. */
+  function coin({ grave = false } = {}) {
     try {
       if (!actif || !deverrouiller()) return;
-      if (tampons.coin) jouer('coin', { vitesse: vitesseCri() });
+      if (tampons.coin) jouer('coin', { vitesse: vitesseCri() * (grave ? 0.72 : 1) });
       else coinSynthetise();
     } catch {
       // navigateur sans son utilisable : la partie continue

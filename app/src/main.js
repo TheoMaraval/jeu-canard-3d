@@ -1,9 +1,12 @@
 // Assemble l'accueil, la scène, la vue, les gestes, la partie, la sauvegarde et le partage.
 //
 // Sans `?ville=` dans l'adresse : écran d'accueil (choix de la ville). Avec : la partie.
+// Avec `duel=` : une partie à deux (ecranduel.js).
 // Passer de l'un à l'autre recharge la page : une seule scène 3D par page, rien à nettoyer.
 import { chargerScene } from './scene.js';
 import { cacher } from './cacher.js';
+import { duel } from './ecranduel.js';
+import { lienDuel, lienHote, lireNumero } from './duel.js';
 import { ecouterEntrees } from './entrees.js';
 import { creerPartie, precision, serialiser, taper, terminee } from './partie.js';
 import {
@@ -77,6 +80,12 @@ function accueil(scenes) {
     choisir: allerA,
     inviter: () => partagerAvecRetour({ texte: TEXTE_INVITATION, url: lienJeu(location.href) }),
     cacher: (ville) => { location.href = lienCacher(location.href, ville); },
+    creerDuel: (ville) => { location.href = lienHote(location.href, ville); },
+    rejoindre: (saisi) => {
+      const numero = lireNumero(saisi);
+      if (numero) location.href = lienDuel(location.href, numero);
+      return Boolean(numero);
+    },
   });
   montrerMesDefis(scenes);
 }
@@ -323,6 +332,14 @@ async function demarrer() {
   const scenes = await chargerIndex();
   const params = new URLSearchParams(location.search);
   const info = scenes.find((s) => s.id === params.get('ville'));
+  if (params.has('duel')) {
+    const refus = await duel(canvas, scenes, params);
+    if (!refus) return;
+    history.replaceState(null, '', lienJeu(location.href));
+    accueil(scenes);
+    afficherBref(refus, 6000);
+    return;
+  }
   // pas de ville, ou une ville inconnue (vieux lien) : on montre l'accueil
   if (!info) {
     accueil(scenes);

@@ -223,11 +223,18 @@ const FONCTIONS = {
 };
 
 /** Uniformes partagés par tous les matériaux : une seule mise à jour par image. */
+/**
+ * 0 de loin, 1 au zoom où l'on touche les canards (80 px par mètre). Les effets de lumière
+ * (vitres allumées, halos) s'effacent avec : de près, un bec derrière une vitre doit se voir.
+ */
+export const approche = (ppm) => Math.min(1, Math.max(0, (ppm - 35) / 45));
+
 export function creerUniformes(THREE, ambiance) {
   const f = ambiance.fenetres?.length ? ambiance.fenetres : ['#ffe3c2'];
   return {
     uTemps: { value: 0 },
     uPpm: { value: 10 },
+    uApproche: { value: 0 }, // voir approche()
     uNuages: { value: ambiance.motif_ciel === 'etoiles' ? 0 : 1 },
     uNuit: { value: ambiance.nuit ?? 0 },
     uPartFenetres: { value: ambiance.part_fenetres ?? 0.5 },
@@ -293,7 +300,7 @@ export function appliquerVitre(materiau, uniformes) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vNumero = numero;');
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
-uniform float uNuit, uPartFenetres, uTemps;
+uniform float uNuit, uPartFenetres, uTemps, uApproche;
 uniform vec3 uFenetres[3];
 varying float vNumero;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -301,7 +308,9 @@ varying float vNumero;`)
   vec3 lampe = part < 0.5 ? uFenetres[0] : part < 0.8 ? uFenetres[1] : uFenetres[2];
   // une pièce sur cent, à peu près, s'éteint et se rallume
   float vie = step(0.12, fract(vNumero * 91.0 + uTemps * 0.006));
-  vec4 soir = part < 1.0 ? mix(vec4(0.10, 0.12, 0.30, 0.35), vec4(lampe, 0.60), vie) : vec4(0.10, 0.12, 0.30, 0.35);
+  // de près, la vitre s'éclaircit : le canard caché derrière garde son jaune, son bec et son œil
+  vec4 eteinte = vec4(0.10, 0.12, 0.30, mix(0.35, 0.16, uApproche));
+  vec4 soir = part < 1.0 ? mix(eteinte, vec4(lampe, mix(0.60, 0.14, uApproche)), vie) : eteinte;
   diffuseColor = mix(diffuseColor, soir, uNuit);`);
   };
   return materiau;

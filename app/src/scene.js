@@ -18,7 +18,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EPAISSEUR_SOCLE, creerCiel } from './ciel.js';
 import { creerHalos } from './lumieres.js';
-import { GLSL_NUAGE, appliquerMotif, appliquerVitre, creerUniformes, motifDe, numeroterFaces } from './matieres.js';
+import { GLSL_NUAGE, approche, appliquerMotif, appliquerVitre, creerUniformes, motifDe, numeroterFaces } from './matieres.js';
 import { creerMeteo } from './meteo.js';
 import { RYTHME_INITIAL, ajusterRythme, etat, preparerChemin } from './mouvements.js';
 import { axesCamera, limitesCarte } from './vue.js';
@@ -509,6 +509,7 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
     }
     derniere = { vue, ecran };
     uniformes.uPpm.value = vue.ppm * renderer.getPixelRatio();
+    uniformes.uApproche.value = approche(vue.ppm);
     const dw = ecran.w / (2 * vue.ppm);
     const dh = ecran.h / (2 * vue.ppm);
     Object.assign(camera, { left: -dw, right: dw, top: dh, bottom: -dh });
@@ -544,11 +545,11 @@ export async function chargerScene(canvas, info, { canards: fournis = null, capa
     requestAnimationFrame(pas);
   }
 
-  /** Passe un canard en vert ; `rebond` joue une courte animation. */
-  function marquerTrouve(id, rebond = false) {
+  /** Passe un canard en vert (ou dans la couleur de l'adversaire) ; `rebond` joue une courte animation. */
+  function marquerTrouve(id, rebond = false, couleur = null) {
     const index = canards.findIndex((c) => c.id === id);
     if (index < 0) return;
-    for (const m of [pres, loin]) m.userData.teindre(index, 'jaune', VERT_TROUVE);
+    for (const m of [pres, loin]) m.userData.teindre(index, 'jaune', couleur ? new THREE.Color(couleur) : VERT_TROUVE);
     if (rebond) rebondir(index);
     else demanderRendu();
   }

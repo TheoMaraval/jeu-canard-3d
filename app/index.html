@@ -26,12 +26,14 @@
       <symbol id="i-muet" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
       <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
       <symbol id="i-corbeille" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+      <symbol id="i-croix" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-epees" viewBox="0 0 24 24"><path d="M4 4l11 11M4 4v4l9 9M4 4h4l9 9M13.5 19.5l6-6M17 16.5l3.5 3.5M20 4L9 15M20 4v4l-3.5 3.5M20 4h-4l-3.5 3.5M10.5 19.5l-6-6M7 16.5L3.5 20"/></symbol>
       <!-- Mascotte : canard en plastique (dessin original) -->
       <symbol id="canard" viewBox="0 0 120 100">
-        <path d="M18 58c-9-2-13-14-8-17 4 7 10 7 15 4" fill="#FFD21E" stroke="#1c1b22" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M20 60c0-17 16-26 38-26 9 0 15 2 20 6 14 1 26 9 26 21 0 17-19 27-44 27-23 0-40-10-40-28z" fill="#FFD21E" stroke="#1c1b22" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M18 58c-9-2-13-14-8-17 4 7 10 7 15 4" style="fill:var(--plume,#FFD21E)" stroke="#1c1b22" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M20 60c0-17 16-26 38-26 9 0 15 2 20 6 14 1 26 9 26 21 0 17-19 27-44 27-23 0-40-10-40-28z" style="fill:var(--plume,#FFD21E)" stroke="#1c1b22" stroke-width="4" stroke-linejoin="round"/>
         <path d="M38 62c8 8 22 9 32 3" fill="none" stroke="#1c1b22" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="76" cy="30" r="20" fill="#FFD21E" stroke="#1c1b22" stroke-width="4"/>
+        <circle cx="76" cy="30" r="20" style="fill:var(--plume,#FFD21E)" stroke="#1c1b22" stroke-width="4"/>
         <path d="M93 30c8-2 17 0 19 4-3 5-12 7-20 4z" fill="#FF7A00" stroke="#1c1b22" stroke-width="4" stroke-linejoin="round"/>
         <circle cx="82" cy="25" r="4.2" fill="#1c1b22"/>
         <circle cx="83.4" cy="23.6" r="1.3" fill="#fff"/>
@@ -59,6 +61,22 @@
         <li><svg class="ico" aria-hidden="true"><use href="#i-loupe"/></svg><span>Pince pour<br>zoomer</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-tap"/></svg><span>Touche le canard :<br><b>bec orange, œil noir</b></span></li>
       </ol>
+
+      <section class="duel-accueil" aria-labelledby="titre-duel">
+        <div class="face-a-face" aria-hidden="true">
+          <svg><use href="#canard"/></svg>
+          <svg class="rival"><use href="#canard"/></svg>
+        </div>
+        <h2 id="titre-duel">Jouer à deux</h2>
+        <p>Chacun sur son téléphone, <b>les mêmes canards en même temps</b>. Le premier qui touche un canard le prend !</p>
+        <div class="duel-actions">
+          <button id="creer-duel" class="bouton" type="button">Créer une partie</button>
+          <form id="rejoindre-form" class="rejoindre">
+            <input id="numero-duel" class="champ-texte" type="text" inputmode="numeric" autocomplete="off" placeholder="N° de jeu" aria-label="Numéro de jeu à 5 chiffres" enterkeyhint="go">
+            <button class="bouton secondaire" type="submit">Rejoindre</button>
+          </form>
+        </div>
+      </section>
 
       <h2 id="titre-villes" aria-live="polite">Choisis ta ville</h2>
       <div id="villes" class="villes"></div>
@@ -141,6 +159,98 @@
           <button id="autre-ville" class="bouton secondaire" type="button">
             <svg class="ico" aria-hidden="true"><use href="#i-carte"/></svg> Autre ville
           </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DUEL : score en direct -->
+  <header id="hud-duel" hidden>
+    <div id="plaque-duel" class="plaque-duel" role="group" aria-label="Score du duel">
+      <div id="duel-moi" class="camp"><svg aria-hidden="true"><use href="#canard"/></svg><b id="duel-moi-score">0</b><span>Toi</span></div>
+      <div class="milieu"><b id="duel-temps">0:00</b><span>premier à 16</span></div>
+      <div id="duel-rival" class="camp rival"><span id="duel-rival-nom"></span><b id="duel-rival-score">0</b><svg aria-hidden="true"><use href="#canard"/></svg></div>
+      <div class="corde" aria-hidden="true"><i id="duel-moi-barre"></i><i id="duel-rival-barre"></i></div>
+    </div>
+    <div class="boutons-hud">
+      <button id="duel-coin" class="rond" type="button" aria-label="Faire « coin coin » chez ton adversaire" title="Coin coin !">
+        <svg class="mini-canard" aria-hidden="true"><use href="#canard"/></svg>
+      </button>
+      <button id="duel-son" class="rond" type="button" aria-label="Couper le son" aria-pressed="true" title="Son">
+        <svg class="ico" aria-hidden="true"><use id="duel-son-icone" href="#i-son"/></svg>
+      </button>
+      <button id="duel-quitter" class="rond" type="button" aria-label="Quitter le duel" title="Quitter">
+        <svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg>
+      </button>
+    </div>
+    <p id="duel-liaison" class="liaison" role="status" hidden></p>
+  </header>
+  <div id="bravo-moi" class="bravo duel" aria-hidden="true">+1</div>
+  <div id="bravo-rival" class="bravo duel rival" aria-hidden="true">+1</div>
+  <div id="moquerie" class="moquerie" role="status">
+    <span class="bulle"><b>Coin coin !</b><span id="moquerie-nom"></span></span>
+    <svg class="rival" aria-hidden="true"><use href="#canard"/></svg>
+  </div>
+
+  <!-- DUEL : compte à rebours -->
+  <section id="compte" class="voile compte" hidden>
+    <div>
+      <p class="affiche"><b id="compte-moi"></b><svg class="ico" aria-hidden="true"><use href="#i-epees"/></svg><b id="compte-rival" class="rival"></b></p>
+      <p id="compte-chiffre" class="chiffre" role="timer"></p>
+      <p id="compte-ville" class="ou"></p>
+    </div>
+  </section>
+
+  <!-- DUEL : salon -->
+  <section id="salon" class="voile salon" role="dialog" aria-modal="true" aria-labelledby="salon-titre" hidden>
+    <form id="salon-form" class="carte-fin panneau">
+      <h2 id="salon-titre">Ton numéro de jeu</h2>
+      <div id="salon-corps">
+        <p id="salon-numero" class="numero" role="img"></p>
+        <figure id="salon-lieu" class="lieu" hidden><img id="salon-vue" alt="" width="600" height="400"><figcaption id="salon-ville"></figcaption></figure>
+        <div class="joueurs" aria-hidden="true">
+          <div id="salon-moi" class="joueur la"><svg><use href="#canard"/></svg><b>Toi</b></div>
+          <svg class="ico"><use href="#i-epees"/></svg>
+          <div id="salon-rival" class="joueur rival"><svg><use href="#canard"/></svg><b id="salon-rival-nom">?</b></div>
+        </div>
+      </div>
+      <p id="salon-etat" class="etat-salon attente" role="status"></p>
+      <button id="salon-inviter" class="bouton secondaire large" type="button">
+        <svg class="ico" aria-hidden="true"><use href="#i-partager"/></svg> Envoyer l’invitation
+      </button>
+      <p id="salon-consigne" class="pied">Ton ami ouvre le lien, ou tape le numéro sur l’accueil du jeu.</p>
+      <label class="champ" for="salon-prenom">Ton prénom <span>(facultatif)</span></label>
+      <input id="salon-prenom" class="champ-texte" type="text" maxlength="20" autocomplete="given-name" enterkeyhint="done">
+      <div class="actions">
+        <button id="salon-pret" class="bouton large" type="submit" disabled><span id="salon-pret-texte">On y va !</span></button>
+        <button id="salon-quitter" class="lien" type="button">Quitter</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- DUEL : fin de manche -->
+  <section id="fin-duel" class="voile" hidden>
+    <div id="fd-confettis" class="confettis" aria-hidden="true"></div>
+    <div class="carte-fin" role="dialog" aria-labelledby="fd-titre">
+      <svg class="mascotte fin" aria-hidden="true"><use href="#canard"/></svg>
+      <h2 id="fd-titre"></h2>
+      <p id="fd-phrase" class="sous-titre"></p>
+      <div class="tableau">
+        <div class="camp"><b id="fd-moi"></b><span>Toi</span></div>
+        <svg class="ico" aria-hidden="true"><use href="#i-epees"/></svg>
+        <div class="camp rival"><b id="fd-rival"></b><span id="fd-rival-nom"></span></div>
+      </div>
+      <div class="tuiles">
+        <div class="tuile"><svg class="ico" aria-hidden="true"><use href="#i-chrono"/></svg><b id="fd-temps"></b><span>temps</span></div>
+        <div class="tuile"><svg class="ico" aria-hidden="true"><use href="#i-tap"/></svg><b id="fd-taps"></b><span>tes taps</span></div>
+        <div class="tuile"><svg class="ico" aria-hidden="true"><use href="#i-cible"/></svg><b id="fd-precision"></b><span>précision</span></div>
+      </div>
+      <p id="fd-manches" class="record-fin" hidden></p>
+      <div class="actions">
+        <button id="fd-revanche" class="bouton large" type="button"><svg class="ico" aria-hidden="true"><use href="#i-epees"/></svg> <span id="fd-revanche-texte">Revanche !</span></button>
+        <div class="actions-2">
+          <button id="fd-partager" class="bouton secondaire" type="button"><svg class="ico" aria-hidden="true"><use href="#i-partager"/></svg> Partager</button>
+          <button id="fd-quitter" class="bouton secondaire" type="button"><svg class="ico" aria-hidden="true"><use href="#i-carte"/></svg> Accueil</button>
         </div>
       </div>
     </div>
